@@ -32,7 +32,7 @@ def down():
 
 
 def run(stages, prev=None):
-    with mock.patch.dict(C.PIPELINE, {"genshin": stages}):
+    with mock.patch.dict(C.PIPELINE, {"genshin": stages}), mock.patch.object(S, "ROTATIONS", []):
         return C.run_game(G, prev or {})
 
 
@@ -89,6 +89,25 @@ class FallbackTest(unittest.TestCase):
         first = run([(1, "가", ok(*FULL, ev("event", "「취소됨」")))])
         r = run([(1, "가", ok(*FULL))], {"events": first["events"]})
         self.assertNotIn("「취소됨」", titles(r))
+
+    def test_rotation_fills_only_missing_rounds(self):
+        t = S.now()
+        cur, nxt = S.rotations("zzz", t)[:2]
+        self.assertTrue(cur.start <= t < cur.end and nxt.start > t)
+        cur.src = (1, "가")
+        rows = C.add_rotations("zzz", [C.to_json(cur)])
+        self.assertEqual(sum(r["title"] == cur.title for r in rows), 2)
+        self.assertEqual(rows[0]["source"], "가")
+
+    def test_pickup_names(self):
+        def f(title, sub="", game="wuwa"):
+            r = C.show_name({"cat": "pickup", "game": game, "title": title, "sub": sub, "end": None})
+            return r.get("name"), r.get("kind")
+        self.assertEqual(f("「핏빛에 빠져든 밤」 캐릭터 이벤트 튜닝", "안나"), ("안나", "캐릭터"))
+        self.assertEqual(f("「악몽의 욕망」 무기 이벤트 튜닝"), ("악몽의 욕망", "무기"))
+        self.assertEqual(f("「일로이」 한정 보드 (복각)"), ("일로이 (복각)", "캐릭터"))
+        self.assertEqual(f("다니카 캐릭터 픽업"), ("다니카", "캐릭터"))
+        self.assertEqual(f("블라인드 박스 「캠핑 여행기」"), (None, None))
 
 
 if __name__ == "__main__":

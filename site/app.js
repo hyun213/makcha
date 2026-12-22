@@ -62,7 +62,9 @@ function prepare(raw) {
   data = raw; art = raw.art || {};
   G = Object.fromEntries(raw.games.map((g) => [g.id, g]));
   items = raw.events.filter((e) => G[e.game])
-    .map((e) => ({ ...e, s: e.start ? Date.parse(e.start) : null, e: e.end ? Date.parse(e.end) : null, ids: [e.id] }));
+    .map((e) => ({ ...e, s: e.start ? Date.parse(e.start) : null, e: e.end ? Date.parse(e.end) : null, ids: [e.id] }))
+    // 픽업은 배너 이름 대신 캐릭터·무기 이름을 앞세운다
+    .map((e) => (e.name ? { ...e, title: e.name, sub: /^「/.test(e.title) && !e.title.includes(`「${e.name.replace(/ \(복각\)$/, '')}」`) ? e.title.replace(/^(「[^」]+」).*$/, '$1') : '', label: `${e.kind} 픽업` } : e));
   for (const [gid, st] of Object.entries(raw.status)) {
     if (st.release && Date.parse(st.release) > Date.now()) {
       items.push({ id: 'rel-' + gid, ids: ['rel-' + gid], game: gid, cat: 'event', title: `${G[gid].name} 정식 출시`, s: Date.parse(st.release), e: null, dayOnly: true, release: true, url: 'https://www.anantagame.com/kr/' });
@@ -75,11 +77,11 @@ function prepare(raw) {
     x.shot = shots.length ? shots[(turn[x.game] = (turn[x.game] ?? -1) + 1) % shots.length] : null;
   }
 }
-/* 기간이 같은 픽업은 한 줄로 묶는다 */
+/* 캐릭터 픽업은 한 명씩 보여 주고, 기간이 같은 무기 픽업은 한 줄로 묶는다 */
 function bundle(list) {
   const out = [], by = {};
   for (const x of list) {
-    const k = x.cat === 'pickup' && !/블라인드|별을 줍는/.test(x.title) ? `${x.game}|${x.s}|${x.e}` : null;
+    const k = x.cat === 'pickup' && x.name && x.kind !== '캐릭터' ? `${x.game}|${x.kind}|${x.s}|${x.e}` : null;
     if (k && by[k]) { by[k].parts.push(x); by[k].ids.push(...x.ids); continue; }
     const y = { ...x, ids: [...x.ids], parts: [x] };
     if (k) by[k] = y;
@@ -87,10 +89,8 @@ function bundle(list) {
   }
   for (const y of out) {
     if (y.parts.length < 2) continue;
-    const label = (p) => p.sub || p.title.replace(/\s*(캐릭터|무기|에이전트|W-엔진|아크)?\s*픽업.*$/, '').replace(/^「([^」]+)」.*$/, '$1');
-    const parts = [...y.parts].sort((a, b) => (b.sub ? 1 : 0) - (a.sub ? 1 : 0));
-    y.title = `픽업 ${y.parts.length}종`;
-    y.sub = parts.map(label).join(', ');
+    y.title = y.parts.map((p) => p.title).join(', ');
+    y.sub = '';
   }
   return out;
 }
@@ -207,7 +207,7 @@ function row(x, now, upcoming) {
   const t = upcoming ? x.s - now : x.e ? x.e - now : null;
   const heat = upcoming || t == null ? '' : t < DAY ? ' hot' : t < 3 * DAY ? ' warm' : '';
   const when = upcoming ? `${fmt(x.s, x.dayOnly && kst(x.s).getUTCHours() === 0)} 시작` : x.e ? `${fmt(x.e, x.dayOnly)}까지` : '종료일 미공개';
-  const meta = [CATS[x.cat], x.sub, x.endEst && '종료 시각은 주기로 계산한 예상값'].filter(Boolean).join(' · ');
+  const meta = [x.label || CATS[x.cat], x.sub, x.endEst && '종료 시각은 주기로 계산한 예상값'].filter(Boolean).join(' · ');
   const url = safeUrl(x.url);
   return el('li', { class: `row${heat}${isDone(x) ? ' done' : ''}`, style: gv(x.game) },
     el('div', { class: 'g' }, el('span', { class: 'badge' }, G[x.game].short)),
@@ -229,22 +229,23 @@ function card(x, now, upcoming) {
       picture('card', x),
       t != null && el('span', { class: 'left' }, isDone(x) ? '완료' : left(t) + (upcoming ? ' 뒤 시작' : '')),
       el('div', { class: 'txt' }, icon(x.game),
-        el('div', {}, el('p', { class: 't', title: x.sub ? `${x.title} (${x.sub})` : x.title }, x.parts?.length > 1 ? x.sub : x.title),
-          el('p', { class: 'm' }, el('span', {}, x.parts?.length > 1 ? x.title : CATS[x.cat]), el('span', {}, when))))),
+        el('div', {}, el('p', { class: 't', title: x.sub ? `${x.title} (${x.sub})` : x.title }, x.title),
+          el('p', { class: 'm' }, el('span', {}, x.label || CATS[x.cat]), el('span', {}, when))))),
     !x.release && (!upcoming || isDone(x)) && el('label', { class: 'check' }, el('input', { type: 'checkbox', checked: isDone(x), 'data-k': 'd-' + x.id, 'aria-label': `${G[x.game].name} ${x.title} 끝냄`, onchange: (ev) => setDone(x, ev.target.checked) })));
 }
+const arms = (x) => (x.cat === 'pickup' && x.kind !== '캐릭터' ? 1 : 0);   // 같은 시각이면 캐릭터 픽업을 먼저
 const MORE = 8, opened = new Set();            // 급하지 않은 묶음은 8개까지만 먼저 보여 준다
 function renderBoard(now) {
   const all = bundle(visible()).filter((x) => !(mem.hideDone && isDone(x)));
   const open = all.filter((x) => (!x.s || x.s <= now) && (!x.e || x.e > now));
-  const cut = (a, b) => open.filter((x) => x.e && x.e - now >= a && x.e - now < b).sort((p, q) => p.e - q.e);
+  const cut = (a, b) => open.filter((x) => x.e && x.e - now >= a && x.e - now < b).sort((p, q) => p.e - q.e || arms(p) - arms(q));
   const groups = [
     ['24시간 안에 끝남', cut(0, DAY), 'hot'],
     ['3일 안에 끝남', cut(DAY, 3 * DAY)],
     ['7일 안에 끝남', cut(3 * DAY, 7 * DAY)],
     ['아직 여유 있음', cut(7 * DAY, Infinity)],
     ['종료일 미공개', open.filter((x) => !x.e)],
-    ['곧 시작', all.filter((x) => x.s > now).sort((p, q) => p.s - q.s), '', true],
+    ['곧 시작', all.filter((x) => x.s > now).sort((p, q) => p.s - q.s || arms(p) - arms(q)), '', true],
   ].filter((g) => g[1].length);
   if (!groups.length) return [el('p', { class: 'empty' }, '표시할 일정이 없습니다. 위에서 게임이나 일정 종류를 더 켜 보세요.')];
   return groups.map(([name, list, cls, up]) => {
@@ -279,7 +280,7 @@ function renderLine(now) {
       let r = rows.findIndex((end) => end <= s);
       if (r < 0) r = rows.length;
       rows[r] = e;
-      const text = x.sub && x.cat === 'pickup' ? `${x.title}: ${x.sub}` : x.title;
+      const text = x.title;
       const tip = `${x.title}${x.sub ? ` (${x.sub})` : ''}\n${x.s ? fmt(x.s) : '?'} ~ ${x.e ? fmt(x.e, x.dayOnly) : '미공개'}${x.endEst ? ' (예상)' : ''}`;
       return el('a', { class: `bar ${x.cat}${x.endEst || !x.e ? ' est' : ''}${isDone(x) && x.cat !== 'version' ? ' done' : ''}`, href: safeUrl(x.url), target: '_blank', rel: 'noopener noreferrer', title: tip,
         style: `left:${pct(s)}%;width:calc(${pct(e) - pct(s)}% - 2px);top:${r * 38}px` }, el('span', {}, x.cat !== 'version' && !isText() && picture('bar', x), el('em', {}, text)));

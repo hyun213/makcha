@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -34,11 +35,12 @@ PIPELINE = {
     "zzz": [(1, "HoYo 일정 API(한국어)", lambda: S.hoyo_calendar("zzz", "ko-kr")),
             (2, "HoYo 일정 API(영어)", lambda: S.hoyo_calendar("zzz", "en-us")),
             (3, "인게임 공지 API", lambda: S.hoyo_notice("zzz"))],
-    "wuwa": [(3, "공식 홈페이지 공지 API", S.wuwa_site),
+    "wuwa": [(3, "공식 이미지 일정표(옮겨 적음)", lambda: S.image_events("wuwa")),
+             (3, "공식 홈페이지 공지 API", S.wuwa_site),
              (3, "공식 네이버 라운지 API", S.wuwa_lounge)],
     "nte": [(4, "공식 홈페이지 공지", S.nte_html)],
     "silverpalace": [(3, "공식 홈페이지 공지 API", S.silver_api),
-                     (3, "공식 이미지 일정표(옮겨 적음)", S.silver_image)],
+                     (3, "공식 이미지 일정표(옮겨 적음)", lambda: S.image_events("silverpalace"))],
     "azurpromilia": [(3, "공식 공지 게시판 API", S.azur_board),
                      (3, "공식 커뮤니티 전체 API", S.azur_all)],
     "endfield": [(3, "인게임 공지 API", S.endfield_ingame),
@@ -49,12 +51,15 @@ PIPELINE = {
 NEEDS = {"ananta": set(), "azurpromilia": {"event", "pickup"}}      # 그 외 게임은 버전·이벤트·픽업이 모두 있어야 완전
 LOCAL = {"공식 이미지 일정표(옮겨 적음)"}                              # 네트워크를 쓰지 않아 성공 여부 판단에서 제외
 CAT = {"version": "버전 기간", "event": "이벤트", "pickup": "픽업"}
-ALWAYS_ALL = {"silverpalace"}                                        # 이미지로만 공개되는 일정이 늘 존재
+ALWAYS_ALL = {"silverpalace", "wuwa"}                                        # 이미지로만 공개되는 일정이 늘 존재
 
 
 def same(a: S.Event, b: S.Event) -> bool:
     if a.cat == "version" or b.cat == "version":
         return a.cat == b.cat and bool(a.keys & b.keys)
+    if a.cat == b.cat == "pickup" and "W-엔진" in a.title and "W-엔진" in b.title and "official" in a.keys | b.keys:
+        near = lambda x, y: bool(x and y) and abs(x - y) < timedelta(days=2)  # noqa: E731
+        return near(a.end, b.end) and near(a.start, b.start)      # 외부 API는 무기 이름이 공지와 다를 때가 있다
     if a.cat == b.cat == "pickup" and a.sub and a.sub == b.sub and a.end and b.end and abs(a.end - b.end) < timedelta(days=2):
         return True
     if not (a.keys & b.keys):
@@ -67,6 +72,8 @@ def same(a: S.Event, b: S.Event) -> bool:
             alike = any(na[i:i + 3] in nb for i in range(len(na) - 2))
         if not alike:
             return False
+    if a.start and b.start and not (a.end and b.end) and abs(a.start - b.start) > timedelta(days=10):
+        return False
     if a.end and b.end:       # 같은 이름의 다른 회차는 따로 둔다
         return abs(a.end - b.end) < timedelta(days=2) or a.end_est or b.end_est
     return True
@@ -80,6 +87,8 @@ def merge(base: list, new: list) -> None:
             base.append(ev)
             continue
         hit.keys |= ev.keys
+        if "official" in ev.keys:
+            hit.title = ev.title
         if ev.cat != "pickup" and "「" in ev.title and "「" not in hit.title and norm(ev.title) not in norm(hit.title):
             hit.title = ev.title
         if ev.cat == "pickup" and "「" in ev.title and "「" not in hit.title:
@@ -148,7 +157,48 @@ def run_game(g: dict, prev: dict) -> dict:
         down = {r["label"] for r in tried if not r["ok"] or r.get("missed")}
         kept = [e for e in kept if e["source"] in down and not any(covers(r, e) for r in rows)]
         rows = [r for r in rows if not same_pickup(r, kept)] + kept
-    return {"status": status, "events": rows}
+    return {"status": status, "events": [show_name(r) for r in add_rotations(gid, rows)]}
+
+
+CYCLE = "초기화 주기로 계산"
+
+
+def add_rotations(gid: str, rows: list[dict]) -> list[dict]:
+    """공지에 없는 주기 콘텐츠를 채운다. 수집한 값이 있으면 그것을 쓴다."""
+    rows = [r for r in rows if r["source"] != CYCLE]
+    for e in S.rotations(gid, S.now()):
+        if not any(norm(e.title) in norm(r["title"]) and r["end"] and abs(datetime.fromisoformat(r["end"]) - e.end) < timedelta(days=2)
+                   for r in rows):
+            e.src = (4, CYCLE)
+            rows.append(to_json(e))
+    return rows
+
+
+# 외부 API가 아직 이름을 모르는 픽업. 기간이 같은 공개 정보로 확인한 것만 적는다.
+UNNAMED = {("zzz", "미공개 에이전트 픽업", "2027-01-21"): "카프카"}
+
+
+def show_name(r: dict) -> dict:
+    """픽업을 화면에 보일 캐릭터(무기) 이름과 종류를 붙인다."""
+    if r["cat"] != "pickup":
+        return r
+    t, quote, sub = r["title"], re.search(r"「([^」]+)」", r["title"]), r.get("sub", "")
+    name = kind = ""
+    m = re.match(r"(.+?) (캐릭터|무기|에이전트|W-엔진) 픽업$", t)
+    if m:
+        name, kind = UNNAMED.get((r["game"], t, (r["end"] or "")[:10]), m.group(1)), m.group(2).replace("에이전트", "캐릭터")
+    elif re.search(r"블라인드 박스|별을 줍는 밤|여정이 남긴", t):
+        return r
+    elif re.search(r"무기|신청|독백|아크 픽업|인연 관측", t):
+        kind = "아크" if "아크" in t else "영자" if "관측" in t else "독백" if "독백" in t else "무기"
+        name = sub or (quote.group(1) if quote else "")
+    elif sub:
+        name, kind = sub, "캐릭터"
+    elif "한정 보드" in t and quote:
+        name, kind = quote.group(1), "캐릭터"
+    if name and name != "미공개":
+        r["name"], r["kind"] = name + (" (복각)" if "(복각)" in t else ""), kind
+    return r
 
 
 def covers(new: dict, old: dict) -> bool:
@@ -159,6 +209,8 @@ def covers(new: dict, old: dict) -> bool:
         return False
     if new["cat"] == "version" or norm(new["title"]) == norm(old["title"]):
         return new["end"] == old["end"] or bool(new.get("endEst") or old.get("endEst"))
+    if new["cat"] == "pickup" and new["end"] == old["end"] and "W-엔진" in new["title"] and "W-엔진" in old["title"]:
+        return (new["start"] or "")[:10] == (old["start"] or "")[:10]
     return new["cat"] == "pickup" and (new["start"], new["end"]) == (old["start"], old["end"]) and new.get("sub") == old.get("sub")
 
 

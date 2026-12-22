@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collector"))
 from parse import KST, UTC8, Ctx, clean_text, find_maintenance, find_periods, parse_range  # noqa: E402
-from sources import nte_rails  # noqa: E402
+from sources import nte_rails, rotations  # noqa: E402
 
 
 def k(*a):
@@ -68,6 +68,14 @@ class RangeTest(unittest.TestCase):
         self.assertEqual(get(2026, 12, 31, 5, 58)[0], s16)
         self.assertEqual(get(2026, 12, 31, 6)[0], s17)
         self.assertTrue(get(2026, 12, 31, 6)[1][4])
+
+    def test_rotations_match_official_calendar(self):
+        get = lambda g, n, *a: [(e.start, e.end) for e in rotations(g, k(*a)) if e.title == n]  # noqa: E731
+        self.assertEqual(get("wuwa", "역경의 탑", 2026, 12, 23), [(k(2026, 12, 7, 5), k(2027, 1, 4, 4, 59)), (k(2027, 1, 4, 5), k(2027, 2, 1, 4, 59))])
+        self.assertEqual(get("wuwa", "죽음의 노래와 바닷속 폐허", 2026, 12, 23)[1], (k(2027, 1, 18, 5), k(2027, 2, 15, 4, 59)))
+        self.assertEqual(get("genshin", "연월 나선", 2027, 1, 16, 4)[0], (k(2026, 12, 16, 5), k(2027, 1, 16, 4, 59)))
+        self.assertEqual(get("genshin", "연월 나선", 2027, 1, 16, 6)[0][0], k(2027, 1, 16, 5))
+        self.assertEqual(get("genshin", "현실 속 환상극", 2027, 1, 1, 4)[0][0], k(2026, 12, 1, 5))
 
 
 if __name__ == "__main__":

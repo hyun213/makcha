@@ -134,7 +134,7 @@ PASS = re.compile(r"기행」|유물 기행|시즌 패스|탐정의 지령|통�
 PICKUP = re.compile(r"기원|튜닝|헤드헌팅|변조|관측|한정 공연|한정 독백|한정 보드|S급 캐릭터|S급 아크|"
                     r"축원|별세계 보물|재구축 신청|무기고 신청|블라인드 박스|별을 줍는 밤")
 SKIP = re.compile(r"제재|공모전|창작 대회|당첨|패키지|충전 센터|홈페이지 충전|점검|사전 다운로드|굿즈|콜라보\]|"
-                  r"규칙 설명|보상 규칙|FAQ|코스튬|판매|수정 안내|알려진 이슈|확률 상세|신규 버전 가이드|상점|탈것|구매|가입|초심자|"
+                  r"규칙 설명|보상 규칙|FAQ|(?<!「)코스튬|판매|수정 안내|알려진 이슈|확률 상세|신규 버전 가이드|상점|탈것|구매|가입|초심자|"
                   r"스튜디오 편지|환영 선물|특별 감사|감사 인사|수련의 방|Discord|\[이벤트 오픈\]|차\]$|복귀|귀환:|기간 한정 채널")
 
 
@@ -308,13 +308,37 @@ def hoyo_notice(game: str) -> Batch:
         title = html_to_text(a.get("title", "")).replace("\n", " ")
         sub = html_to_text(a.get("subtitle", "")).replace("\n", " ")
         use = title if re.search(r"업데이트 (안내|공지)|기원|체스 시즌|기간 내", title) else (sub or title)
+        m = re.match(r"「코스튬 선물[^」]*」", title)      # 참여만 하면 코스튬을 주는 이벤트
+        if m:
+            title = use = m.group()
         if SKIP.search(title):
             continue
         posts.append((use if "버전" not in title else title, html_to_text(a.get("content", "")),
                       a.get("banner") or first_img(a.get("content"))))
     if not posts:
         raise RuntimeError("인게임 공지가 비어 있음")
-    return _hoyo_posts(game, posts)
+    b = _hoyo_posts(game, posts)
+    for a in d.get("list", []) + d.get("pic_list", []):
+        if "기간 한정 채널" in a.get("title", ""):
+            b.events += zzz_channel(html_to_text(a["title"]), html_to_text(a.get("content", "")), b.events)
+    return b
+
+
+def zzz_channel(title: str, text: str, events: list[Event]) -> list[Event]:
+    """"3.4 버전 기간 한정 채널" 공지의 한정 S급 에이전트·W-엔진."""
+    ver = re.search(r"(\d\.\d) 버전", title)
+    v = next((e for e in events if e.cat == "version" and ver and e.title.startswith(ver.group(1))), None)
+    line = next((ln for ln in text.split("\n") if "변조" in ln and "기간" in ln and "~" in ln), "")
+    if not v or not line:
+        return []
+    p = parse_range(line, Ctx(now(), KST, KST, v.start, v.end, v.end_est, {ver.group(1): (v.start, v.end, v.end_est)}))
+    out = []
+    for label in ("에이전트", "W-엔진"):
+        names = list(dict.fromkeys(re.findall(r"한정 S급 " + label + r"\s*\[([^\]()]+)", text)))
+        if p and p.end and names:
+            out.append(Event("zzz", "pickup", f"{', '.join(names)} {label} 픽업", start=p.start or v.start, end=p.end,
+                             url=HOYO["zzz"]["url"], keys={"f" + norm(n) for n in names} | {"official"}))
+    return out
 
 
 def genshin_web(game: str = "genshin") -> Batch:
@@ -331,6 +355,7 @@ def genshin_web(game: str = "genshin") -> Batch:
 # -------------------------------------------------------------------- 명조
 
 WUWA_CDN = "https://hw-media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/json/G152/kr/"
+WUWA_NEWS = "https://wutheringwaves.kurogames.com/kr/main/news"
 WUWA_LOUNGE = ("https://comm-api.game.naver.com/nng_main/v1/community/lounge/WutheringWaves/feed?boardId=28"
                "&buffFilteringYN=N&limit=25&offset={}&order=NEW")
 WUWA_HEAD = re.compile(r"^(?:\[[^\]]+\]|「[^」]+」).{0,30}(?:이벤트|튜닝|의뢰)|^「?(?:종말 매트릭스|역경의 탑)")
@@ -420,12 +445,17 @@ def naver_named_imgs(contents: str) -> dict:
 
 
 def wuwa_lounge() -> Batch:
-    since, posts, teaser = now() - LOOKBACK, [], {}
+    since, posts, teaser, notes = now() - LOOKBACK, [], {}, []
+    known = {e.get("version") for e in load_image_schedule("wuwa")}
     for body in fetch_many({o: WUWA_LOUNGE.format(o) for o in range(4)}).values():
         for f in json.loads(body)["content"]["feeds"]:
             x = f["feed"]
             pub = datetime.strptime(x["createdDate"], "%Y%m%d%H%M%S").replace(tzinfo=KST)
             title = clean_text(x["title"])
+            m = re.search(r"버전 업데이트 소개 \| (\d\.\d) 버전", title)
+            if m and pub > now() - timedelta(days=42) and m.group(1) not in known:
+                notes.append({"title": title, "url": f"https://game.naver.com/lounge/WutheringWaves/board/detail/{x['feedId']}",
+                              "reason": "일정표가 이미지로만 공개됨"})
             if re.search(r"차\]", title):
                 teaser |= naver_named_imgs(x["contents"])
             if "예고" in title and "「" in title:       # 개별 공지 전에 올라오는 예고 글에서는 그림만 쓴다
@@ -436,6 +466,7 @@ def wuwa_lounge() -> Batch:
     if not posts:
         raise RuntimeError("라운지에서 공지를 찾지 못함")
     b = _wuwa_posts(posts)
+    b.issues += notes
     for ev in b.events:
         if not ev.img and teaser.get(norm(ev.title)):
             ev.img, ev.img_rank = small(teaser[norm(ev.title)]), 2
@@ -557,7 +588,7 @@ def nte_html() -> Batch:
             h2 = re.search(r"<h2[^>]*>(.*?)</h2>", m.group(3), re.S)
             title = html_to_text(h2.group(1) if h2 else m.group(3)).split("\n")[0]
             pub = datetime.strptime(m.group(2), "%Y%m%d").replace(tzinfo=KST)
-            if pub > now() - LOOKBACK and not SKIP.search(title):
+            if pub > now() - LOOKBACK and (not SKIP.search(title) or "서버 점검 공지" in title):    # 버전 후반 픽업은 점검 공지에 실린다
                 links[m.group(1)] = (title, pub)
     bodies = fetch_many({k: f"{NTE}{k}.html" for k in links})
     b, posts, vers = Batch(), [], []
@@ -577,13 +608,17 @@ def nte_html() -> Batch:
         m = re.search(r"(\d\.\d)\s*버전", title)
         cur = vs.get(m.group(1)) if m else None
         ctx = Ctx(pub, KST, UTC8, *(cur[:3] if cur else (None, None, False)), ctx_versions(vs))
-        b.events += events_from_text("nte", title, text, ctx, url, NTE_HEAD if "업데이트 공지" in title else None, img)
+        mt = find_maintenance(text, Ctx(pub, KST)) if "서버 점검 공지" in title else None
+        if mt:             # "12월 2일 점검 완료 후" → 점검 종료 시각
+            text = re.sub(r"(\d{1,2}월 \d{1,2}일) (?:버전 업데이트|점검 완료|점검|업데이트) 후", mt[1].strftime(r"\1 %H:%M"), text)
+        b.events += events_from_text("nte", title, text, ctx, url, NTE_HEAD if re.search("업데이트 공지|서버 점검 공지", title) else None, img)
     for ev in b.events:       # "신규 한정 S급 캐릭터 「니샤」" -> "「니샤」 한정 보드"
         m = re.match(r"(?:신규 )?한정 S급 (캐릭터|아크) 「([^」]+)」\s*(복각)?", ev.title)
         if m:
             ev.title = f"「{m.group(2)}」 {'한정 보드' if m.group(1) == '캐릭터' else '아크 픽업'}{' (복각)' if m.group(3) else ''}"
             ev.sub = ""
         ev.title = re.sub(r"^(\d\.\d 버전 「시즌 패스」) 설명$", r"\1", ev.title)
+        ev.title = re.sub(r"^기간 한정 이벤트 (「[^」]+」)$", r"\1", ev.title)
     if not posts:
         raise RuntimeError("공지 목록을 읽지 못함")
     b.events += nte_rails(now())
@@ -641,15 +676,53 @@ def load_image_schedule(game: str) -> list[dict]:
     return json.loads(path.read_text("utf-8")).get(game, [])
 
 
-def silver_image() -> Batch:
+def image_events(game: str) -> Batch:
     b = Batch()
-    for e in load_image_schedule("silverpalace"):
-        ev = Event("silverpalace", e["cat"], e["title"], e.get("sub", ""), url=SP_PAGE + e["notice"], day_only=True,
+    for e in load_image_schedule(game):
+        ev = Event(game, e["cat"], e["title"], e.get("sub", ""), day_only=game == "silverpalace",
+                   url=SP_PAGE + e["notice"] if "notice" in e else WUWA_NEWS,
                    start=datetime.fromisoformat(e["start"]) if e.get("start") else None,
                    end=datetime.fromisoformat(e["end"]) if e.get("end") else None)
-        ev.keys = {norm(ev.title)}
+        ev.keys = {norm(ev.title), *e.get("keys", [])}
         b.events.append(ev)
     return b
+
+
+# ------------------------------------------------------------ 주기 콘텐츠
+
+# 공지 없이 정해진 주기로 초기화되는 엔드콘텐츠. (게임, 이름, 기준 회차 시작, 주기 일수 또는 "month")
+# 명조: 4.0 버전 이벤트 노트(공식 그림)의 12/7~1/4, 12/21~1/18. 원신·젠존제: HoYo 일정 API의 12월 회차.
+ROTATIONS = [
+    ("wuwa", "역경의 탑", datetime(2026, 12, 7, 5, tzinfo=KST), 28),
+    ("wuwa", "죽음의 노래와 바닷속 폐허", datetime(2026, 12, 21, 5, tzinfo=KST), 28),
+    ("genshin", "현실 속 환상극", datetime(2026, 12, 1, 5, tzinfo=KST), "month"),
+    ("genshin", "연월 나선", datetime(2026, 12, 16, 5, tzinfo=KST), "month"),
+    ("zzz", "시유 방어전", datetime(2026, 12, 11, 5, tzinfo=KST), 14),
+    ("zzz", "위험한 강습전", datetime(2026, 12, 18, 5, tzinfo=KST), 14),
+]
+ROTATION_URL = {"genshin": HOYO["genshin"]["url"], "zzz": HOYO["zzz"]["url"], "wuwa": WUWA_NEWS}
+
+
+def rotations(game: str, t: datetime) -> list[Event]:
+    """주기 콘텐츠의 지금 회차와 다음 회차."""
+    out = []
+    for g, name, first, cycle in ROTATIONS:
+        if g != game:
+            continue
+        if cycle == "month":
+            def nth(i, a=first):
+                y, m = divmod(a.year * 12 + a.month - 1 + i, 12)
+                return a.replace(year=y, month=m + 1)
+            u = t.astimezone(KST)
+            n = (u.year - first.year) * 12 + u.month - first.month
+            n -= nth(n) > t
+        else:
+            def nth(i, a=first, c=timedelta(days=cycle)):
+                return a + c * i
+            n = (t - first) // timedelta(days=cycle)
+        for i in (n, n + 1):
+            out.append(Event(game, "endgame", name, start=nth(i), end=nth(i + 1) - timedelta(minutes=1), url=ROTATION_URL[game]))
+    return out
 
 
 # --------------------------------------------------------- 아주르 프로밀리아
