@@ -10,12 +10,15 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
-<script>try{const t=JSON.parse(localStorage.getItem('makcha')||'{}').theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script>try{const m=JSON.parse(localStorage.getItem('makcha')||'{}');if(m.theme)document.documentElement.dataset.theme=m.theme;if(m.look==='text')document.documentElement.dataset.look='text'}catch{}</script>
 </head>
 <body>
 <header class="top">
   <h1 class="brand">막차</h1>
   <p class="fresh" id="fresh" role="status">일정을 불러오는 중</p>
+  <div class="look" role="group" aria-label="화면 버전">
+    <button type="button" data-look="pic">그림</button><button type="button" data-look="text">글자</button>
+  </div>
   <button class="btn-text" id="theme" type="button">어둡게</button>
 </header>
 
@@ -23,6 +26,8 @@
   <section class="sign" id="sign" aria-label="가장 먼저 끝나는 일정" hidden></section>
   <p class="banner" id="banner" role="alert" hidden></p>
 
+  <div class="layout">
+  <div class="primary">
   <div class="games" id="games" role="group" aria-label="게임 골라 보기"></div>
   <div class="views" role="tablist" aria-label="보기 방식">
     <button role="tab" id="tab-board" aria-controls="view" data-view="board" type="button">마감순</button>
@@ -34,6 +39,12 @@
     <label class="hide-done"><input type="checkbox" id="hideDone"> 끝낸 일정 숨기기</label>
   </div>
   <div id="view" role="tabpanel"></div>
+  </div>
+  <aside class="side" id="side" aria-labelledby="sideTitle" hidden>
+    <h2 id="sideTitle">주간 숙제</h2>
+    <div id="sideWeek"></div>
+  </aside>
+  </div>
 
   <details class="status" id="statusBox">
     <summary>수집 상태와 출처</summary>

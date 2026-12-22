@@ -23,8 +23,10 @@ const safeUrl = (u) => (/^https:\/\//.test(u || '') ? u : null);
 /* ---------- 저장 상태 ---------- */
 let mem = {};
 try { mem = JSON.parse(localStorage.getItem('makcha') || '{}'); } catch { /* 저장소 차단 시 이번 방문에만 유지 */ }
-const { done, week, hideDone, view, theme } = mem;
-mem = { done: done || {}, week: week || {}, hideDone: !!hideDone, view: ['board', 'line', 'week'].includes(view) ? view : 'board', theme, games: mem.games || [], cats: mem.cats || [] };   // games·cats가 비어 있으면 전체
+const { done, week, hideDone, view, theme, look } = mem;
+mem = { done: done || {}, week: week || {}, hideDone: !!hideDone, view: ['board', 'line', 'week'].includes(view) ? view : 'board', theme, look: look === 'text' ? 'text' : 'pic', games: mem.games || [], cats: mem.cats || [] };   // games·cats가 비어 있으면 전체
+const isText = () => mem.look === 'text';       // 글자 버전: 그림을 전혀 불러오지 않는다
+const curView = () => (isText() && mem.view === 'week' ? 'board' : mem.view);   // 글자 버전의 주간 숙제는 옆 칸에 늘 보인다
 const save = () => { try { localStorage.setItem('makcha', JSON.stringify(mem)); } catch { /* 위와 같음 */ } };
 const toggleIn = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
@@ -105,6 +107,7 @@ function setDone(x, on) {
 const gv = (id) => `--g:var(--${id})`;
 const picCache = new Map();                    // 매분 다시 그릴 때 그림이 깜빡이지 않도록 요소를 재사용
 function icon(gid) {
+  if (isText()) return el('span', { class: 'dot', style: gv(gid) });
   const src = safeUrl(art[gid]?.icon);
   const box = el('span', { class: 'ico', style: gv(gid) });
   if (src) box.append(el('img', { src, alt: '', onerror: (e) => e.target.remove() }));
@@ -153,12 +156,15 @@ function renderFilters(now) {
     el('button', { class: 'chip', type: 'button', 'data-k': 'c-all', 'aria-pressed': String(!mem.cats.length && !mem.games.length), onclick: () => { mem.cats = []; mem.games = []; save(); render(); } }, '전체'),
     ...Object.entries(CATS).map(([k, v]) => el('button', { class: 'chip', type: 'button', 'data-k': 'c-' + k, 'aria-pressed': String(mem.cats.includes(k)), onclick: () => { mem.cats = toggleIn(mem.cats, k); save(); render(); } }, v)));
   $('hideDone').checked = mem.hideDone;
-  $('catRow').hidden = mem.view === 'week';
+  $('catRow').hidden = curView() === 'week';
+  $('tab-week').hidden = isText();
+  $('side').hidden = !isText();
+  for (const b of document.querySelectorAll('.look button')) b.setAttribute('aria-pressed', String(b.dataset.look === mem.look));
   for (const b of document.querySelectorAll('.views button')) {
-    const on = b.dataset.view === mem.view;
+    const on = b.dataset.view === curView();
     b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
   }
-  $('view').setAttribute('aria-labelledby', 'tab-' + mem.view);
+  $('view').setAttribute('aria-labelledby', 'tab-' + curView());
 }
 
 let target = null;
@@ -170,6 +176,13 @@ function renderSign(now) {
   const same = visible().filter((x) => x.e === target.e && x.game === target.game && x.id !== target.id && x.cat !== 'pickup' && !isDone(x) && (!x.s || x.s <= now)).length;
   box.style.cssText = gv(target.game);
   const t = target;
+  if (isText()) {
+    box.replaceChildren(
+      el('div', { class: 'stop' }, G[t.game].short),
+      el('div', {}, el('p', { class: 'lead' }, '가장 먼저 끝나는 일정'), el('p', { class: 'name' }, t.title), el('p', { class: 'lead' }, `${CATS[t.cat]}${same ? `, 같은 시각에 끝나는 일정 ${same}개 더` : ''}`)),
+      el('p', { class: 'count' }, el('b', { id: 'tick' }), el('span', {}, `${fmt(t.e, t.dayOnly)} 종료`)));
+    return tick();
+  }
   box.replaceChildren(
     picture('sign', t),
     el('div', { class: 'info' },
@@ -189,6 +202,23 @@ function tick() {
   $('tick').textContent = ms >= 3 * DAY ? left(ms) : `${pad(Math.floor(ms / HOUR))}:${pad(Math.floor(ms % HOUR / MIN))}:${pad(Math.floor(ms % MIN / 1000))}`;
 }
 
+/* 글자 버전의 한 줄 */
+function row(x, now, upcoming) {
+  const t = upcoming ? x.s - now : x.e ? x.e - now : null;
+  const heat = upcoming || t == null ? '' : t < DAY ? ' hot' : t < 3 * DAY ? ' warm' : '';
+  const when = upcoming ? `${fmt(x.s, x.dayOnly && kst(x.s).getUTCHours() === 0)} 시작` : x.e ? `${fmt(x.e, x.dayOnly)}까지` : '종료일 미공개';
+  const meta = [CATS[x.cat], x.sub, x.endEst && '종료 시각은 버전 주기로 계산한 예상값'].filter(Boolean).join(' · ');
+  const url = safeUrl(x.url);
+  return el('li', { class: `row${heat}${isDone(x) ? ' done' : ''}`, style: gv(x.game) },
+    el('div', { class: 'g' }, el('span', { class: 'badge' }, G[x.game].short)),
+    el('div', { class: 'main' },
+      el('p', { class: 't' }, url ? el('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, x.title) : x.title),
+      el('p', { class: 'm' }, meta)),
+    el('div', { class: 'when' }, when),
+    el('div', { class: 'left' }, t == null ? '' : left(t) + (upcoming ? ' 뒤' : '')),
+    x.release || (upcoming && !isDone(x)) ? el('span') : el('label', { class: 'tick' }, el('input', { type: 'checkbox', checked: isDone(x), 'data-k': 'd-' + x.id, 'aria-label': `${G[x.game].name} ${x.title} 끝냄`, onchange: (ev) => setDone(x, ev.target.checked) })));
+}
+/* 그림 버전의 카드 */
 function card(x, now, upcoming) {
   const t = upcoming ? x.s - now : x.e ? x.e - now : null;
   const heat = upcoming || t == null ? '' : t < DAY ? ' hot' : t < 3 * DAY ? ' warm' : '';
@@ -221,7 +251,7 @@ function renderBoard(now) {
     const calm = !/안에 끝남/.test(name), fold = calm && !opened.has(name) && list.length > MORE + 1;
     return el('section', { class: `group ${cls || ''}` },
       el('h2', {}, name, el('span', {}, `${list.length}개`)),
-      el('ul', { class: 'cards' }, (fold ? list.slice(0, MORE) : list).map((x) => card(x, now, up))),
+      el('ul', { class: isText() ? 'rows' : 'cards' }, (fold ? list.slice(0, MORE) : list).map((x) => (isText() ? row : card)(x, now, up))),
       fold && el('button', { class: 'more', type: 'button', onclick: () => { opened.add(name); render(); } }, `${list.length - MORE}개 더 보기`));
   });
 }
@@ -252,7 +282,7 @@ function renderLine(now) {
       const text = x.sub && x.cat === 'pickup' ? `${x.title}: ${x.sub}` : x.title;
       const tip = `${x.title}${x.sub ? ` (${x.sub})` : ''}\n${x.s ? fmt(x.s) : '?'} ~ ${x.e ? fmt(x.e, x.dayOnly) : '미공개'}${x.endEst ? ' (예상)' : ''}`;
       return el('a', { class: `bar ${x.cat}${x.endEst || !x.e ? ' est' : ''}${isDone(x) && x.cat !== 'version' ? ' done' : ''}`, href: safeUrl(x.url), target: '_blank', rel: 'noopener noreferrer', title: tip,
-        style: `left:${pct(s)}%;width:calc(${pct(e) - pct(s)}% - 2px);top:${r * 38}px` }, el('span', {}, x.cat !== 'version' && picture('bar', x), el('em', {}, text)));
+        style: `left:${pct(s)}%;width:calc(${pct(e) - pct(s)}% - 2px);top:${r * 38}px` }, el('span', {}, x.cat !== 'version' && !isText() && picture('bar', x), el('em', {}, text)));
     });
     return [el('div', { style: gv(g.id) }, el('div', { class: 'lane-name' }, icon(g.id), g.name), el('div', { class: 'lane', style: `--n:${rows.length}` }, bars))];
   });
@@ -297,7 +327,8 @@ function render() {
   // 다시 그려도 키보드 포커스와 타임라인 위치를 유지
   const key = document.activeElement?.dataset?.k, x = document.querySelector('.line')?.scrollLeft;
   renderFilters(now); renderSign(now);
-  $('view').replaceChildren(...{ board: renderBoard, line: renderLine, week: renderWeekly }[mem.view](now));
+  $('view').replaceChildren(...{ board: renderBoard, line: renderLine, week: renderWeekly }[curView()](now));
+  $('sideWeek').replaceChildren(...(isText() ? renderWeekly(now) : []));
   const all = data.games.flatMap((g) => chores(g, now)), n = all.filter(([k]) => mem.week[k]).length;
   $('weekCount').textContent = `${n}/${all.length}`;
   renderStatus();
@@ -329,8 +360,11 @@ async function load() {
 for (const b of document.querySelectorAll('.views button')) b.addEventListener('click', () => { mem.view = b.dataset.view; save(); render(); });
 document.querySelector('.views').addEventListener('keydown', (e) => {
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  const v = ['board', 'line', 'week'];
-  mem.view = v[(v.indexOf(mem.view) + (e.key === 'ArrowRight' ? 1 : 2)) % 3]; save(); render(); $('tab-' + mem.view).focus();
+  const v = isText() ? ['board', 'line'] : ['board', 'line', 'week'];
+  mem.view = v[(v.indexOf(curView()) + (e.key === 'ArrowRight' ? 1 : v.length - 1)) % v.length]; save(); render(); $('tab-' + mem.view).focus();
+});
+for (const b of document.querySelectorAll('.look button')) b.addEventListener('click', () => {
+  mem.look = b.dataset.look; document.documentElement.dataset.look = mem.look; save(); render();
 });
 $('hideDone').addEventListener('change', (e) => { mem.hideDone = e.target.checked; save(); render(); });
 const dark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
