@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T00:32:36+09:00",
+ "generatedAt": "2026-12-23T00:46:27+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -297,7 +297,7 @@
      "label": "인게임 공지 API",
      "why": "이벤트 없음, 픽업 없음, 버전 기간 없음",
      "ok": true,
-     "count": 9
+     "count": 10
     },
     {
      "stage": 4,
@@ -309,29 +309,36 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:32:34+00:00"
+   "lastSuccess": "2026-12-22T15:46:25+00:00"
   },
   "wuwa": {
    "ok": true,
    "tried": [
     {
      "stage": 3,
-     "label": "공식 홈페이지 공지 API",
+     "label": "공식 이미지 일정표(옮겨 적음)",
      "why": "",
+     "ok": true,
+     "count": 12
+    },
+    {
+     "stage": 3,
+     "label": "공식 홈페이지 공지 API",
+     "why": "버전 기간 없음",
      "ok": true,
      "count": 14
     },
     {
      "stage": 3,
      "label": "공식 네이버 라운지 API",
-     "why": "픽업 없음",
+     "why": "",
      "ok": true,
      "count": 35
     }
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:32:36+00:00"
+   "lastSuccess": "2026-12-22T15:46:27+00:00"
   },
   "zzz": {
    "ok": true,
@@ -355,14 +362,12 @@
      "label": "인게임 공지 API",
      "why": "이벤트 없음, 픽업 없음, 버전 기간 없음",
      "ok": true,
-     "count": 12
+     "count": 14
     }
    ],
-   "gaps": [
-    "픽업 없음"
-   ],
+   "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:32:33+00:00"
+   "lastSuccess": "2026-12-22T15:46:24+00:00"
   },
   "nte": {
    "ok": true,
@@ -372,12 +377,12 @@
      "label": "공식 홈페이지 공지",
      "why": "",
      "ok": true,
-     "count": 23
+     "count": 35
     }
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:32:33+00:00"
+   "lastSuccess": "2026-12-22T15:46:23+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -394,12 +399,12 @@
      "label": "공식 이미지 일정표(옮겨 적음)",
      "why": "이벤트 없음",
      "ok": true,
-     "count": 11
+     "count": 14
     }
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:32:35+00:00"
+   "lastSuccess": "2026-12-22T15:46:25+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -414,7 +419,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:32:36+00:00"
+   "lastSuccess": "2026-12-22T15:46:26+00:00"
   },
   "endfield": {
    "ok": true,
@@ -429,7 +434,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:32:34+00:00"
+   "lastSuccess": "2026-12-22T15:46:25+00:00"
   },
   "ananta": {
    "ok": true,
@@ -444,7 +449,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:32:34+00:00",
+   "lastSuccess": "2026-12-22T15:46:25+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -507,7 +512,9 @@
    "stage": 3,
    "source": "공식 네이버 라운지 API",
    "sub": "양양 · 현령",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMDFfMTUx/MDAxNzk2MTA0NDQ1OTY1.TUwjkDHM97UK6Q44EerwtIVFnHKBcmfrbtL0Zv6JAHUg.fuxX4M9j9QnvO_Rkll93svAU8NoJIYlcL85ytAqEiUgg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMDFfMTUx/MDAxNzk2MTA0NDQ1OTY1.TUwjkDHM97UK6Q44EerwtIVFnHKBcmfrbtL0Zv6JAHUg.fuxX4M9j9QnvO_Rkll93svAU8NoJIYlcL85ytAqEiUgg.JPEG/KR.jpg?type=w640",
+   "name": "양양 · 현령",
+   "kind": "캐릭터"
   },
   {
    "id": "7295e3572d5f",
@@ -519,7 +526,9 @@
    "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8534198",
    "stage": 3,
    "source": "공식 네이버 라운지 API",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMDFfMTcy/MDAxNzk2MTA1NzY1MDg5.aWtKg-zG6-gVi88YPFS6jS_nXt-C3uSVNuLzn74FVbEg.m8LFmfJ7Mx01x_Wp2xq2E76TDXKvbwWS2qtlJUCzZOEg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMDFfMTcy/MDAxNzk2MTA1NzY1MDg5.aWtKg-zG6-gVi88YPFS6jS_nXt-C3uSVNuLzn74FVbEg.m8LFmfJ7Mx01x_Wp2xq2E76TDXKvbwWS2qtlJUCzZOEg.JPEG/KR.jpg?type=w640",
+   "name": "노을에 깃든 이슬",
+   "kind": "무기"
   },
   {
    "id": "bc1aa066d192",
@@ -532,7 +541,9 @@
    "stage": 3,
    "source": "공식 네이버 라운지 API",
    "sub": "히유키",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjA5MDhfMTc4/MDAxNzg4ODY0MjExOTQ0.LH274A3DH_0vZOXsr-hH-d08xI8QJxROJa3bhFqtj9Eg.0MMJukwgUajJwTDIR5PtcorADjIxMD-rXFF4SCnolbYg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjA5MDhfMTc4/MDAxNzg4ODY0MjExOTQ0.LH274A3DH_0vZOXsr-hH-d08xI8QJxROJa3bhFqtj9Eg.0MMJukwgUajJwTDIR5PtcorADjIxMD-rXFF4SCnolbYg.JPEG/KR.jpg?type=w640",
+   "name": "히유키",
+   "kind": "캐릭터"
   },
   {
    "id": "9393db1cd92a",
@@ -545,7 +556,9 @@
    "stage": 3,
    "source": "공식 네이버 라운지 API",
    "sub": "수수",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMDFfMTg2/MDAxNzk2MTA0NjE5NDE1.TNaOId-c9lNHAcpakplvcJm6QCwenrMQkqz8U-v2w50g.Dy5AHXjrvR8ob8th8WXzB5MqwrJlFvPCPD1Hct_pjXsg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMDFfMTg2/MDAxNzk2MTA0NjE5NDE1.TNaOId-c9lNHAcpakplvcJm6QCwenrMQkqz8U-v2w50g.Dy5AHXjrvR8ob8th8WXzB5MqwrJlFvPCPD1Hct_pjXsg.JPEG/KR.jpg?type=w640",
+   "name": "수수",
+   "kind": "캐릭터"
   },
   {
    "id": "b598f15c52d1",
@@ -557,7 +570,9 @@
    "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8534198",
    "stage": 3,
    "source": "공식 네이버 라운지 API",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjA5MDhfMjg3/MDAxNzg4ODY0MzA1NTg2.brGHg6eQ_DgqsQy8EACQIob0dxVmbFkHzt_Ua_wlf4Ig.AvLHcjhJbSLc4QmwZVhO4X2HphAbcIKS8xm0MRs0LlIg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjA5MDhfMjg3/MDAxNzg4ODY0MzA1NTg2.brGHg6eQ_DgqsQy8EACQIob0dxVmbFkHzt_Ua_wlf4Ig.AvLHcjhJbSLc4QmwZVhO4X2HphAbcIKS8xm0MRs0LlIg.JPEG/KR.jpg?type=w640",
+   "name": "서린 불꽃",
+   "kind": "무기"
   },
   {
    "id": "82c0806fbfde",
@@ -581,7 +596,9 @@
    "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8534198",
    "stage": 3,
    "source": "공식 네이버 라운지 API",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMDFfNSAg/MDAxNzk2MTA0NTM2MTA4.GKzyO9GRw9RilCIY85gS8-MrxfdkQMlBi_Hi_eDbnakg.FbR8syYwMoJaqGZ7Q0eqA4zfRgUUfgAB_B-v_nmrrAsg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMDFfNSAg/MDAxNzk2MTA0NTM2MTA4.GKzyO9GRw9RilCIY85gS8-MrxfdkQMlBi_Hi_eDbnakg.FbR8syYwMoJaqGZ7Q0eqA4zfRgUUfgAB_B-v_nmrrAsg.JPEG/KR.jpg?type=w640",
+   "name": "아득히 푸른 하늘",
+   "kind": "무기"
   },
   {
    "id": "c803cba617ed",
@@ -641,6 +658,43 @@
    "source": "인게임 공지 API"
   },
   {
+   "id": "564292261d8c",
+   "game": "nte",
+   "cat": "pickup",
+   "title": "「Exe」 한정 보드",
+   "start": "2026-12-02T12:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261201/265318.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지",
+   "name": "Exe",
+   "kind": "캐릭터"
+  },
+  {
+   "id": "f9fd9b67e78b",
+   "game": "nte",
+   "cat": "event",
+   "title": "「기상천외 카드 뒤집기」",
+   "start": "2026-12-10T06:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261201/265318.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "0922e8b71f49",
+   "game": "nte",
+   "cat": "pickup",
+   "title": "「만인의 갈망」 아크 픽업 (복각)",
+   "start": "2026-12-02T12:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261201/265318.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지",
+   "name": "만인의 갈망 (복각)",
+   "kind": "아크"
+  },
+  {
    "id": "4752d5612b2f",
    "game": "nte",
    "cat": "event",
@@ -659,6 +713,17 @@
    "start": "2026-11-11T12:00+09:00",
    "end": "2026-12-23T06:59+09:00",
    "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "9503dde1dda7",
+   "game": "nte",
+   "cat": "event",
+   "title": "「시티 오너」",
+   "start": "2026-12-02T12:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261201/265318.html",
    "stage": 4,
    "source": "공식 홈페이지 공지"
   },
@@ -683,6 +748,32 @@
    "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
    "stage": 4,
    "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "5138e2b99f3e",
+   "game": "nte",
+   "cat": "pickup",
+   "title": "「점선 너머」 아크 픽업",
+   "start": "2026-12-02T12:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261201/265318.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지",
+   "name": "점선 너머",
+   "kind": "아크"
+  },
+  {
+   "id": "efe088cf9147",
+   "game": "nte",
+   "cat": "pickup",
+   "title": "「카오스」 한정 보드 (복각)",
+   "start": "2026-12-02T12:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261201/265318.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지",
+   "name": "카오스 (복각)",
+   "kind": "캐릭터"
   },
   {
    "id": "5ed60d774e7a",
@@ -749,7 +840,9 @@
    "url": "https://endfield.gryphline.com/ko-kr/news",
    "stage": 3,
    "source": "인게임 공지 API",
-   "sub": "케르"
+   "sub": "케르",
+   "name": "케르",
+   "kind": "캐릭터"
   },
   {
    "id": "21b10e859885",
@@ -843,6 +936,17 @@
    "source": "HoYo 일정 API(한국어)"
   },
   {
+   "id": "6c0043243b24",
+   "game": "wuwa",
+   "cat": "endgame",
+   "title": "역경의 탑",
+   "start": "2026-12-07T05:00+09:00",
+   "end": "2027-01-04T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 4,
+   "source": "초기화 주기로 계산"
+  },
+  {
    "id": "10e4dab21fb4",
    "game": "zzz",
    "cat": "event",
@@ -877,7 +981,9 @@
    "stage": 3,
    "source": "공식 홈페이지 공지 API",
    "sub": "신데렐라",
-   "img": "https://s.elementagames.com/official/image/20261209/7f8f9b9c6eba44bf8f9437f4638a3376.png"
+   "img": "https://s.elementagames.com/official/image/20261209/7f8f9b9c6eba44bf8f9437f4638a3376.png",
+   "name": "신데렐라",
+   "kind": "캐릭터"
   },
   {
    "id": "b078a3418184",
@@ -890,7 +996,9 @@
    "stage": 3,
    "source": "공식 홈페이지 공지 API",
    "sub": "돌 속의 흐르는 불 수수께끼",
-   "img": "https://s.elementagames.com/official/image/20261209/c0140f4807c74b44877f0f6260d727c2.jpg"
+   "img": "https://s.elementagames.com/official/image/20261209/c0140f4807c74b44877f0f6260d727c2.jpg",
+   "name": "돌 속의 흐르는 불 수수께끼",
+   "kind": "독백"
   },
   {
    "id": "ccc0485c03f1",
@@ -914,7 +1022,22 @@
    "url": "https://azurpromilia.nexon.com/news/event/3606215",
    "stage": 3,
    "source": "공식 공지 게시판 API",
-   "img": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/c4774e52-e768-4824-bb26-282d8eea2fe2/%EB%B0%9C%EB%8F%84%EC%9D%98%EC%97%AC%EC%9A%B4%EC%8D%B8%EB%84%A4%EC%9D%BC.png"
+   "sub": "요괴 그림자 섬멸",
+   "img": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/c4774e52-e768-4824-bb26-282d8eea2fe2/%EB%B0%9C%EB%8F%84%EC%9D%98%EC%97%AC%EC%9A%B4%EC%8D%B8%EB%84%A4%EC%9D%BC.png",
+   "name": "요괴 그림자 섬멸",
+   "kind": "영자"
+  },
+  {
+   "id": "b7c747c2ec10",
+   "game": "azurpromilia",
+   "cat": "endgame",
+   "title": "「변화의 고리」",
+   "start": "2026-12-22T05:00+09:00",
+   "end": "2027-01-05T04:59+09:00",
+   "url": "https://azurpromilia.nexon.com/news/event/3609655",
+   "stage": 3,
+   "source": "공식 공지 게시판 API",
+   "img": "https://dszw1qtcnsa5e.cloudfront.net/community/20261221/01457a81-15bc-441c-be74-ecbea803f7ba/%EC%8D%B8%EB%84%A4%EC%9D%BC.png"
   },
   {
    "id": "bba4c4fa5d04",
@@ -927,7 +1050,9 @@
    "stage": 3,
    "source": "공식 공지 게시판 API",
    "sub": "미나모토 치요",
-   "img": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/4dd91b45-1547-4587-8d92-8f5744d438fe/%EC%8D%B8%EB%84%A4%EC%9D%BC.png"
+   "img": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/4dd91b45-1547-4587-8d92-8f5744d438fe/%EC%8D%B8%EB%84%A4%EC%9D%BC.png",
+   "name": "미나모토 치요",
+   "kind": "캐릭터"
   },
   {
    "id": "5eab9c244b66",
@@ -966,18 +1091,6 @@
    "img": "https://dszw1qtcnsa5e.cloudfront.net/community/20261222/99257033-0093-41d9-8f51-f82855ca7935/%EA%B3%B5%EC%A7%80%EC%8D%B8%EB%84%A4%EC%9D%BC768x432.png"
   },
   {
-   "id": "12b09b521096",
-   "game": "azurpromilia",
-   "cat": "endgame",
-   "title": "심연 업데이트 – 변화의 고리",
-   "start": "2026-12-22T05:00+09:00",
-   "end": "2027-01-05T04:59+09:00",
-   "url": "https://azurpromilia.nexon.com/news/event/3609655",
-   "stage": 3,
-   "source": "공식 공지 게시판 API",
-   "img": "https://dszw1qtcnsa5e.cloudfront.net/community/20261221/01457a81-15bc-441c-be74-ecbea803f7ba/%EC%8D%B8%EB%84%A4%EC%9D%BC.png"
-  },
-  {
    "id": "a010267217ee",
    "game": "azurpromilia",
    "cat": "event",
@@ -1000,7 +1113,9 @@
    "stage": 1,
    "source": "HoYo 일정 API(한국어)",
    "img": "https://act-webstatic.hoyoverse.com/hk4e/e20200928calculate/item_icon/6b21d489/0f7dacc54bbdd8c7c7be3a81d383ef68.png?x-oss-process=image/resize,w_480",
-   "imgIcon": true
+   "imgIcon": true,
+   "name": "다니카",
+   "kind": "캐릭터"
   },
   {
    "id": "9a2f87aea40c",
@@ -1012,7 +1127,9 @@
    "url": "https://genshin.hoyoverse.com/ko/news",
    "stage": 1,
    "source": "HoYo 일정 API(한국어)",
-   "img": "https://fastcdn.hoyoverse.com/content-v2/hk4e/168308/6f111243f9157a809cc27d3acf23fe93_4925755726929933902.jpg?x-oss-process=image/resize,w_480"
+   "img": "https://fastcdn.hoyoverse.com/content-v2/hk4e/168308/6f111243f9157a809cc27d3acf23fe93_4925755726929933902.jpg?x-oss-process=image/resize,w_480",
+   "name": "아나스타샤",
+   "kind": "캐릭터"
   },
   {
    "id": "7173d93e6700",
@@ -1025,7 +1142,9 @@
    "stage": 1,
    "source": "HoYo 일정 API(한국어)",
    "img": "https://act-webstatic.hoyoverse.com/hk4e/e20200928calculate/item_icon/6b21d489/16afe78e6c6c74126f27372003b575d5.png?x-oss-process=image/resize,w_480",
-   "imgIcon": true
+   "imgIcon": true,
+   "name": "은빛 백야, 봄의 파도",
+   "kind": "무기"
   },
   {
    "id": "7e8c6bd97f70",
@@ -1110,7 +1229,9 @@
    "stage": 3,
    "source": "인게임 공지 API",
    "sub": "로시",
-   "endEst": true
+   "endEst": true,
+   "name": "로시",
+   "kind": "캐릭터"
   },
   {
    "id": "8cf3dbd3aaa1",
@@ -1134,7 +1255,9 @@
    "stage": 3,
    "source": "인게임 공지 API",
    "sub": "늑대의 혈흔",
-   "endEst": true
+   "endEst": true,
+   "name": "늑대의 혈흔",
+   "kind": "무기"
   },
   {
    "id": "3feb15d37f12",
@@ -1171,6 +1294,17 @@
    "stage": 3,
    "source": "인게임 공지 API",
    "endEst": true
+  },
+  {
+   "id": "cac625b6d024",
+   "game": "zzz",
+   "cat": "endgame",
+   "title": "시유 방어전",
+   "start": "2026-12-25T05:00+09:00",
+   "end": "2027-01-08T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 4,
+   "source": "초기화 주기로 계산"
   },
   {
    "id": "ce8f1560ed9f",
@@ -1279,6 +1413,19 @@
    "source": "HoYo 일정 API(한국어)"
   },
   {
+   "id": "1f96ef9a5923",
+   "game": "zzz",
+   "cat": "pickup",
+   "title": "몽환의 흑염, 은하의 운율 W-엔진 픽업",
+   "start": "2026-12-02T12:00+09:00",
+   "end": "2027-01-12T15:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "name": "몽환의 흑염, 은하의 운율",
+   "kind": "W-엔진"
+  },
+  {
    "id": "ea8be7db933f",
    "game": "zzz",
    "cat": "pickup",
@@ -1289,7 +1436,9 @@
    "stage": 1,
    "source": "HoYo 일정 API(한국어)",
    "img": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/c80ec48e6ef90f81dac4e5dd2c61a736.png?x-oss-process=image/resize,w_480",
-   "imgIcon": true
+   "imgIcon": true,
+   "name": "무수한 별을 줄게",
+   "kind": "W-엔진"
   },
   {
    "id": "8853a857569e",
@@ -1302,20 +1451,9 @@
    "stage": 1,
    "source": "HoYo 일정 API(한국어)",
    "img": "https://act-webstatic.hoyoverse.com/game_record/zzzv2/role_square_avatar/role_square_avatar_1401.png?x-oss-process=image/resize,w_480",
-   "imgIcon": true
-  },
-  {
-   "id": "a53fdd7a96b0",
-   "game": "zzz",
-   "cat": "pickup",
-   "title": "타오르는 숨결, 칭송의 야상곡 W-엔진 픽업",
-   "start": "2026-12-02T10:00+09:00",
-   "end": "2027-01-12T15:59+09:00",
-   "url": "https://zenless.hoyoverse.com/ko-kr/news",
-   "stage": 1,
-   "source": "HoYo 일정 API(한국어)",
-   "img": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/3f12c075cc4e1bcb9ba936e7d6134d55.png?x-oss-process=image/resize,w_480",
-   "imgIcon": true
+   "imgIcon": true,
+   "name": "앨리스",
+   "kind": "캐릭터"
   },
   {
    "id": "b897911eb860",
@@ -1328,7 +1466,9 @@
    "stage": 1,
    "source": "HoYo 일정 API(한국어)",
    "img": "https://act-webstatic.hoyoverse.com/game_record/zzzv2/role_square_avatar/role_square_avatar_1601.png?x-oss-process=image/resize,w_480",
-   "imgIcon": true
+   "imgIcon": true,
+   "name": "태양을 가져온 자, 로빈",
+   "kind": "캐릭터"
   },
   {
    "id": "724c63331d62",
@@ -1339,7 +1479,9 @@
    "end": "2027-01-13T06:59+09:00",
    "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
    "stage": 4,
-   "source": "공식 홈페이지 공지"
+   "source": "공식 홈페이지 공지",
+   "name": "e8=Q#",
+   "kind": "아크"
   },
   {
    "id": "85489da8eb99",
@@ -1350,7 +1492,9 @@
    "end": "2027-01-13T06:59+09:00",
    "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
    "stage": 4,
-   "source": "공식 홈페이지 공지"
+   "source": "공식 홈페이지 공지",
+   "name": "금기의 문 (복각)",
+   "kind": "아크"
   },
   {
    "id": "68d0da4b6bf3",
@@ -1361,7 +1505,9 @@
    "end": "2027-01-13T06:59+09:00",
    "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
    "stage": 4,
-   "source": "공식 홈페이지 공지"
+   "source": "공식 홈페이지 공지",
+   "name": "니샤",
+   "kind": "캐릭터"
   },
   {
    "id": "2dde46168f8e",
@@ -1372,7 +1518,9 @@
    "end": "2027-01-13T06:59+09:00",
    "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
    "stage": 4,
-   "source": "공식 홈페이지 공지"
+   "source": "공식 홈페이지 공지",
+   "name": "일로이 (복각)",
+   "kind": "캐릭터"
   },
   {
    "id": "aaba2f8374cb",
@@ -1432,6 +1580,17 @@
    "source": "공식 홈페이지 공지 API"
   },
   {
+   "id": "85d769b8d430",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「울림의 영역」 육성 재료 한정 2배 이벤트",
+   "start": "2027-01-07T05:00+09:00",
+   "end": "2027-01-14T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)"
+  },
+  {
    "id": "889c23e41292",
    "game": "nte",
    "cat": "endgame",
@@ -1454,7 +1613,9 @@
    "stage": 3,
    "source": "공식 네이버 라운지 API",
    "sub": "모니에",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjA5MDhfNTcg/MDAxNzg4ODY0NDQ3OTYx.nROJ1pzz21qN6V2_k07tu0qaUud8kCTYZURltxdxrxkg.7H8vhcvMm3rIdK8IvH-Uk2tgEzcXO-0tsy6xb9kJCSsg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjA5MDhfNTcg/MDAxNzg4ODY0NDQ3OTYx.nROJ1pzz21qN6V2_k07tu0qaUud8kCTYZURltxdxrxkg.7H8vhcvMm3rIdK8IvH-Uk2tgEzcXO-0tsy6xb9kJCSsg.JPEG/KR.jpg?type=w640",
+   "name": "모니에",
+   "kind": "캐릭터"
   },
   {
    "id": "5df33544e20f",
@@ -1466,7 +1627,9 @@
    "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608859",
    "stage": 3,
    "source": "공식 네이버 라운지 API",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjA5MDhfMzgg/MDAxNzg4ODY0NTQxNjEy.zW5qnih86acGYrY9J2z9WBvHAiFOAfhIoFXrLEn42jEg.hRW3qhxy1Nq3VV3Q9SqjKbBr0hjnGENdoxDYnnjbqGAg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjA5MDhfMzgg/MDAxNzg4ODY0NTQxNjEy.zW5qnih86acGYrY9J2z9WBvHAiFOAfhIoFXrLEn42jEg.hRW3qhxy1Nq3VV3Q9SqjKbBr0hjnGENdoxDYnnjbqGAg.JPEG/KR.jpg?type=w640",
+   "name": "별하늘 연산 측정기",
+   "kind": "무기"
   },
   {
    "id": "71c5c871967e",
@@ -1479,7 +1642,9 @@
    "stage": 3,
    "source": "공식 네이버 라운지 API",
    "sub": "에이메스",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMTlfMjUw/MDAxNzk3Njc4NDQ3NjQ0.aM6rspTalkHQ2vHqPwbEKaLrh8wiFfdK6phwDc_CJwAg.x95ITxXZGyqAafLnebJ0fzHjKt1Ucuvcl5PED3YlHjog.JPEG/kr.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMTlfMjUw/MDAxNzk3Njc4NDQ3NjQ0.aM6rspTalkHQ2vHqPwbEKaLrh8wiFfdK6phwDc_CJwAg.x95ITxXZGyqAafLnebJ0fzHjKt1Ucuvcl5PED3YlHjog.JPEG/kr.jpg?type=w640",
+   "name": "에이메스",
+   "kind": "캐릭터"
   },
   {
    "id": "0679ae9405a0",
@@ -1491,7 +1656,9 @@
    "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608835",
    "stage": 3,
    "source": "공식 네이버 라운지 API",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMThfMjIg/MDAxNzk3NjAzNTA5NzU0.NYXIOeL3xfhUZ356WInX5-DtTS1TdE32pwaERBA3n84g.WMPYYxggMY3DHGs9pIS15wR2Sb8-Fk55RyzvkHkFnFEg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMThfMjIg/MDAxNzk3NjAzNTA5NzU0.NYXIOeL3xfhUZ356WInX5-DtTS1TdE32pwaERBA3n84g.WMPYYxggMY3DHGs9pIS15wR2Sb8-Fk55RyzvkHkFnFEg.JPEG/KR.jpg?type=w640",
+   "name": "악몽의 욕망",
+   "kind": "무기"
   },
   {
    "id": "05478a965502",
@@ -1503,7 +1670,9 @@
    "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608859",
    "stage": 3,
    "source": "공식 네이버 라운지 API",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMTlfNjIg/MDAxNzk3Njc4NDczMTYx.4Px7_tcQA3hZy95lOtxW0bpK60DcILypzRMMi28fjB8g.EWTuBFHhPsJnfNZMaZ84WFfrolYUoX2QqTF0HGdZeYEg.JPEG/kr.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMTlfNjIg/MDAxNzk3Njc4NDczMTYx.4Px7_tcQA3hZy95lOtxW0bpK60DcILypzRMMi28fjB8g.EWTuBFHhPsJnfNZMaZ84WFfrolYUoX2QqTF0HGdZeYEg.JPEG/kr.jpg?type=w640",
+   "name": "영원한 샛별",
+   "kind": "무기"
   },
   {
    "id": "067af8074532",
@@ -1516,7 +1685,20 @@
    "stage": 3,
    "source": "공식 네이버 라운지 API",
    "sub": "안나",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMThfMjY0/MDAxNzk3NjAzMDE0MzI3.kJNFq4RdKtYny-JKVHRGybVI71k-CsXz774ntTqFtpEg.fRfprgQe5v0CXtEMuSZzzTBnj5hv-AK_3Lwvg_gV1I0g.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMThfMjY0/MDAxNzk3NjAzMDE0MzI3.kJNFq4RdKtYny-JKVHRGybVI71k-CsXz774ntTqFtpEg.fRfprgQe5v0CXtEMuSZzzTBnj5hv-AK_3Lwvg_gV1I0g.JPEG/KR.jpg?type=w640",
+   "name": "안나",
+   "kind": "캐릭터"
+  },
+  {
+   "id": "e2b4e1895e33",
+   "game": "zzz",
+   "cat": "endgame",
+   "title": "위험한 강습전",
+   "start": "2027-01-01T05:00+09:00",
+   "end": "2027-01-15T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 4,
+   "source": "초기화 주기로 계산"
   },
   {
    "id": "7905f1e4e1d9",
@@ -1530,6 +1712,17 @@
    "source": "HoYo 일정 API(한국어)"
   },
   {
+   "id": "6f69365e8874",
+   "game": "wuwa",
+   "cat": "endgame",
+   "title": "죽음의 노래와 바닷속 폐허",
+   "start": "2026-12-21T05:00+09:00",
+   "end": "2027-01-18T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 4,
+   "source": "초기화 주기로 계산"
+  },
+  {
    "id": "33cede5b61ff",
    "game": "zzz",
    "cat": "pickup",
@@ -1540,7 +1733,9 @@
    "stage": 1,
    "source": "HoYo 일정 API(한국어)",
    "img": "https://act-webstatic.hoyoverse.com/game_record/zzzv2/role_square_avatar/role_square_avatar_1651.png?x-oss-process=image/resize,w_480",
-   "imgIcon": true
+   "imgIcon": true,
+   "name": "카프카",
+   "kind": "캐릭터"
   },
   {
    "id": "e7fea9e312fb",
@@ -1553,7 +1748,9 @@
    "stage": 1,
    "source": "HoYo 일정 API(한국어)",
    "img": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_u140pe/e4264bb9ba07b5d040967168edb81d17.png?x-oss-process=image/resize,w_480",
-   "imgIcon": true
+   "imgIcon": true,
+   "name": "천 갈래의 사라수",
+   "kind": "W-엔진"
   },
   {
    "id": "945213812760",
@@ -1638,7 +1835,9 @@
    "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
    "stage": 3,
    "source": "공식 이미지 일정표(옮겨 적음)",
-   "dayOnly": true
+   "dayOnly": true,
+   "name": "장미 전쟁",
+   "kind": "독백"
   },
   {
    "id": "4ce37bb6f8a2",
@@ -1651,7 +1850,9 @@
    "stage": 3,
    "source": "공식 이미지 일정표(옮겨 적음)",
    "sub": "붉은 장미",
-   "dayOnly": true
+   "dayOnly": true,
+   "name": "붉은 장미",
+   "kind": "캐릭터"
   },
   {
    "id": "bf0259caefb7",
@@ -1716,6 +1917,18 @@
    "img": "https://sdk.hoyoverse.com/upload/ann/2026/10/22/fb70b1a33d7faf5ac80522323a6dd8d4_4658613852691839665_transformed.png"
   },
   {
+   "id": "adf92b653f9b",
+   "game": "genshin",
+   "cat": "event",
+   "title": "「코스튬 선물·용맹」",
+   "start": "2026-12-16T12:00+09:00",
+   "end": "2027-01-27T06:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "img": "https://sdk.hoyoverse.com/upload/ann/2026/12/04/4c416d77d484ad485e799006cc82f923_4660377300706601831_transformed.jpg"
+  },
+  {
    "id": "4eaa559f0bf5",
    "game": "genshin",
    "cat": "version",
@@ -1737,6 +1950,17 @@
    "url": "https://genshin.hoyoverse.com/ko/news",
    "stage": 1,
    "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "163c48087274",
+   "game": "genshin",
+   "cat": "endgame",
+   "title": "현실 속 환상극",
+   "start": "2027-01-01T05:00+09:00",
+   "end": "2027-02-01T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 4,
+   "source": "초기화 주기로 계산"
   },
   {
    "id": "0ab7ad535c87",
@@ -1772,6 +1996,17 @@
    "source": "공식 홈페이지 공지 API"
   },
   {
+   "id": "cb7bb3222ae0",
+   "game": "wuwa",
+   "cat": "pass",
+   "title": "「선약 방송국」",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-02-01T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)"
+  },
+  {
    "id": "ebaa7fddfa74",
    "game": "wuwa",
    "cat": "event",
@@ -1781,6 +2016,53 @@
    "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/6066",
    "stage": 3,
    "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "8df7b25f98e1",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「흩날리는 선율」 에코 재료 한정 2배 이벤트",
+   "start": "2027-01-25T05:00+09:00",
+   "end": "2027-02-01T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)"
+  },
+  {
+   "id": "bc2b31d401a5",
+   "game": "wuwa",
+   "cat": "endgame",
+   "title": "역경의 탑",
+   "start": "2027-01-04T05:00+09:00",
+   "end": "2027-02-01T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 4,
+   "source": "초기화 주기로 계산"
+  },
+  {
+   "id": "de5aa9356568",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「꿈을 이루는 조율」 콜라보 이벤트",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)"
+  },
+  {
+   "id": "e01382fc9723",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「내일에 바치는 거짓말」 캐릭터 이벤트 튜닝",
+   "start": "2027-01-14T11:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "sub": "데니아",
+   "name": "데니아",
+   "kind": "캐릭터"
   },
   {
    "id": "524ede564c31",
@@ -1793,7 +2075,50 @@
    "stage": 3,
    "source": "공식 네이버 라운지 API",
    "sub": "루시",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMThfMjk1/MDAxNzk3NjAzODkxMTg2.N7DY3co52HowXXh4DLo1bD7bXflC97lef0p-reurd2Mg.15ElVYOnckRq_5ImwpTyJLxnnAn4GnUM9xiE7pV8C4gg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMThfMjk1/MDAxNzk3NjAzODkxMTg2.N7DY3co52HowXXh4DLo1bD7bXflC97lef0p-reurd2Mg.15ElVYOnckRq_5ImwpTyJLxnnAn4GnUM9xiE7pV8C4gg.JPEG/KR.jpg?type=w640",
+   "name": "루시",
+   "kind": "캐릭터"
+  },
+  {
+   "id": "802c4eb57c60",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「모래와 눈물의 새벽 노래」 캐릭터 이벤트 튜닝",
+   "start": "2027-01-14T11:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "sub": "루시엘",
+   "name": "루시엘",
+   "kind": "캐릭터"
+  },
+  {
+   "id": "4de973cb8256",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「물빛 하늘 아래 흩날리는 선인의 그림자」 캐릭터 이벤트 튜닝",
+   "start": "2027-01-14T11:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "sub": "청초",
+   "name": "청초",
+   "kind": "캐릭터"
+  },
+  {
+   "id": "b2cb3c866882",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「미야오」 무기 이벤트 튜닝",
+   "start": "2027-01-14T11:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "name": "미야오",
+   "kind": "무기"
   },
   {
    "id": "4155f196f181",
@@ -1805,7 +2130,9 @@
    "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608919",
    "stage": 3,
    "source": "공식 네이버 라운지 API",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMjFfMTI4/MDAxNzk3NzkwNDg5ODM2.fweq1K25J5eMaAMsE6PihMGmTy1WqIloC4HfiQHq3Pcg.w2s4xcY5uAcwRkLk2zUDYDzxr9-FEnd30InOfFvNqbkg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMjFfMTI4/MDAxNzk3NzkwNDg5ODM2.fweq1K25J5eMaAMsE6PihMGmTy1WqIloC4HfiQHq3Pcg.w2s4xcY5uAcwRkLk2zUDYDzxr9-FEnd30InOfFvNqbkg.JPEG/KR.jpg?type=w640",
+   "name": "스컬 스래셔",
+   "kind": "무기"
   },
   {
    "id": "b37f7a7c997d",
@@ -1829,7 +2156,47 @@
    "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608883",
    "stage": 3,
    "source": "공식 네이버 라운지 API",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMThfMTE4/MDAxNzk3NjA0MzI5ODkw.sQCusifc4XEwSZCqHdTsI-UmmdPcNQEVfF5jEhvNFuIg.NLxC1KhW2VYCZJCIUypgwffhzIFR_auYOT1F9twjkdEg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMThfMTE4/MDAxNzk3NjA0MzI5ODkw.sQCusifc4XEwSZCqHdTsI-UmmdPcNQEVfF5jEhvNFuIg.NLxC1KhW2VYCZJCIUypgwffhzIFR_auYOT1F9twjkdEg.JPEG/KR.jpg?type=w640",
+   "name": "스펙트럴 트리거",
+   "kind": "무기"
+  },
+  {
+   "id": "a1800b930556",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「신 연방 · 서막의 초대」",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "sub": "제5장 제1막 완료 시 별의 소리 300"
+  },
+  {
+   "id": "c48c5dfbce01",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「옥빛 구름」 무기 이벤트 튜닝",
+   "start": "2027-01-14T11:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "name": "옥빛 구름",
+   "kind": "무기"
+  },
+  {
+   "id": "262377c018cc",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「위조된 작은별」 무기 이벤트 튜닝",
+   "start": "2027-01-14T11:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "name": "위조된 작은별",
+   "kind": "무기"
   },
   {
    "id": "9d32cecbf479",
@@ -1842,7 +2209,9 @@
    "stage": 3,
    "source": "공식 네이버 라운지 API",
    "sub": "레베카",
-   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMjFfNDcg/MDAxNzk3Nzg5Mzc4NjEy.DTvp-YA5Xb9bVEuyp58vLC5fKf458v1ijv1wiyxFM1sg.xqFd3LKUT-fA6cdC-G1OmddH4CTB2OhmEeeh8_BZUxEg.JPEG/KR.jpg?type=w640"
+   "img": "https://nng-phinf.pstatic.net/MjAyNjEyMjFfNDcg/MDAxNzk3Nzg5Mzc4NjEy.DTvp-YA5Xb9bVEuyp58vLC5fKf458v1ijv1wiyxFM1sg.xqFd3LKUT-fA6cdC-G1OmddH4CTB2OhmEeeh8_BZUxEg.JPEG/KR.jpg?type=w640",
+   "name": "레베카",
+   "kind": "캐릭터"
   },
   {
    "id": "4cbdc5bd66ca",
@@ -1855,6 +2224,18 @@
    "stage": 3,
    "source": "공식 홈페이지 공지 API",
    "endEst": true
+  },
+  {
+   "id": "84da357ff931",
+   "game": "wuwa",
+   "cat": "endgame",
+   "title": "종말 매트릭스 제3주기 「악몽의 끝」 1단계",
+   "start": "2026-12-29T05:00+09:00",
+   "end": "2027-02-02T05:00+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/6066",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "sub": "4.1 버전 점검 전까지"
   },
   {
    "id": "4432c87859a2",
@@ -1947,6 +2328,28 @@
    "dayOnly": true
   },
   {
+   "id": "303ae28ce2cd",
+   "game": "wuwa",
+   "cat": "endgame",
+   "title": "죽음의 노래와 바닷속 폐허",
+   "start": "2027-01-18T05:00+09:00",
+   "end": "2027-02-15T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news",
+   "stage": 4,
+   "source": "초기화 주기로 계산"
+  },
+  {
+   "id": "6e4af87de780",
+   "game": "genshin",
+   "cat": "endgame",
+   "title": "연월 나선",
+   "start": "2027-01-16T05:00+09:00",
+   "end": "2027-02-16T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 4,
+   "source": "초기화 주기로 계산"
+  },
+  {
    "id": "22c7a723837d",
    "game": "silverpalace",
    "cat": "pass",
@@ -1995,6 +2398,43 @@
    "dayOnly": true
   },
   {
+   "id": "cfc470c71dce",
+   "game": "silverpalace",
+   "cat": "endgame",
+   "title": "「뫼비우스 회랑」",
+   "start": "2027-01-25T00:00+09:00",
+   "end": null,
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "sub": "상시 콘텐츠 개방",
+   "dayOnly": true
+  },
+  {
+   "id": "99391fd389a3",
+   "game": "silverpalace",
+   "cat": "endgame",
+   "title": "「브레인스토밍·조수 효과」",
+   "start": "2027-02-08T05:00+09:00",
+   "end": null,
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "dayOnly": true
+  },
+  {
+   "id": "32ab6d691db0",
+   "game": "silverpalace",
+   "cat": "event",
+   "title": "「일상 조달」",
+   "start": "2027-02-10T00:00+09:00",
+   "end": null,
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "dayOnly": true
+  },
+  {
    "id": "21d1daa38744",
    "game": "silverpalace",
    "cat": "event",
@@ -2017,19 +2457,9 @@
    "stage": 3,
    "source": "공식 이미지 일정표(옮겨 적음)",
    "sub": "분젠",
-   "dayOnly": true
-  },
-  {
-   "id": "9e4baf0c0512",
-   "game": "wuwa",
-   "cat": "endgame",
-   "title": "종말 매트릭스 제3주기",
-   "start": "2026-12-22T12:00+09:00",
-   "end": null,
-   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/6066",
-   "stage": 3,
-   "source": "공식 홈페이지 공지 API",
-   "sub": "4.4 버전까지"
+   "dayOnly": true,
+   "name": "분젠",
+   "kind": "캐릭터"
   }
  ]
 }
