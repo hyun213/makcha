@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import sys
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -85,6 +86,8 @@ def merge(base: list, new: list) -> None:
             hit.sub = hit.sub or hit.title.replace(" 픽업", "")
             hit.title = ev.title
         hit.start = hit.start or ev.start
+        if ev.img_rank > hit.img_rank:
+            hit.img, hit.img_rank = ev.img, ev.img_rank
         hit.sub = hit.sub or ("" if ev.sub in hit.title else ev.sub)
         if hit.end is None or (hit.end_est and ev.end and not ev.end_est):
             hit.end, hit.end_est, hit.day_only = ev.end, ev.end_est, ev.day_only
@@ -167,6 +170,10 @@ def to_json(e: S.Event) -> dict:
          "url": e.url, "stage": e.src[0], "source": e.src[1]}
     if e.sub:
         r["sub"] = e.sub
+    if e.img:
+        r["img"] = e.img
+        if e.img_rank == 1:
+            r["imgIcon"] = True
     if e.end_est:
         r["endEst"] = True
     if e.day_only:
@@ -174,13 +181,29 @@ def to_json(e: S.Event) -> dict:
     return r
 
 
+def drop_common_images(rows: list[dict]) -> None:
+    """이름이 다른 일정 셋 이상에 똑같이 붙은 그림은 공지 공통 머리 그림이므로 뺀다."""
+    used = Counter(e["img"] for e in rows if e.get("img"))
+    for e in rows:
+        if used[e.get("img")] >= 3:
+            del e["img"]
+            e.pop("imgIcon", None)
+
+
 def main() -> int:
     prev = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {}
     with ThreadPoolExecutor(len(GAMES)) as ex:
         res = dict(zip([g["id"] for g in GAMES], ex.map(lambda g: run_game(g, prev), GAMES)))
+    for r in res.values():
+        drop_common_images(r["events"])
+    try:
+        art = {**prev.get("art", {}), **S.app_art(GAMES)}
+    except Exception as e:  # noqa: BLE001 - 그림이 없어도 일정은 갱신한다
+        art = prev.get("art", {})
+        print("앱 아이콘을 받지 못함:", str(e)[:120])
     events = sorted((e for r in res.values() for e in r["events"] if e["end"] or e["start"]),
                     key=lambda e: (e["end"] or "9999", e["game"], e["title"]))
-    data = {"generatedAt": S.now().astimezone(KST).isoformat(timespec="seconds"), "stages": STAGE, "games": GAMES,
+    data = {"generatedAt": S.now().astimezone(KST).isoformat(timespec="seconds"), "stages": STAGE, "games": GAMES, "art": art,
             "status": {k: r["status"] for k, r in res.items()}, "events": events}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".tmp")
