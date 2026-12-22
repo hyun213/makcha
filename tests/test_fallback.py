@@ -99,13 +99,28 @@ class FallbackTest(unittest.TestCase):
         self.assertEqual(sum(r["title"] == cur.title for r in rows), 2)
         self.assertEqual(rows[0]["source"], "가")
 
+    def test_official_agent_and_engine_stay_apart(self):
+        a = ev("pickup", "태양 에이전트 픽업"), ev("pickup", "숨결 W-엔진 픽업")
+        o = ev("pickup", "태양 에이전트 픽업"), ev("pickup", "흑염 W-엔진 픽업")
+        for x in o:
+            x.keys = x.keys | {"official"}
+        base = list(a)
+        C.merge(base, list(o))
+        self.assertEqual([x.title for x in base], ["태양 에이전트 픽업", "흑염 W-엔진 픽업"])
+
+    def test_start_during_maintenance_moves_to_its_end(self):
+        v, p, e = ev("version", "7.3 버전", 20), ev("pickup", "별 픽업"), ev("endgame", "나선")
+        p.start = e.start = v.start - timedelta(hours=4)
+        C.after_maintenance([v, p, e])
+        self.assertEqual((p.start, e.start), (v.start, v.start - timedelta(hours=4)))
+
     def test_pickup_names(self):
         def f(title, sub="", game="wuwa"):
             r = C.show_name({"cat": "pickup", "game": game, "title": title, "sub": sub, "end": None})
             return r.get("name"), r.get("kind")
         self.assertEqual(f("「핏빛에 빠져든 밤」 캐릭터 이벤트 튜닝", "안나"), ("안나", "캐릭터"))
         self.assertEqual(f("「악몽의 욕망」 무기 이벤트 튜닝"), ("악몽의 욕망", "무기"))
-        self.assertEqual(f("「일로이」 한정 보드 (복각)"), ("일로이 (복각)", "캐릭터"))
+        self.assertEqual(f("「일로이」 한정 보드 (복각)"), ("일로이", "캐릭터"))
         self.assertEqual(f("다니카 캐릭터 픽업"), ("다니카", "캐릭터"))
         self.assertEqual(f("블라인드 박스 「캠핑 여행기」"), (None, None))
 

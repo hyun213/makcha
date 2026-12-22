@@ -67,7 +67,8 @@ class RangeTest(unittest.TestCase):
         self.assertEqual(get(2026, 12, 17, 6)[0], s16)
         self.assertEqual(get(2026, 12, 31, 5, 58)[0], s16)
         self.assertEqual(get(2026, 12, 31, 6)[0], s17)
-        self.assertTrue(get(2026, 12, 31, 6)[1][4])
+        self.assertEqual(get(2026, 12, 31, 6)[1], ("18", "「봄의 고리」", k(2027, 1, 14, 6), k(2027, 1, 28, 5, 59), False))
+        self.assertEqual([x[4] for x in get(2027, 2, 1)], [False, True])      # 공개된 19시즌 다음은 예상값
 
     def test_rotations_match_official_calendar(self):
         get = lambda g, n, *a: [(e.start, e.end) for e in rotations(g, k(*a)) if e.title == n]  # noqa: E731

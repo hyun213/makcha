@@ -46,7 +46,7 @@ jobs:
 
       - name: 일정이 바뀌었을 때만 기록
         run: |
-          if python3 -c 'import json,sys; a,b=(json.load(open(p, encoding="utf-8")).get("events") for p in sys.argv[1:]); sys.exit(a!=b)' "$RUNNER_TEMP/repo.json" site/data/schedule.json; then
+          if python3 -c 'import json,sys; a,b=([json.load(open(p, encoding="utf-8")).get(k) for k in ("events","forecast","live","debut")] for p in sys.argv[1:]); sys.exit(a!=b)' "$RUNNER_TEMP/repo.json" site/data/schedule.json; then
             echo "바뀐 일정 없음"
           else
             git config user.name "github-actions[bot]"

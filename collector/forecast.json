@@ -1,0 +1,214 @@
+{
+ "genshin": [
+  {
+   "name": "평말",
+   "kind": "캐릭터",
+   "when": "7.4 전반",
+   "start": "2027-01-27",
+   "end": "2027-02-16",
+   "trust": "높음",
+   "basis": "12월 22일 공식 캐릭터 공개. 7.4 전반이라는 순서는 베타 유출",
+   "src": [
+    {
+     "name": "공식 캐릭터 소개",
+     "url": "https://www.hoyolab.com/article/47903316"
+    },
+    {
+     "name": "Beebom",
+     "url": "https://beebom.com/genshin-impact-7-4-character-and-banner-leaks/"
+    }
+   ]
+  },
+  {
+   "name": "종려",
+   "kind": "캐릭터",
+   "rerun": true,
+   "when": "7.4 전반",
+   "start": "2027-01-27",
+   "end": "2027-02-16",
+   "trust": "보통",
+   "basis": "새 전용 무기와 함께 복각된다는 베타 유출",
+   "src": [
+    {
+     "name": "Sportskeeda",
+     "url": "https://www.sportskeeda.com/esports/genshin-impact-7-4-banners-leaked"
+    }
+   ]
+  },
+  {
+   "name": "산드로네",
+   "kind": "캐릭터",
+   "rerun": true,
+   "when": "7.4 후반",
+   "start": "2027-02-17",
+   "end": "2027-03-09",
+   "trust": "보통",
+   "basis": "베타 유출. 출시 순서로 본 복각 차례와도 맞음. 공식 공개된 4성 신캐 청평(얼음)이 함께 나온다는 유출도 있음",
+   "src": [
+    {
+     "name": "Sportskeeda",
+     "url": "https://www.sportskeeda.com/esports/genshin-impact-7-4-banners-leaked"
+    }
+   ]
+  },
+  {
+   "name": "오데트",
+   "kind": "캐릭터",
+   "rerun": true,
+   "when": "7.4 후반",
+   "start": "2027-02-17",
+   "end": "2027-03-09",
+   "trust": "보통",
+   "basis": "베타 유출. 출시 순서로 본 복각 차례와도 맞음",
+   "src": [
+    {
+     "name": "Sportskeeda",
+     "url": "https://www.sportskeeda.com/esports/genshin-impact-7-4-banners-leaked"
+    }
+   ]
+  }
+ ],
+ "zzz": [
+  {
+   "name": "세실리아",
+   "kind": "캐릭터",
+   "when": "3.5 버전",
+   "start": "2027-01-13",
+   "end": "2027-02-23",
+   "trust": "높음",
+   "basis": "11월 28일 공식 에이전트 파일 공개. 전반·후반 순서는 자료마다 다름",
+   "src": [
+    {
+     "name": "공식 에이전트 파일",
+     "url": "https://www.hoyolab.com/article/47585996"
+    }
+   ]
+  },
+  {
+   "name": "휴기",
+   "kind": "캐릭터",
+   "when": "3.5 버전",
+   "start": "2027-01-13",
+   "end": "2027-02-23",
+   "trust": "높음",
+   "basis": "11월 28일 공식 에이전트 파일 공개. 전반·후반 순서는 자료마다 다름",
+   "src": [
+    {
+     "name": "공식 에이전트 파일",
+     "url": "https://www.hoyolab.com/article/47586385"
+    }
+   ]
+  },
+  {
+   "name": "레미엘",
+   "kind": "캐릭터",
+   "rerun": true,
+   "when": "3.5 버전",
+   "start": "2027-01-13",
+   "end": "2027-02-23",
+   "trust": "보통",
+   "basis": "12월 19일 베타 유출 한 건을 여러 매체가 인용",
+   "src": [
+    {
+     "name": "GamsGo 정리",
+     "url": "https://www.gamsgo.com/blog/zzz-3-5-banners"
+    }
+   ]
+  },
+  {
+   "name": "비비안",
+   "kind": "캐릭터",
+   "rerun": true,
+   "when": "3.5 버전",
+   "start": "2027-01-13",
+   "end": "2027-02-23",
+   "trust": "보통",
+   "basis": "12월 19일 베타 유출 한 건을 여러 매체가 인용",
+   "src": [
+    {
+     "name": "GamsGo 정리",
+     "url": "https://www.gamsgo.com/blog/zzz-3-5-banners"
+    }
+   ]
+  }
+ ],
+ "wuwa": [
+  {
+   "name": "아메시스트",
+   "kind": "캐릭터",
+   "when": "4.1 전반",
+   "start": "2027-02-02",
+   "end": "2027-02-22",
+   "trust": "보통",
+   "basis": "유출 정보. 이름은 정식 한국어 표기가 아닐 수 있음",
+   "src": [
+    {
+     "name": "명조 채널 정리",
+     "url": "https://arca.live/b/wutheringwaves/189728534"
+    }
+   ]
+  },
+  {
+   "name": "케언",
+   "kind": "캐릭터",
+   "when": "4.1 후반",
+   "start": "2027-02-23",
+   "end": "2027-03-15",
+   "trust": "보통",
+   "basis": "공식 신 연방 예고에 나온 캐릭터. 4.1 등장은 유출 정보",
+   "src": [
+    {
+     "name": "공식 예고",
+     "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8478123"
+    },
+    {
+     "name": "명조 채널 정리",
+     "url": "https://arca.live/b/wutheringwaves/189728534"
+    }
+   ]
+  }
+ ],
+ "nte": [
+  {
+   "name": "싱클레어",
+   "kind": "무료 배포",
+   "when": "2.0 버전",
+   "trust": "높음",
+   "basis": "1.6 공식 방송에서 무료 획득 캐릭터로 예고. 날짜는 미공개",
+   "src": [
+    {
+     "name": "1.6 공식 방송",
+     "url": "https://www.youtube.com/watch?v=NVOMzgo9Bl4"
+    }
+   ]
+  }
+ ],
+ "endfield": [
+  {
+   "name": "와파린",
+   "kind": "캐릭터",
+   "when": "2.0 버전 첫 픽업",
+   "trust": "높음",
+   "basis": "공식 방송과 매체 시연회에서 공개. 2.0은 2027년 1월 예정, 날짜는 미공개",
+   "src": [
+    {
+     "name": "뉴스투온 시연기",
+     "url": "https://www.newstoon.co.kr/news/articleView.html?idxno=82314"
+    }
+   ]
+  },
+  {
+   "name": "남치",
+   "kind": "캐릭터",
+   "when": "2.0 버전",
+   "trust": "높음",
+   "basis": "매체 시연회에서 신규 오퍼레이터로 공개. 등급과 픽업 여부는 미공개",
+   "src": [
+    {
+     "name": "뉴스투온 시연기",
+     "url": "https://www.newstoon.co.kr/news/articleView.html?idxno=82314"
+    }
+   ]
+  }
+ ]
+}

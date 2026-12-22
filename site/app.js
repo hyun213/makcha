@@ -1,6 +1,7 @@
 'use strict';
 const KST = 9 * 3600e3, MIN = 60e3, HOUR = 3600e3, DAY = 864e5;
 const CATS = { event: '이벤트', endgame: '엔드콘텐츠', pass: '패스', pickup: '픽업' };
+const VIEWS = ['board', 'pickup', 'line', 'week', 'live'];
 const WD = '일월화수목금토';
 const $ = (id) => document.getElementById(id);
 
@@ -23,10 +24,8 @@ const safeUrl = (u) => (/^https:\/\//.test(u || '') ? u : null);
 /* ---------- 저장 상태 ---------- */
 let mem = {};
 try { mem = JSON.parse(localStorage.getItem('makcha') || '{}'); } catch { /* 저장소 차단 시 이번 방문에만 유지 */ }
-const { done, week, hideDone, view, theme, look } = mem;
-mem = { done: done || {}, week: week || {}, hideDone: !!hideDone, view: ['board', 'line', 'week'].includes(view) ? view : 'board', theme, look: look === 'text' ? 'text' : 'pic', games: mem.games || [], cats: mem.cats || [] };   // games·cats가 비어 있으면 전체
-const isText = () => mem.look === 'text';       // 글자 버전: 그림을 전혀 불러오지 않는다
-const curView = () => (isText() && mem.view === 'week' ? 'board' : mem.view);   // 글자 버전의 주간 숙제는 옆 칸에 늘 보인다
+const { done, week, hideDone, view, theme } = mem;
+mem = { done: done || {}, week: week || {}, hideDone: !!hideDone, view: VIEWS.includes(view) ? view : 'board', theme, games: mem.games || [], cats: mem.cats || [] };   // games·cats가 비어 있으면 전체
 const save = () => { try { localStorage.setItem('makcha', JSON.stringify(mem)); } catch { /* 위와 같음 */ } };
 const toggleIn = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
@@ -39,6 +38,8 @@ function fmt(t, dayOnly) {
   const s = `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${WD[d.getUTCDay()]})`;
   return dayOnly ? s : `${s} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
 }
+const startText = (t) => fmt(t, (t + KST) % DAY === 0);      // 0시 시작은 날짜만 공개된 일정
+const period = (x) => `${x.s ? startText(x.s) : '진행 중'} ~ ${x.e ? fmt(x.e, x.dayOnly) : '미공개'}`;
 function left(ms) {
   if (ms < MIN) return '1분 미만';
   const d = Math.floor(ms / DAY), h = Math.floor(ms % DAY / HOUR), m = Math.floor(ms % HOUR / MIN);
@@ -57,24 +58,32 @@ const nextMonthly = (dom, hour, now) => {
 };
 
 /* ---------- 데이터 ---------- */
-let data = null, items = [], G = {}, art = {};
+let data = null, items = [], G = {}, art = {}, coming = [];
+/* 픽업은 배너 이름 대신 캐릭터·무기 이름을 앞세우고, 여러 명이 함께 나오면 한 명씩 나눈다 */
+function byName(e) {
+  if (!e.name) return [e];
+  const names = e.kind === '캐릭터' ? e.name.split(', ') : [e.name];
+  return names.map((n, i) => {
+    const id = names.length > 1 ? `${e.id}:${i}` : e.id;
+    if (mem.done[e.id]) mem.done[id] = mem.done[e.id];
+    return { ...e, id, ids: [id], title: n, tag: e.tags?.[n], label: `${e.kind} 픽업`,
+      sub: /^「/.test(e.title) && !e.title.includes(`「${n}」`) ? e.title.replace(/^(「[^」]+」).*$/, '$1') : '' };
+  });
+}
 function prepare(raw) {
   data = raw; art = raw.art || {};
   G = Object.fromEntries(raw.games.map((g) => [g.id, g]));
   items = raw.events.filter((e) => G[e.game])
-    .map((e) => ({ ...e, s: e.start ? Date.parse(e.start) : null, e: e.end ? Date.parse(e.end) : null, ids: [e.id] }))
-    // 픽업은 배너 이름 대신 캐릭터·무기 이름을 앞세운다
-    .map((e) => (e.name ? { ...e, title: e.name, sub: /^「/.test(e.title) && !e.title.includes(`「${e.name.replace(/ \(복각\)$/, '')}」`) ? e.title.replace(/^(「[^」]+」).*$/, '$1') : '', label: `${e.kind} 픽업` } : e));
+    .map((e) => ({ ...e, s: e.start ? Date.parse(e.start) : null, e: e.end ? Date.parse(e.end) : null, ids: [e.id] })).flatMap(byName);
+  coming = (raw.forecast || []).filter((f) => G[f.game])
+    .map((f) => ({ ...f, id: `fc-${f.game}-${f.name}`, cat: 'forecast', title: f.name, s: f.start ? Date.parse(f.start + 'T00:00+09:00') : null, e: f.end ? Date.parse(f.end + 'T23:59+09:00') : null, dayOnly: true }));
   for (const [gid, st] of Object.entries(raw.status)) {
     if (st.release && Date.parse(st.release) > Date.now()) {
-      items.push({ id: 'rel-' + gid, ids: ['rel-' + gid], game: gid, cat: 'event', title: `${G[gid].name} 정식 출시`, s: Date.parse(st.release), e: null, dayOnly: true, release: true, url: 'https://www.anantagame.com/kr/' });
+      items.push({ id: 'rel-' + gid, ids: ['rel-' + gid], game: gid, cat: 'event', title: `${G[gid].name} 정식 출시`, s: Date.parse(st.release), e: null, dayOnly: true, once: true, url: 'https://www.anantagame.com/kr/' });
     }
   }
-  // 배너가 없는 일정에는 앱스토어 공식 이미지를 돌아가며 배정(나란히 놓인 일정끼리 겹치지 않게)
-  const turn = {};
-  for (const x of items) {
-    const shots = art[x.game]?.shots || [];
-    x.shot = shots.length ? shots[(turn[x.game] = (turn[x.game] ?? -1) + 1) % shots.length] : null;
+  for (const [gid, l] of Object.entries(raw.live || {})) {       // 날짜가 확정된 공방은 일정에도 함께 보여 준다
+    if (G[gid] && l.next?.at) items.push({ id: 'live-' + gid, ids: ['live-' + gid], game: gid, cat: 'live', label: '공식 방송', title: l.next.title, s: Date.parse(l.next.at), e: Date.parse(l.next.at) + HOUR, once: true, url: l.next.url });
   }
 }
 /* 캐릭터 픽업은 한 명씩 보여 주고, 기간이 같은 무기 픽업은 한 줄로 묶는다 */
@@ -91,6 +100,7 @@ function bundle(list) {
     if (y.parts.length < 2) continue;
     y.title = y.parts.map((p) => p.title).join(', ');
     y.sub = '';
+    if (y.parts.some((p) => p.tag !== y.tag)) y.tag = undefined;
   }
   return out;
 }
@@ -103,44 +113,16 @@ function setDone(x, on) {
   save(); render();
 }
 
-/* ---------- 그림 ---------- */
+/* ---------- 게임 아이콘과 표시 ---------- */
 const gv = (id) => `--g:var(--${id})`;
-const picCache = new Map();                    // 매분 다시 그릴 때 그림이 깜빡이지 않도록 요소를 재사용
 function icon(gid) {
-  if (isText()) return el('span', { class: 'dot', style: gv(gid) });
   const src = safeUrl(art[gid]?.icon);
-  const box = el('span', { class: 'ico', style: gv(gid) });
-  if (src) box.append(el('img', { src, alt: '', onerror: (e) => e.target.remove() }));
-  return box;
+  return el('span', { class: 'ico', style: gv(gid) }, src && el('img', { src, alt: '', onerror: (e) => e.target.remove() }));
 }
-function picture(slot, x) {
-  const parts = x.parts || [x];
-  const own = [...new Map(parts.filter((p) => safeUrl(p.img)).map((p) => [p.img, p])).values()];
-  const banners = own.filter((p) => !p.imgIcon);
-  const use = (banners.length ? banners : own).slice(0, 3);
-  const key = `${slot}|${x.ids[0]}|${use.map((p) => p.img)}|${x.shot}`;
-  if (picCache.has(key)) return picCache.get(key);
-  const box = el('div', { class: `pic n${use.length || 1}`, style: gv(x.game) });
-  const shot = () => {
-    if (!safeUrl(x.shot) || box.querySelector('.shot')) return;
-    box.replaceChildren(el('img', { class: 'shot', src: x.shot, alt: '', loading: slot === 'sign' ? 'eager' : 'lazy', decoding: 'async', onerror: (e) => e.target.remove() }));
-  };
-  if (!use.length) shot();
-  for (const p of use) {
-    const cell = el('div', { class: p.imgIcon ? 'cell face' : 'cell' });
-    const img = el('img', { alt: '', loading: slot === 'sign' ? 'eager' : 'lazy', decoding: 'async' });
-    img.onload = () => {
-      const r = img.naturalWidth / img.naturalHeight;
-      if (r < 0.9 && !p.imgIcon) cell.classList.add('tall');
-      if (r > 2.3 && use.length === 1) { cell.classList.add('wide'); cell.style.setProperty('--src', `url("${new URL(p.img).href}")`); }
-    };
-    img.onerror = () => { cell.remove(); if (!box.children.length) shot(); };
-    img.src = p.img;
-    cell.append(img); box.append(cell);
-  }
-  picCache.set(key, box);
-  return box;
-}
+const game = (gid) => el('span', { class: 'gm' }, icon(gid), el('span', {}, G[gid].short));
+const TAG = { 신규: 'new', 복각: 're', 예측: 'fc', 예상: 'fc', 확정: 'ok', 공방: 'new' };
+const tag = (t) => t && el('span', { class: `tag ${TAG[t]}` }, t);
+const link = (url, text, props = {}) => (safeUrl(url) ? el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', ...props }, text) : text);
 
 /* ---------- 화면 ---------- */
 function renderFilters(now) {
@@ -156,15 +138,12 @@ function renderFilters(now) {
     el('button', { class: 'chip', type: 'button', 'data-k': 'c-all', 'aria-pressed': String(!mem.cats.length && !mem.games.length), onclick: () => { mem.cats = []; mem.games = []; save(); render(); } }, '전체'),
     ...Object.entries(CATS).map(([k, v]) => el('button', { class: 'chip', type: 'button', 'data-k': 'c-' + k, 'aria-pressed': String(mem.cats.includes(k)), onclick: () => { mem.cats = toggleIn(mem.cats, k); save(); render(); } }, v)));
   $('hideDone').checked = mem.hideDone;
-  $('catRow').hidden = curView() === 'week';
-  $('tab-week').hidden = isText();
-  $('side').hidden = !isText();
-  for (const b of document.querySelectorAll('.look button')) b.setAttribute('aria-pressed', String(b.dataset.look === mem.look));
+  $('catRow').hidden = !['board', 'line'].includes(mem.view);
   for (const b of document.querySelectorAll('.views button')) {
-    const on = b.dataset.view === curView();
+    const on = b.dataset.view === mem.view;
     b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
   }
-  $('view').setAttribute('aria-labelledby', 'tab-' + curView());
+  $('view').setAttribute('aria-labelledby', 'tab-' + mem.view);
 }
 
 let target = null;
@@ -176,23 +155,16 @@ function renderSign(now) {
   const same = visible().filter((x) => x.e === target.e && x.game === target.game && x.id !== target.id && x.cat !== 'pickup' && !isDone(x) && (!x.s || x.s <= now)).length;
   box.style.cssText = gv(target.game);
   const t = target;
-  if (isText()) {
-    box.replaceChildren(
-      el('div', { class: 'stop' }, G[t.game].short),
-      el('div', {}, el('p', { class: 'lead' }, '가장 먼저 끝나는 일정'), el('p', { class: 'name' }, t.title), el('p', { class: 'lead' }, `${CATS[t.cat]}${same ? `, 같은 시각에 끝나는 일정 ${same}개 더` : ''}`)),
-      el('p', { class: 'count' }, el('b', { id: 'tick' }), el('span', {}, `${fmt(t.e, t.dayOnly)} 종료`)));
-    return tick();
-  }
   box.replaceChildren(
-    picture('sign', t),
+    icon(t.game),
     el('div', { class: 'info' },
-      el('p', { class: 'lead' }, icon(t.game), `${G[t.game].name} · ${CATS[t.cat]}`),
+      el('p', { class: 'lead' }, `가장 먼저 끝나는 일정 · ${G[t.game].name} ${CATS[t.cat]}`),
       el('p', { class: 'name' }, t.title),
-      el('p', { class: 'count' }, el('b', { id: 'tick' }), el('span', {}, `${fmt(t.e, t.dayOnly)} 종료`)),
-      el('div', { class: 'act' },
-        el('button', { class: 'btn', type: 'button', 'data-k': 'signDone', onclick: () => setDone(t, true) }, '끝냈어요'),
-        safeUrl(t.url) && el('a', { class: 'btn ghost', href: t.url, target: '_blank', rel: 'noopener noreferrer' }, '공지 보기'),
-        same > 0 && el('span', { class: 'lead' }, `같은 시각에 ${same}개 더 끝남`))));
+      same > 0 && el('p', { class: 'lead' }, `같은 시각에 끝나는 일정 ${same}개 더`)),
+    el('p', { class: 'count' }, el('b', { id: 'tick' }), el('span', {}, `${fmt(t.e, t.dayOnly)} 종료`)),
+    el('div', { class: 'act' },
+      el('button', { class: 'btn', type: 'button', 'data-k': 'signDone', onclick: () => setDone(t, true) }, '끝냈어요'),
+      link(t.url, '공지 보기', { class: 'btn ghost' })));
   tick();
 }
 function tick() {
@@ -202,36 +174,16 @@ function tick() {
   $('tick').textContent = ms >= 3 * DAY ? left(ms) : `${pad(Math.floor(ms / HOUR))}:${pad(Math.floor(ms % HOUR / MIN))}:${pad(Math.floor(ms % MIN / 1000))}`;
 }
 
-/* 글자 버전의 한 줄 */
 function row(x, now, upcoming) {
   const t = upcoming ? x.s - now : x.e ? x.e - now : null;
   const heat = upcoming || t == null ? '' : t < DAY ? ' hot' : t < 3 * DAY ? ' warm' : '';
-  const when = upcoming ? `${fmt(x.s, x.dayOnly && kst(x.s).getUTCHours() === 0)} 시작` : x.e ? `${fmt(x.e, x.dayOnly)}까지` : '종료일 미공개';
-  const meta = [x.label || CATS[x.cat], x.sub, x.endEst && '종료 시각은 주기로 계산한 예상값'].filter(Boolean).join(' · ');
-  const url = safeUrl(x.url);
-  return el('li', { class: `row${heat}${isDone(x) ? ' done' : ''}`, style: gv(x.game) },
-    el('div', { class: 'g' }, el('span', { class: 'badge' }, G[x.game].short)),
-    el('div', { class: 'main' },
-      el('p', { class: 't' }, url ? el('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, x.title) : x.title),
-      el('p', { class: 'm' }, meta)),
-    el('div', { class: 'when' }, when),
+  const meta = [x.label || CATS[x.cat], x.sub, x.endEst && '종료 시각은 예상'].filter(Boolean).join(' · ');
+  return el('li', { class: `row${heat}${isDone(x) ? ' done' : ''}` },
+    game(x.game),
+    el('div', { class: 'main' }, el('p', { class: 't' }, link(x.url, x.title), tag(x.tag)), el('p', { class: 'm' }, meta)),
+    el('div', { class: 'when' }, x.once ? startText(x.s) : period(x)),
     el('div', { class: 'left' }, t == null ? '' : left(t) + (upcoming ? ' 뒤' : '')),
-    x.release || (upcoming && !isDone(x)) ? el('span') : el('label', { class: 'tick' }, el('input', { type: 'checkbox', checked: isDone(x), 'data-k': 'd-' + x.id, 'aria-label': `${G[x.game].name} ${x.title} 끝냄`, onchange: (ev) => setDone(x, ev.target.checked) })));
-}
-/* 그림 버전의 카드 */
-function card(x, now, upcoming) {
-  const t = upcoming ? x.s - now : x.e ? x.e - now : null;
-  const heat = upcoming || t == null ? '' : t < DAY ? ' hot' : t < 3 * DAY ? ' warm' : '';
-  const when = upcoming ? `${fmt(x.s, x.dayOnly && kst(x.s).getUTCHours() === 0)} 시작` : x.e ? `${fmt(x.e, x.dayOnly)}까지${x.endEst ? ' (예상)' : ''}` : '종료일 미공개';
-  const url = safeUrl(x.url);
-  return el('li', { class: `card${heat}${isDone(x) ? ' done' : ''}`, style: gv(x.game) },
-    el(url ? 'a' : 'div', url ? { class: 'body', href: url, target: '_blank', rel: 'noopener noreferrer' } : { class: 'body' },
-      picture('card', x),
-      t != null && el('span', { class: 'left' }, isDone(x) ? '완료' : left(t) + (upcoming ? ' 뒤 시작' : '')),
-      el('div', { class: 'txt' }, icon(x.game),
-        el('div', {}, el('p', { class: 't', title: x.sub ? `${x.title} (${x.sub})` : x.title }, x.title),
-          el('p', { class: 'm' }, el('span', {}, x.label || CATS[x.cat]), el('span', {}, when))))),
-    !x.release && (!upcoming || isDone(x)) && el('label', { class: 'check' }, el('input', { type: 'checkbox', checked: isDone(x), 'data-k': 'd-' + x.id, 'aria-label': `${G[x.game].name} ${x.title} 끝냄`, onchange: (ev) => setDone(x, ev.target.checked) })));
+    x.once || (upcoming && !isDone(x)) ? el('span') : el('label', { class: 'tick' }, el('input', { type: 'checkbox', checked: isDone(x), 'data-k': 'd-' + x.id, 'aria-label': `${G[x.game].name} ${x.title} 끝냄`, onchange: (ev) => setDone(x, ev.target.checked) })));
 }
 const arms = (x) => (x.cat === 'pickup' && x.kind !== '캐릭터' ? 1 : 0);   // 같은 시각이면 캐릭터 픽업을 먼저
 const MORE = 8, opened = new Set();            // 급하지 않은 묶음은 8개까지만 먼저 보여 준다
@@ -252,14 +204,85 @@ function renderBoard(now) {
     const calm = !/안에 끝남/.test(name), fold = calm && !opened.has(name) && list.length > MORE + 1;
     return el('section', { class: `group ${cls || ''}` },
       el('h2', {}, name, el('span', {}, `${list.length}개`)),
-      el('ul', { class: isText() ? 'rows' : 'cards' }, (fold ? list.slice(0, MORE) : list).map((x) => (isText() ? row : card)(x, now, up))),
+      el('ul', { class: 'rows' }, (fold ? list.slice(0, MORE) : list).map((x) => row(x, now, up))),
       fold && el('button', { class: 'more', type: 'button', onclick: () => { opened.add(name); render(); } }, `${list.length - MORE}개 더 보기`));
   });
 }
 
+/* 게임별 픽업: 진행 중 → 예정 → 예측 */
+function renderPickup(now) {
+  const line = (x, up) => el('li', { class: `pk${x.kind !== '캐릭터' ? ' sub' : ''}${!up && x.e && x.e - now < DAY ? ' hot' : ''}` },
+    el('p', { class: 't' }, link(x.url, x.title), tag(x.tag), x.kind && x.kind !== '캐릭터' && el('small', {}, x.kind)),
+    el('p', { class: 'left' }, up ? `${left(x.s - now)} 뒤` : x.e ? `${left(x.e - now)} 남음` : ''),
+    el('p', { class: 'when' }, period(x), x.endEst && ' (종료 예상)'));
+  const guess = (x) => el('li', { class: 'pk fc' },
+    el('p', { class: 't' }, x.title, tag('예측'), tag(x.rerun ? '복각' : '신규'), x.kind !== '캐릭터' && el('small', {}, x.kind)),
+    el('p', { class: 'left' }, `신빙성 ${x.trust}`),
+    el('p', { class: 'when' }, x.when + (x.s ? ` · ${fmt(x.s, true)}쯤 ~ ${fmt(x.e, true)}쯤` : ' · 날짜 미공개')),
+    el('p', { class: 'why' }, x.basis, x.src.flatMap((l) => [' · ', link(l.url, l.name)])));
+  const part = (name, list) => list.length > 0 && [el('h4', {}, name), el('ul', {}, list)];
+  const panels = data.games.filter((g) => showGame(g.id)).map((g) => {
+    const mine = bundle(items.filter((x) => x.game === g.id && x.cat === 'pickup' && (!x.e || x.e > now)));
+    const order = (key) => (a, b) => (a[key] || Infinity) - (b[key] || Infinity) || arms(a) - arms(b);
+    const open = mine.filter((x) => !x.s || x.s <= now).sort((a, b) => arms(a) - arms(b) || order('e')(a, b)), soon = mine.filter((x) => x.s > now).sort(order('s'));
+    const fc = coming.filter((x) => x.game === g.id && !(x.e && x.e < now));
+    const ver = items.find((x) => x.game === g.id && x.cat === 'version' && (!x.s || x.s <= now) && x.e > now);
+    return el('section', { class: 'panel', style: gv(g.id) },
+      el('header', {}, icon(g.id), el('div', {}, el('h3', {}, g.name), ver && el('p', {}, `${ver.title} · ${fmt(ver.e, true)}${ver.endEst ? '쯤' : ''}까지`))),
+      part('진행 중', open.map((x) => line(x))), part('예정', soon.map((x) => line(x, true))), part('다음 버전 예측', fc.map(guess)),
+      !open.length && !soon.length && el('p', { class: 'none' }, g.upcoming ? '아직 출시 전입니다.' : '공개된 픽업이 없습니다.'),
+      !fc.length && !g.upcoming && el('p', { class: 'none' }, '다음 픽업은 믿을 만한 자료가 아직 없습니다.'));
+  });
+  return [el('p', { class: 'hint' }, '예측은 공식 예고와 여러 매체가 함께 다룬 유출만 골라 적은 것으로, 실제와 다를 수 있습니다. 공식 픽업이 공개되면 자동으로 바뀝니다.'), el('div', { class: 'panels' }, panels)];
+}
+
+/* 공방 일정과 리딤코드 */
+function copy(ev, code) {
+  const b = ev.currentTarget, say = (t) => { b.textContent = t; setTimeout(() => { b.textContent = '복사'; }, 1500); };
+  (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => say('복사됨'), () => {
+    getSelection().selectAllChildren(b.closest('.code').querySelector('code')); say('선택됨');      // 복사가 막힌 브라우저에서는 글자를 골라 준다
+  });
+}
+function renderLive(now) {
+  const live = data.live || {}, games = data.games.filter((g) => showGame(g.id) && live[g.id]);
+  const when = (l) => (l.next?.at ? Date.parse(l.next.at) : l.next?.day ? Date.parse(l.next.day + 'T00:00+09:00') : null);
+  const shows = games.map((g) => ({ g, l: live[g.id], t: when(live[g.id]) })).sort((a, b) => (a.t ?? Infinity) - (b.t ?? Infinity));
+  const show = ({ g, l, t }) => {
+    const n = l.next, days = t && Math.round((day0(t) - day0(now)) / DAY);
+    return el('li', { class: 'row air' }, game(g.id),
+      el('div', { class: 'main' },
+        el('p', { class: 't' }, n ? link(n.url, n.title || '다음 버전 특별 방송') : '다음 방송 미정', n && tag(n.est ? '예상' : '확정')),
+        el('p', { class: 'm' }, n?.est ? `평소 간격으로 계산한 날짜, 보통 ${n.usual} 시작` : l.note || ''),
+        l.last && el('p', { class: 'm' }, '지난 방송 ', link(l.last.url, `${fmt(Date.parse(l.last.at))} ${l.last.title}`))),
+      el('div', { class: 'when' }, t ? (n.est ? `${fmt(t, true)} 무렵` : fmt(t)) : ''),
+      el('div', { class: 'left' }, t == null ? '' : days > 0 ? `${days}일 뒤` : days === 0 ? '오늘' : ''));
+  };
+  const code = (g) => (c) => {
+    const k = `code:${g.id}:${c.code}`, end = c.end && Date.parse(c.end);
+    return el('li', { class: `code${mem.done[k] ? ' done' : ''}` },
+      el('div', {}, el('p', {}, el('code', {}, c.code), c.live && tag('공방')),
+        el('p', { class: 'm' }, [c.reward, end && `${fmt(end)}까지`, c.note, c.doubt && '안 된다는 제보 있음'].filter(Boolean).join(' · '))),
+      el('button', { class: 'mini', type: 'button', 'aria-label': `${c.code} 복사`, onclick: (ev) => copy(ev, c.code) }, '복사'),
+      safeUrl(c.url) && link(c.url, '입력', { class: 'mini', 'aria-label': `${c.code} 입력 페이지 열기` }),
+      el('label', { class: 'tick' }, el('input', { type: 'checkbox', checked: !!mem.done[k], 'data-k': k, 'aria-label': `${c.code} 받음`, onchange: (ev) => { if (ev.target.checked) mem.done[k] = now; else delete mem.done[k]; save(); render(); } })));
+  };
+  const box = (g) => {
+    const l = live[g.id], codes = (l.codes || []).filter((c) => !c.end || Date.parse(c.end) > now), old = (l.last?.codes || []).filter((c) => c.expired || (c.end && Date.parse(c.end) <= now));
+    return el('section', { class: 'panel', style: gv(g.id) },
+      el('header', {}, icon(g.id), el('div', {}, el('h3', {}, g.name), el('p', {}, codes.length ? `쓸 수 있는 코드 ${codes.length}개` : '지금 쓸 수 있는 코드 없음'))),
+      codes.length > 0 && el('ul', {}, [...codes].sort((a, b) => !!b.live - !!a.live || (a.end ? 0 : 1) - (b.end ? 0 : 1)).map(code(g))),
+      old.length > 0 && el('p', { class: 'none' }, '지난 방송 코드(만료): ', old.map((c) => c.code).join(', ')),
+      l.codeSrc && el('p', { class: 'none' }, link(l.codeSrc, '코드 출처'), l.codesOld && ' (이번에는 응답이 없어 이전 목록을 표시 중)'));
+  };
+  const some = games.filter((g) => !g.upcoming);
+  return [el('section', { class: 'group' }, el('h2', {}, '공방 일정'), el('ul', { class: 'rows' }, shows.map(show))),
+    some.length > 0 && el('section', { class: 'group' }, el('h2', {}, '리딤코드'), el('div', { class: 'panels' }, some.map(box)))].filter(Boolean);
+}
+
 function renderLine(now) {
   const from = day0(now) - 3 * DAY, days = 52, to = from + days * DAY;
-  const vis = [...bundle(visible()), ...items.filter((x) => x.cat === 'version' && showGame(x.game) && !mem.cats.length)]
+  const guess = !mem.cats.length || mem.cats.includes('pickup') ? coming.filter((x) => x.s && showGame(x.game)).map((x) => ({ ...x, ids: [x.id], url: x.src[0]?.url })) : [];
+  const vis = [...bundle(visible()).filter((x) => x.cat !== 'live'), ...guess, ...items.filter((x) => x.cat === 'version' && showGame(x.game) && !mem.cats.length)]
     .filter((x) => (x.e || to) > now && (x.s || 0) < to && !(mem.hideDone && isDone(x)));
   if (!vis.length) return [el('p', { class: 'empty' }, '표시할 일정이 없습니다. 위에서 게임이나 일정 종류를 더 켜 보세요.')];
   const head = el('div', { class: 'days' }, Array.from({ length: days }, (_, i) => {
@@ -269,27 +292,27 @@ function renderLine(now) {
   }));
   const pct = (t) => (Math.min(Math.max(t, from), to) - from) / (to - from) * 100;
   const order = { version: 0, event: 1, endgame: 1, pass: 2, pickup: 3 };
-  const rank = (x) => (x.cat !== 'version' && x.s > now ? 9 : order[x.cat]);   // 시작 전 일정은 구역 맨 아래로
+  const rank = (x) => (x.cat === 'forecast' ? 10 : x.cat !== 'version' && x.s > now ? 9 : order[x.cat]);   // 시작 전 일정은 구역 맨 아래로
   const lanes = data.games.flatMap((g) => {
-    const list = vis.filter((x) => x.game === g.id).sort((a, b) => rank(a) - rank(b) || (rank(a) === 9 ? a.s - b.s : (a.e || Infinity) - (b.e || Infinity)));
+    const list = vis.filter((x) => x.game === g.id).sort((a, b) => rank(a) - rank(b) || (rank(a) >= 9 ? a.s - b.s : (a.e || Infinity) - (b.e || Infinity)));
     if (!list.length) return [];
     const rows = [];
     const bars = list.map((x) => {
-      const s = x.s || from, e = x.e || (x.release ? s + DAY : to);
+      const s = x.s || from, e = x.e || (x.once ? s + DAY : to);
       // 막대가 짧으면 이름이 잘리므로 뒤 공간까지 차지한 것으로 보고 줄을 나눈다
       let r = rows.findIndex((end) => end <= s);
       if (r < 0) r = rows.length;
       rows[r] = e;
-      const text = x.title;
-      const tip = `${x.title}${x.sub ? ` (${x.sub})` : ''}\n${x.s ? fmt(x.s) : '?'} ~ ${x.e ? fmt(x.e, x.dayOnly) : '미공개'}${x.endEst ? ' (예상)' : ''}`;
+      const text = [x.cat === 'forecast' && '예측', x.title, (x.rerun || x.tag === '복각') && '복각'].filter(Boolean).join(' · ');
+      const tip = `${text}${x.sub ? ` (${x.sub})` : ''}\n${period(x)}${x.endEst ? ' (예상)' : ''}${x.basis ? `\n${x.when}, ${x.basis}` : ''}`;
       return el('a', { class: `bar ${x.cat}${x.endEst || !x.e ? ' est' : ''}${isDone(x) && x.cat !== 'version' ? ' done' : ''}`, href: safeUrl(x.url), target: '_blank', rel: 'noopener noreferrer', title: tip,
-        style: `left:${pct(s)}%;width:calc(${pct(e) - pct(s)}% - 2px);top:${r * 38}px` }, el('span', {}, x.cat !== 'version' && !isText() && picture('bar', x), el('em', {}, text)));
+        style: `left:${pct(s)}%;width:calc(${pct(e) - pct(s)}% - 2px);top:${r * 38}px` }, el('span', {}, el('em', {}, text)));
     });
     return [el('div', { style: gv(g.id) }, el('div', { class: 'lane-name' }, icon(g.id), g.name), el('div', { class: 'lane', style: `--n:${rows.length}` }, bars))];
   });
   return [el('div', { class: 'line', tabIndex: 0, role: 'region', 'aria-label': '일정 타임라인, 가로로 스크롤' },
     el('div', { class: 'line-in', style: `--days:${days}` }, head, lanes, el('div', { class: 'now', style: `left:${pct(now)}%` }))),
-  el('p', { class: 'hint' }, '테두리만 있는 막대는 픽업과 버전 기간, 오른쪽 끝이 점선인 막대는 종료 시각이 예상값이거나 공개되지 않은 일정입니다.')];
+  el('p', { class: 'hint' }, '테두리만 있는 막대는 픽업과 버전 기간, 점선 테두리는 예측 픽업, 오른쪽 끝이 점선인 막대는 종료 시각이 예상값이거나 공개되지 않은 일정입니다.')];
 }
 
 /* 게임별 주간·월간 숙제: [저장 키, 이름] */
@@ -328,8 +351,7 @@ function render() {
   // 다시 그려도 키보드 포커스와 타임라인 위치를 유지
   const key = document.activeElement?.dataset?.k, x = document.querySelector('.line')?.scrollLeft;
   renderFilters(now); renderSign(now);
-  $('view').replaceChildren(...{ board: renderBoard, line: renderLine, week: renderWeekly }[curView()](now));
-  $('sideWeek').replaceChildren(...(isText() ? renderWeekly(now) : []));
+  $('view').replaceChildren(...{ board: renderBoard, pickup: renderPickup, line: renderLine, week: renderWeekly, live: renderLive }[mem.view](now));
   const all = data.games.flatMap((g) => chores(g, now)), n = all.filter(([k]) => mem.week[k]).length;
   $('weekCount').textContent = `${n}/${all.length}`;
   renderStatus();
@@ -361,11 +383,7 @@ async function load() {
 for (const b of document.querySelectorAll('.views button')) b.addEventListener('click', () => { mem.view = b.dataset.view; save(); render(); });
 document.querySelector('.views').addEventListener('keydown', (e) => {
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  const v = isText() ? ['board', 'line'] : ['board', 'line', 'week'];
-  mem.view = v[(v.indexOf(curView()) + (e.key === 'ArrowRight' ? 1 : v.length - 1)) % v.length]; save(); render(); $('tab-' + mem.view).focus();
-});
-for (const b of document.querySelectorAll('.look button')) b.addEventListener('click', () => {
-  mem.look = b.dataset.look; document.documentElement.dataset.look = mem.look; save(); render();
+  mem.view = VIEWS[(VIEWS.indexOf(mem.view) + (e.key === 'ArrowRight' ? 1 : VIEWS.length - 1)) % VIEWS.length]; save(); render(); $('tab-' + mem.view).focus();
 });
 $('hideDone').addEventListener('change', (e) => { mem.hideDone = e.target.checked; save(); render(); });
 const dark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';

@@ -1,7 +1,6 @@
 """게임별 수집원. 각 함수는 Batch를 돌려주고, 실행 순서와 폴백은 collect.py가 결정한다."""
 from __future__ import annotations
 
-import html
 import json
 import re
 import threading
@@ -10,7 +9,6 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import unquote
 
 from parse import (KST, UTC8, Ctx, clean_text, featured, find_maintenance, find_periods,
                    html_to_text, naver_to_text, norm, parse_range, tidy_title)
@@ -30,8 +28,6 @@ class Event:
     end_est: bool = False          # 공지에 종료 시각이 없어 버전 주기로 계산한 값
     day_only: bool = False         # 날짜만 공개됨
     url: str = ""
-    img: str = ""
-    img_rank: int = 0              # 2 공식 배너, 1 캐릭터 아이콘, 0 없음
     keys: set = field(default_factory=set)   # 다른 수집원과 짝지을 때 쓰는 이름들
 
 
@@ -45,11 +41,11 @@ class Batch:
 
 # ---------------------------------------------------------------------- 통신
 
-def fetch(url: str, timeout: int = 20) -> str:
+def fetch(url: str, timeout: int = 20, headers: dict | None = None) -> str:
     err: Exception | None = None
     for _ in range(2):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9", **(headers or {})})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001 - 한 번 더 시도한 뒤 호출자에게 전달
@@ -86,34 +82,16 @@ def fetch_many(urls: dict) -> dict:
     return out
 
 
-def first_img(src: str) -> str:
-    """공지 본문의 첫 그림 주소."""
-    m = re.search(r"<img[^>]+src=[\"'](https://[^\"']+)", html.unescape(src or ""))
-    return m.group(1) if m else ""
-
-
-def small(url: str) -> str:
-    """서버가 축소판을 제공하면 그 주소로 바꾼다."""
-    if not (url or "").startswith("https://"):
-        return ""
-    if "pstatic.net" in url:
-        return url.split("?")[0] + "?type=w640"
-    if "fastcdn.hoyoverse.com" in url or "act-webstatic.hoyoverse.com" in url:
-        return url.split("?")[0] + "?x-oss-process=image/resize,w_480"
-    return url
-
-
 APPSTORE = "https://itunes.apple.com/lookup?country=kr&id="
 
 
 def app_art(games: list[dict]) -> dict:
-    """앱스토어의 공식 아이콘과 소개 이미지. 배너가 없는 일정의 배경으로 쓴다."""
+    """앱스토어의 공식 게임 아이콘."""
     ids = {g["appId"]: g["id"] for g in games if g.get("appId")}
     size = lambda u, n: re.sub(r"/[^/]+$", f"/{n}x{n}bb.jpg", u)  # noqa: E731
     out = {}
     for r in fetch_json(APPSTORE + ",".join(map(str, ids)))["results"]:
-        out[ids[r["trackId"]]] = {"icon": size(r["artworkUrl512"], 128),
-                                  "shots": [size(u, 640) for u in (r.get("screenshotUrls") or r.get("ipadScreenshotUrls") or [])]}
+        out[ids[r["trackId"]]] = {"icon": size(r["artworkUrl512"], 128)}
     return out
 
 
@@ -149,7 +127,7 @@ def classify(title: str, body: str = "") -> str:
 
 
 def events_from_text(game: str, title: str, text: str, ctx: Ctx, url: str,
-                     heading_re: re.Pattern | None = None, img: str = "") -> list[Event]:
+                     heading_re: re.Pattern | None = None) -> list[Event]:
     out = []
     for f in find_periods(text, ctx, title, heading_re):
         name = tidy_title(f.heading)
@@ -162,8 +140,6 @@ def events_from_text(game: str, title: str, text: str, ctx: Ctx, url: str,
             ev.sub = featured(f.heading + "\n" + f.body)
             if ev.sub and ev.sub in ev.title:
                 ev.sub = ""
-        if img and not heading_re:     # 여러 이벤트가 실린 공지의 그림은 특정 이벤트의 것이 아니다
-            ev.img, ev.img_rank = small(img), 2
         ev.keys = {norm(name)}
         out.append(ev)
     return out
@@ -246,8 +222,6 @@ def hoyo_calendar(game: str, lang: str) -> Batch:
                    keys={"f" + norm(n) for n in names})
         # 같은 원본의 한국어판·영어판을 짝짓는 키(언어와 무관한 값만 사용)
         ev.keys.add(f"b{(chars or arms or [{}])[0].get('id')}:{e.get('start_time')}")
-        ev.img = small((chars or arms or [{}])[0].get("icon") or "")
-        ev.img_rank = 1 if ev.img else 0
         if ev.end:
             b.events.append(ev)
     for e in d.get("challenges", []):
@@ -258,10 +232,10 @@ def hoyo_calendar(game: str, lang: str) -> Batch:
     return b
 
 
-def _hoyo_version(game: str, posts: list[tuple[str, str, str]]) -> dict:
+def _hoyo_version(game: str, posts: list[tuple[str, str]]) -> dict:
     """업데이트 안내 공지에서 버전 시작 시각을 읽는다."""
     tz, items = HOYO[game]["tz"], []
-    for title, text, _ in posts:
+    for title, text in posts:
         m = re.search(r"(\d\.\d)\s*버전", title)
         if not (m and re.search(r"업데이트 (안내|공지)", title)):
             continue
@@ -272,7 +246,7 @@ def _hoyo_version(game: str, posts: list[tuple[str, str, str]]) -> dict:
         name = re.search(r"「([^」]+)」", title)
         items.append((m.group(1), name.group(1) if name else "", ms, ms + timedelta(hours=5), HOYO[game]["url"]))
     vs = build_versions(items, timedelta(days=42))
-    for title, text, _ in posts:   # 젠존제처럼 종료 시각을 직접 적어 주는 경우
+    for title, text in posts:   # 젠존제처럼 종료 시각을 직접 적어 주는 경우
         m = re.search(r"(\d\.\d) 버전 종료 시각은 (\d{4})/(\d{1,2})/(\d{1,2}) (\d{1,2}):(\d{2})", text)
         if m and m.group(1) in vs:
             v = vs[m.group(1)]
@@ -280,18 +254,18 @@ def _hoyo_version(game: str, posts: list[tuple[str, str, str]]) -> dict:
     return vs
 
 
-def _hoyo_posts(game: str, posts: list[tuple[str, str, str]], wish_tz=None) -> Batch:
+def _hoyo_posts(game: str, posts: list[tuple[str, str]], wish_tz=None) -> Batch:
     cfg, b = HOYO[game], Batch()
     vs = _hoyo_version(game, posts)
     cur = max(vs.values(), key=lambda v: v[0]) if vs else (None, None, False)
     ctx = Ctx(now(), cfg["tz"], UTC8, cur[0], cur[1], cur[2], ctx_versions(vs))
     for ver, v in vs.items():
         b.events.append(version_event(game, ver, v[3], v[0], v[1], v[2], v[4]))
-    for title, text, img in posts:
+    for title, text in posts:
         if re.search(r"업데이트 (안내|공지)", title):
             continue
         c = replace(ctx, tz=wish_tz) if wish_tz and "기원" in title else ctx
-        for ev in main_event(events_from_text(game, title, text, c, cfg["url"], img=img)):
+        for ev in main_event(events_from_text(game, title, text, c, cfg["url"])):
             if ev.cat == "pickup":
                 ev.keys |= {"f" + norm(n) for n in ev.sub.split(", ") if n}
             m = re.match(r"(「[^」]+」)\s*(기간 내 .+)", ev.title)
@@ -313,8 +287,7 @@ def hoyo_notice(game: str) -> Batch:
             title = use = m.group()
         if SKIP.search(title):
             continue
-        posts.append((use if "버전" not in title else title, html_to_text(a.get("content", "")),
-                      a.get("banner") or first_img(a.get("content"))))
+        posts.append((use if "버전" not in title else title, html_to_text(a.get("content", ""))))
     if not posts:
         raise RuntimeError("인게임 공지가 비어 있음")
     b = _hoyo_posts(game, posts)
@@ -343,12 +316,7 @@ def zzz_channel(title: str, text: str, events: list[Event]) -> list[Event]:
 
 def genshin_web(game: str = "genshin") -> Batch:
     d = fetch_json(HOYO[game]["web"])["data"]["list"]
-    def pic(a):
-        try:
-            return json.loads(a.get("sExt") or "{}")["banner"][0]["url"]
-        except (KeyError, IndexError, TypeError, ValueError):
-            return first_img(a.get("sContent"))
-    return _hoyo_posts(game, [(clean_text(a["sTitle"]), html_to_text(a.get("sContent", "")), pic(a)) for a in d
+    return _hoyo_posts(game, [(clean_text(a["sTitle"]), html_to_text(a.get("sContent", ""))) for a in d
                               if not SKIP.search(a["sTitle"])], wish_tz=KST)     # 홈페이지의 기원 공지는 한국 시간으로 적힌다
 
 
@@ -378,7 +346,7 @@ def _wuwa_posts(posts: list[dict]) -> Batch:
         cur = vs.get(m.group(1)) if m else None
         ctx = Ctx(p["pub"], KST, KST, *(cur[:3] if cur else (None, None, False)), ctx_versions(vs))
         multi = bool(re.search(r"내용 안내|차\]", p["title"]))
-        b.events += events_from_text("wuwa", p["title"], p["text"], ctx, p["url"], WUWA_HEAD if multi else None, p["img"])
+        b.events += events_from_text("wuwa", p["title"], p["text"], ctx, p["url"], WUWA_HEAD if multi else None)
         # "[종말 매트릭스] 제2주기 「…」 종료 시간: …" 형태
         for t in re.finditer(r"\[(종말 매트릭스|역경의 탑|[^\]]*폐허)\]\s*([^\n]{0,40}?)\s*종료 시간\s*[:：]\s*([^\n]+)", p["text"]):
             r = parse_range("버전 업데이트 후 ~ " + t.group(3), ctx)
@@ -404,7 +372,6 @@ def wuwa_site() -> Batch:
     bodies = fetch_many({a["articleId"]: f"{WUWA_CDN}article/{a['articleId']}.json" for a, _ in menu})
     posts = [{"title": clean_text(a["articleTitle"]), "pub": pub,
               "text": html_to_text(json.loads(bodies[a["articleId"]]).get("articleContent", "")),
-              "img": first_img(json.loads(bodies[a["articleId"]]).get("articleContent")),
               "url": f"https://wutheringwaves.kurogames.com/kr/main/news/detail/{a['articleId']}"}
              for a, pub in menu if a["articleId"] in bodies]
     if not posts:
@@ -412,40 +379,8 @@ def wuwa_site() -> Batch:
     return _wuwa_posts(posts)
 
 
-def naver_img(contents: str) -> str:
-    """라운지 글의 첫 그림. 글마다 붙는 "공지사항" 머리 그림은 건너뛴다."""
-    urls = re.findall(r'"src"\s*:\s*"(https://[^"]*pstatic\.net/[^"]+)"', contents or "")
-    return next((u for u in urls if "공지사항" not in unquote(u)), "")
-
-
-def naver_named_imgs(contents: str) -> dict:
-    """여러 픽업을 모은 글에서 "[이름] … 튜닝" 바로 다음 그림을 그 이름과 짝짓는다."""
-    out, last = {}, ""
-
-    def walk(o):
-        nonlocal last
-        if isinstance(o, list):
-            for v in o:
-                walk(v)
-        elif isinstance(o, dict):
-            if o.get("@ctype") == "image":
-                if last:
-                    out[last] = o.get("src") or ""
-                last = ""
-            elif o.get("@ctype") == "paragraph":
-                t = clean_text("".join(n.get("value", "") for n in (o.get("nodes") or [])))
-                m = re.fullmatch(r"[\[「]([^\]」]+)[\]」].{0,20}(?:튜닝|이벤트)", t)
-                last = norm(m.group(1)) if m else ("" if t else last)
-            else:
-                for v in o.values():
-                    walk(v)
-
-    walk(json.loads(contents))
-    return out
-
-
 def wuwa_lounge() -> Batch:
-    since, posts, teaser, notes = now() - LOOKBACK, [], {}, []
+    since, posts, notes = now() - LOOKBACK, [], []
     known = {e.get("version") for e in load_image_schedule("wuwa")}
     for body in fetch_many({o: WUWA_LOUNGE.format(o) for o in range(4)}).values():
         for f in json.loads(body)["content"]["feeds"]:
@@ -456,20 +391,13 @@ def wuwa_lounge() -> Batch:
             if m and pub > now() - timedelta(days=42) and m.group(1) not in known:
                 notes.append({"title": title, "url": f"https://game.naver.com/lounge/WutheringWaves/board/detail/{x['feedId']}",
                               "reason": "일정표가 이미지로만 공개됨"})
-            if re.search(r"차\]", title):
-                teaser |= naver_named_imgs(x["contents"])
-            if "예고" in title and "「" in title:       # 개별 공지 전에 올라오는 예고 글에서는 그림만 쓴다
-                teaser[norm(title)] = naver_img(x["contents"])
             if pub > since and re.search(r"이벤트|튜닝|버전 업데이트 (점검|내용)", title) and "예고" not in title:
-                posts.append({"title": title, "pub": pub, "text": naver_to_text(x["contents"]), "img": naver_img(x["contents"]),
+                posts.append({"title": title, "pub": pub, "text": naver_to_text(x["contents"]),
                               "url": f"https://game.naver.com/lounge/WutheringWaves/board/detail/{x['feedId']}"})
     if not posts:
         raise RuntimeError("라운지에서 공지를 찾지 못함")
     b = _wuwa_posts(posts)
     b.issues += notes
-    for ev in b.events:
-        if not ev.img and teaser.get(norm(ev.title)):
-            ev.img, ev.img_rank = small(teaser[norm(ev.title)]), 2
     return b
 
 
@@ -561,8 +489,9 @@ NTE_HEAD = re.compile(r"^(?:●|\d{1,2}\.\s)")
 # 「궤도 너머」 특별 노선은 업데이트 공지에 실리지 않고 14일마다 바뀐다.
 # 기준: 공식 공지 262473 "제1기 「궤도 너머」는 2026년 6월 4일 05:59(KST)에 종료". 시즌 16·17의 공개된 기간과 일치함을 확인했다.
 NTE_RAIL_END1 = datetime(2026, 6, 4, 5, 59, tzinfo=KST)
-NTE_RAIL_NAMES = {17: "침묵의 고리"}
-NTE_RAIL_KNOWN = 17            # 기간이 실제로 공개된 마지막 시즌. 그 뒤는 주기로 계산한 예상값으로 표시한다
+# 17~19의 이름과 기간은 공식 1.6 버전 이벤트 캘린더
+NTE_RAIL_NAMES = {17: "침묵의 고리", 18: "봄의 고리", 19: "임계의 고리"}
+NTE_RAIL_KNOWN = 19            # 기간이 실제로 공개된 마지막 시즌. 그 뒤는 주기로 계산한 예상값으로 표시한다
 
 
 def nte_rails(t: datetime) -> list[Event]:
@@ -596,7 +525,7 @@ def nte_html() -> Batch:
         i = body.find("articleContent")
         text = html_to_text(body[body.find(">", i) + 1:]) if i > 0 else ""
         title, pub = links[k]
-        posts.append((title, pub, text, f"{NTE}{k}.html", first_img(body[i:]) if i > 0 else ""))
+        posts.append((title, pub, text, f"{NTE}{k}.html"))
         m = re.search(r"(\d\.\d)\s*버전\s*「([^」]+)」\s*업데이트 공지", title)
         mt = find_maintenance(text, Ctx(pub, KST)) if m else None
         if mt:
@@ -604,14 +533,14 @@ def nte_html() -> Batch:
     vs = build_versions(vers, timedelta(days=42))
     for ver, v in vs.items():
         b.events.append(version_event("nte", ver, v[3], v[0], v[1], v[2], v[4]))
-    for title, pub, text, url, img in posts:
+    for title, pub, text, url in posts:
         m = re.search(r"(\d\.\d)\s*버전", title)
         cur = vs.get(m.group(1)) if m else None
         ctx = Ctx(pub, KST, UTC8, *(cur[:3] if cur else (None, None, False)), ctx_versions(vs))
         mt = find_maintenance(text, Ctx(pub, KST)) if "서버 점검 공지" in title else None
         if mt:             # "12월 2일 점검 완료 후" → 점검 종료 시각
             text = re.sub(r"(\d{1,2}월 \d{1,2}일) (?:버전 업데이트|점검 완료|점검|업데이트) 후", mt[1].strftime(r"\1 %H:%M"), text)
-        b.events += events_from_text("nte", title, text, ctx, url, NTE_HEAD if re.search("업데이트 공지|서버 점검 공지", title) else None, img)
+        b.events += events_from_text("nte", title, text, ctx, url, NTE_HEAD if re.search("업데이트 공지|서버 점검 공지", title) else None)
     for ev in b.events:       # "신규 한정 S급 캐릭터 「니샤」" -> "「니샤」 한정 보드"
         m = re.match(r"(?:신규 )?한정 S급 (캐릭터|아크) 「([^」]+)」\s*(복각)?", ev.title)
         if m:
@@ -643,11 +572,11 @@ def silver_api() -> Batch:
     want = {i: a for i, a in items.items() if not SKIP.search(a["title"]) or "버전" in a["title"]}
     bodies = fetch_many({i: f"{SP}news_detail?id={i}" for i in want})
     b, posts, vers = Batch(), [], []
-    image_ids = {e["notice"] for e in load_image_schedule("silverpalace")}
+    image_ids = {e.get("notice") for e in load_image_schedule("silverpalace")}
     for i, body in bodies.items():
         d = json.loads(body).get("data") or {}
         text, pub = html_to_text(d.get("content", "")), ts(want[i]["show_time"])
-        posts.append((want[i]["title"], pub, text, SP_PAGE + i, want[i].get("cover") or first_img(d.get("content"))))
+        posts.append((want[i]["title"], pub, text, SP_PAGE + i))
         if "일정표" in want[i]["title"] and len(text) < 200 and "<img" in d.get("content", ""):
             b.extra.setdefault("image_notices", set()).add(i)
             if i not in image_ids:
@@ -663,15 +592,15 @@ def silver_api() -> Batch:
     vs = build_versions(vers, timedelta(days=42))
     for ver, v in vs.items():
         b.events.append(version_event("silverpalace", ver, v[3], v[0], v[1], v[2], v[4]))
-    for title, pub, text, url, img in posts:
+    for title, pub, text, url in posts:
         cur = max((v for v in vs.values() if v[0] <= pub + timedelta(days=10)), key=lambda v: v[0], default=None)
         ctx = Ctx(pub, KST, UTC8, *(cur[:3] if cur else (None, None, False)), ctx_versions(vs))
-        b.events += main_event(events_from_text("silverpalace", title, text, ctx, url, img=img))
+        b.events += main_event(events_from_text("silverpalace", title, text, ctx, url))
     return b
 
 
 def load_image_schedule(game: str) -> list[dict]:
-    """공식 이미지 일정표를 사람이 옮겨 적은 보조 자료. 같은 이름의 글 공지가 나오면 그쪽이 우선한다."""
+    """공식 이미지 일정표와 우편·웹 이벤트 공지를 옮겨 적은 보조 자료."""
     path = Path(__file__).with_name("image_schedules.json")
     return json.loads(path.read_text("utf-8")).get(game, [])
 
@@ -679,8 +608,8 @@ def load_image_schedule(game: str) -> list[dict]:
 def image_events(game: str) -> Batch:
     b = Batch()
     for e in load_image_schedule(game):
-        ev = Event(game, e["cat"], e["title"], e.get("sub", ""), day_only=game == "silverpalace",
-                   url=SP_PAGE + e["notice"] if "notice" in e else WUWA_NEWS,
+        ev = Event(game, e["cat"], e["title"], e.get("sub", ""), day_only=e.get("dayOnly", False), end_est=e.get("est", False),
+                   url=e.get("url") or (SP_PAGE + e["notice"] if "notice" in e else WUWA_NEWS),
                    start=datetime.fromisoformat(e["start"]) if e.get("start") else None,
                    end=datetime.fromisoformat(e["end"]) if e.get("end") else None)
         ev.keys = {norm(ev.title), *e.get("keys", [])}
@@ -741,17 +670,16 @@ def _azur_threads(threads: list[dict]) -> Batch:
             continue
         is_event = str(t["headlineId"]) == "5801"
         if is_event or "설문" in title:
-            want[t["threadId"]] = (title, ts(t["createDate"]), "event" if is_event else "notice",
-                                 t.get("thumbnailImageUrl") or "")
+            want[t["threadId"]] = (title, ts(t["createDate"]), "event" if is_event else "notice")
     bodies = fetch_many({i: f"{AZ}api/community/thread/{i}" for i in want})
     b = Batch()
     for i, body in bodies.items():
-        title, pub, board, img = want[i]
+        title, pub, board = want[i]
         d = json.loads(body)
         text, url = html_to_text((d.get("thread") or d).get("content") or ""), f"{AZ}news/{board}/{i}"
         # "12월 17일(목) 업데이트 후" → 그날 점검 종료(통상 정오)
         text = re.sub(r"(일\s*\([월화수목금토일]\))\s*업데이트\s*후", r"\1 12:00", text)
-        got = main_event(events_from_text("azurpromilia", title, text, Ctx(pub, KST, KST), url, img=img))
+        got = main_event(events_from_text("azurpromilia", title, text, Ctx(pub, KST, KST), url))
         if got:
             b.events += got
         elif not re.search(r"소진|별도 안내", title) and re.search(r"~", title):

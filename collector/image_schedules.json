@@ -1,19 +1,20 @@
 {
   "silverpalace": [
-    {"notice": "210", "cat": "pickup", "title": "「핏빛 성상에 피어난 장미」 기간 한정 공연", "sub": "붉은 장미", "start": "2027-01-04T13:00:00+09:00", "end": "2027-01-25T06:59:00+09:00"},
-    {"notice": "210", "cat": "pickup", "title": "「장미 전쟁」 기간 한정 독백", "sub": "", "start": "2027-01-04T13:00:00+09:00", "end": "2027-01-25T06:59:00+09:00"},
-    {"notice": "210", "cat": "pickup", "title": "「황혼의 샛별」 기간 한정 공연", "sub": "분젠", "start": "2027-01-25T00:00:00+09:00"},
-    {"notice": "210", "cat": "event", "title": "「개막 출석」", "sub": "판별 탄환 ×10", "start": "2026-12-14T12:00:00+09:00", "end": "2027-01-25T06:59:00+09:00"},
-    {"notice": "210", "cat": "event", "title": "「가벼운 여행 가이드」", "sub": "", "start": "2026-12-31T00:00:00+09:00"},
-    {"notice": "210", "cat": "event", "title": "「일상 조달」", "sub": "", "start": "2027-01-17T00:00:00+09:00", "end": "2027-01-25T06:59:00+09:00"},
-    {"notice": "210", "cat": "event", "title": "「마음꽃 피는 밤」", "sub": "", "start": "2027-01-25T00:00:00+09:00"},
-    {"notice": "210", "cat": "event", "title": "「종이 속 애니팝 모험」", "sub": "", "start": "2027-01-30T00:00:00+09:00"},
-    {"notice": "210", "cat": "endgame", "title": "「브레인스토밍·제1회」", "sub": "", "start": "2026-12-14T12:00:00+09:00", "end": "2027-01-11T04:59:00+09:00"},
-    {"notice": "210", "cat": "endgame", "title": "「브레인스토밍·제2회」", "sub": "", "start": "2027-01-11T05:00:00+09:00", "end": "2027-01-25T06:59:00+09:00"},
-    {"notice": "210", "cat": "endgame", "title": "「브레인스토밍·인지 청소」", "sub": "", "start": "2027-01-25T00:00:00+09:00", "end": "2027-02-08T04:59:00+09:00"},
-    {"notice": "210", "cat": "endgame", "title": "「브레인스토밍·조수 효과」", "sub": "", "start": "2027-02-08T05:00:00+09:00"},
-    {"notice": "210", "cat": "endgame", "title": "「뫼비우스 회랑」", "sub": "상시 콘텐츠 개방", "start": "2027-01-25T00:00:00+09:00"},
-    {"notice": "210", "cat": "event", "title": "「일상 조달」", "sub": "", "start": "2027-02-10T00:00:00+09:00"}
+    {"notice": "210", "cat": "pickup", "title": "「핏빛 성상에 피어난 장미」 기간 한정 공연", "sub": "붉은 장미", "start": "2027-01-04T13:00:00+09:00", "end": "2027-01-25T06:59:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "pickup", "title": "「장미 전쟁」 기간 한정 독백", "sub": "", "start": "2027-01-04T13:00:00+09:00", "end": "2027-01-25T06:59:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "pickup", "title": "「황혼의 샛별」 기간 한정 공연", "sub": "분젠", "start": "2027-01-25T00:00:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "event", "title": "「개막 출석」", "sub": "판별 탄환 ×10", "start": "2026-12-14T12:00:00+09:00", "end": "2027-01-25T06:59:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "event", "title": "「가벼운 여행 가이드」", "sub": "", "start": "2026-12-31T00:00:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "event", "title": "「일상 조달」", "sub": "", "start": "2027-01-17T00:00:00+09:00", "end": "2027-01-25T06:59:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "event", "title": "「마음꽃 피는 밤」", "sub": "", "start": "2027-01-25T00:00:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "event", "title": "「종이 속 애니팝 모험」", "sub": "", "start": "2027-01-30T00:00:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "endgame", "title": "「브레인스토밍·제1회」", "sub": "", "start": "2026-12-14T12:00:00+09:00", "end": "2027-01-11T04:59:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "endgame", "title": "「브레인스토밍·제2회」", "sub": "", "start": "2027-01-11T05:00:00+09:00", "end": "2027-01-25T06:59:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "endgame", "title": "「브레인스토밍·인지 청소」", "sub": "", "start": "2027-01-25T00:00:00+09:00", "end": "2027-02-08T04:59:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "endgame", "title": "「브레인스토밍·조수 효과」", "sub": "", "start": "2027-02-08T05:00:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "endgame", "title": "「뫼비우스 회랑」", "sub": "상시 콘텐츠 개방", "start": "2027-01-25T00:00:00+09:00", "dayOnly": true},
+    {"notice": "210", "cat": "event", "title": "「일상 조달」", "sub": "", "start": "2027-02-10T00:00:00+09:00", "dayOnly": true},
+    {"url": "https://game.naver.com/lounge/Silver_Palace/board/detail/8583966", "cat": "event", "title": "「탐정님께 드리는 환영 선물」 우편", "sub": "", "start": "2026-12-15T00:00:00+09:00", "end": "2027-01-25T06:59:00+09:00"}
   ],
   "wuwa": [
     {"version": "4.0", "cat": "pickup", "title": "「모래와 눈물의 새벽 노래」 캐릭터 이벤트 튜닝", "sub": "루시엘", "start": "2027-01-14T11:00:00+09:00", "end": "2027-02-01T12:59:00+09:00"},
@@ -27,6 +28,41 @@
     {"version": "4.0", "cat": "event", "title": "「꿈을 이루는 조율」 콜라보 이벤트", "sub": "", "start": "2026-12-22T12:00:00+09:00", "end": "2027-02-01T12:59:00+09:00"},
     {"version": "4.0", "cat": "event", "title": "「울림의 영역」 육성 재료 한정 2배 이벤트", "sub": "", "start": "2027-01-07T05:00:00+09:00", "end": "2027-01-14T04:59:00+09:00"},
     {"version": "4.0", "cat": "event", "title": "「흩날리는 선율」 에코 재료 한정 2배 이벤트", "sub": "", "start": "2027-01-25T05:00:00+09:00", "end": "2027-02-01T04:59:00+09:00"},
-    {"version": "4.0", "cat": "pass", "title": "「선약 방송국」", "sub": "", "start": "2026-12-22T12:00:00+09:00", "end": "2027-02-01T04:59:00+09:00"}
+    {"version": "4.0", "cat": "pass", "title": "「선약 방송국」", "sub": "", "start": "2026-12-22T12:00:00+09:00", "end": "2027-02-01T04:59:00+09:00"},
+    {"url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8574688", "cat": "event", "title": "「누적 다운로드 1.2억 돌파 기념 선물」 우편", "sub": "별의 소리 800", "start": "2026-12-11T21:20:00+09:00", "end": "2027-01-01T00:59:00+09:00"},
+    {"url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8612468", "cat": "event", "title": "「4.0 버전 라이브 드롭스」", "sub": "방송 시청 보상", "start": "2026-12-22T12:00:00+09:00", "end": "2027-01-19T11:59:00+09:00"},
+    {"url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8602997", "cat": "event", "title": "「신 연방 풍문들」 웹 이벤트", "sub": "", "start": "2026-12-12T00:00:00+09:00", "end": "2027-01-22T20:00:00+09:00"},
+    {"url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8602997", "cat": "event", "title": "「솔라리스 복귀 초대」", "sub": "복귀 유저 대상", "start": "2026-12-22T12:00:00+09:00", "end": "2027-02-01T04:59:00+09:00", "est": true},
+    {"url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8602997", "cat": "event", "title": "「목도하라, 신 연방의 내일을」 접속 보상", "sub": "금빛 파도의 무늬 10", "start": "2026-12-22T12:00:00+09:00", "end": "2027-02-01T04:59:00+09:00"}
+  ],
+  "genshin": [
+    {"url": "https://www.hoyolab.com/article/47665080", "cat": "event", "title": "「설국에서 온 새해 덕담」 커뮤니티 이벤트", "sub": "", "start": "2026-12-28T00:00:00+09:00", "end": "2027-01-04T23:59:00+09:00", "dayOnly": true},
+    {"url": "https://www.hoyolab.com/article/47665080", "cat": "event", "title": "「바람의 노래와 꽃의 이름」", "sub": "원석 920", "start": "2026-12-31T11:00:00+09:00", "end": "2027-01-18T04:59:00+09:00", "est": true},
+    {"url": "https://www.hoyolab.com/article/47665080", "cat": "event", "title": "「모의전·전략 대결」", "sub": "원석 420", "start": "2027-01-08T11:00:00+09:00", "end": "2027-01-18T04:59:00+09:00", "est": true},
+    {"url": "https://www.hoyolab.com/article/47665080", "cat": "event", "title": "「축성의 격류」", "sub": "", "start": "2027-01-18T05:00:00+09:00", "end": "2027-01-25T04:59:00+09:00", "est": true},
+    {"url": "https://www.hoyolab.com/article/47665080", "cat": "pickup", "title": "바르카 캐릭터 픽업", "sub": "", "start": "2027-01-05T19:00:00+09:00", "end": "2027-01-26T15:59:00+09:00", "est": true, "keys": ["f바르카"]},
+    {"url": "https://www.hoyolab.com/article/47665080", "cat": "pickup", "title": "니콜 캐릭터 픽업", "sub": "", "start": "2027-01-05T19:00:00+09:00", "end": "2027-01-26T15:59:00+09:00", "est": true, "keys": ["f니콜"]}
+  ],
+  "zzz": [
+    {"url": "https://www.hoyolab.com/article/47507255", "cat": "event", "title": "「서프라이즈 배송 중」 출석", "sub": "폴리크롬 1,600", "start": "2027-01-01T11:00:00+09:00", "end": "2027-01-12T04:59:00+09:00"},
+    {"url": "https://www.hoyolab.com/article/47507255", "cat": "event", "title": "「데이터 현상금-실전 시뮬레이션」", "sub": "", "start": "2027-01-07T05:00:00+09:00", "end": "2027-01-12T04:59:00+09:00"},
+    {"url": "https://www.hoyolab.com/article/47507255", "cat": "event", "title": "「개막 연출: 기사의 첫 등장」", "sub": "", "start": "2026-12-02T12:00:00+09:00", "end": "2027-01-13T06:59:00+09:00"},
+    {"url": "https://www.hoyolab.com/article/47507255", "cat": "event", "title": "「여명 전의 결전」 웹 이벤트", "sub": "폴리크롬 480", "start": "2026-11-20T00:00:00+09:00", "end": "2027-01-13T06:59:00+09:00"}
+  ],
+  "nte": [
+    {"url": "https://game.naver.com/lounge/NTE/board/detail/8613432", "cat": "pickup", "title": "「앨리」 한정 보드", "sub": "", "start": "2027-01-13T00:00:00+09:00", "end": "2027-02-03T06:59:00+09:00"},
+    {"url": "https://game.naver.com/lounge/NTE/board/detail/8613432", "cat": "pickup", "title": "「잔홍」 한정 보드 (복각)", "sub": "", "start": "2027-01-13T00:00:00+09:00", "end": "2027-02-03T06:59:00+09:00"},
+    {"url": "https://game.naver.com/lounge/NTE/board/detail/8613432", "cat": "event", "title": "「따끈따끈 겨울 선물」 커뮤니티 이벤트", "sub": "", "start": "2026-12-24T00:00:00+09:00", "end": "2026-12-28T23:59:00+09:00", "dayOnly": true},
+    {"url": "https://game.naver.com/lounge/NTE/board/detail/8613432", "cat": "event", "title": "「드보르자크 슈퍼컵」", "sub": "", "start": "2027-01-13T00:00:00+09:00", "end": "2027-02-03T06:59:00+09:00"},
+    {"url": "https://game.naver.com/lounge/NTE/board/detail/8613432", "cat": "event", "title": "「바삭바삭 보물찾기」", "sub": "", "start": "2027-01-21T00:00:00+09:00", "end": "2027-02-03T06:59:00+09:00", "est": true},
+    {"url": "https://game.naver.com/lounge/NTE/board/detail/8613432", "cat": "event", "title": "「픽셀 대방출」", "sub": "", "start": "2027-01-25T00:00:00+09:00", "end": "2027-01-31T05:59:00+09:00", "est": true}
+  ],
+  "azurpromilia": [
+    {"url": "https://forum.nexon.com/azurpromilia/board_view?board=6811&thread=3584488", "cat": "event", "title": "「출발! 키보 둥지 탐험」 웹 이벤트", "sub": "", "start": "2026-11-20T21:00:00+09:00", "end": "2026-12-31T12:59:00+09:00"},
+    {"url": "https://forum.nexon.com/azurpromilia/board_view?board=6808&thread=3584788", "cat": "event", "title": "「꽃으로 맺어진 인연」", "sub": "", "start": "2026-11-26T00:00:00+09:00", "end": "2027-01-05T04:59:00+09:00"},
+    {"url": "https://forum.nexon.com/azurpromilia/board_view?board=6808&thread=3584788", "cat": "event", "title": "「성림자 여행기」", "sub": "", "start": "2026-11-26T00:00:00+09:00", "end": "2027-01-05T04:59:00+09:00"}
+  ],
+  "endfield": [
+    {"url": "https://game.naver.com/lounge/Arknights_Endfield/board/detail/8572402", "cat": "event", "title": "「진심을 담은 감사 인사」 우편", "sub": "오로베릴 3,000", "start": "2026-12-12T13:00:00+09:00", "end": "2027-01-07T05:00:00+09:00", "est": true}
   ]
 }

@@ -11,12 +11,12 @@ import json
 import os
 import re
 import sys
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import extras as X  # noqa: E402
 import sources as S  # noqa: E402
 from parse import KST, norm  # noqa: E402
 
@@ -26,30 +26,37 @@ GAMES = json.loads((Path(__file__).parent / "games.json").read_text("utf-8"))
 
 STAGE = {1: "한국어 구조화 API", 2: "외국어 구조화 API", 3: "공식 공지 API 본문 해석", 4: "공식 웹 HTML 해석"}
 
+NOTE = "공식 이미지 일정표·우편 공지(옮겨 적음)"
+
 # (단계, 수집원 이름, 함수). 해당 단계의 공개 데이터가 없는 게임은 그 단계를 건너뛴다.
 PIPELINE = {
     "genshin": [(1, "HoYo 일정 API(한국어)", lambda: S.hoyo_calendar("genshin", "ko-kr")),
                 (2, "HoYo 일정 API(영어)", lambda: S.hoyo_calendar("genshin", "en-us")),
                 (3, "인게임 공지 API", lambda: S.hoyo_notice("genshin")),
-                (4, "공식 홈페이지 뉴스", S.genshin_web)],
+                (4, "공식 홈페이지 뉴스", S.genshin_web),
+                (3, NOTE, lambda: S.image_events("genshin"))],
     "zzz": [(1, "HoYo 일정 API(한국어)", lambda: S.hoyo_calendar("zzz", "ko-kr")),
             (2, "HoYo 일정 API(영어)", lambda: S.hoyo_calendar("zzz", "en-us")),
-            (3, "인게임 공지 API", lambda: S.hoyo_notice("zzz"))],
-    "wuwa": [(3, "공식 이미지 일정표(옮겨 적음)", lambda: S.image_events("wuwa")),
+            (3, "인게임 공지 API", lambda: S.hoyo_notice("zzz")),
+            (3, NOTE, lambda: S.image_events("zzz"))],
+    "wuwa": [(3, NOTE, lambda: S.image_events("wuwa")),
              (3, "공식 홈페이지 공지 API", S.wuwa_site),
              (3, "공식 네이버 라운지 API", S.wuwa_lounge)],
-    "nte": [(4, "공식 홈페이지 공지", S.nte_html)],
+    "nte": [(4, "공식 홈페이지 공지", S.nte_html),
+            (3, NOTE, lambda: S.image_events("nte"))],
     "silverpalace": [(3, "공식 홈페이지 공지 API", S.silver_api),
-                     (3, "공식 이미지 일정표(옮겨 적음)", lambda: S.image_events("silverpalace"))],
+                     (3, NOTE, lambda: S.image_events("silverpalace"))],
     "azurpromilia": [(3, "공식 공지 게시판 API", S.azur_board),
-                     (3, "공식 커뮤니티 전체 API", S.azur_all)],
+                     (3, "공식 커뮤니티 전체 API", S.azur_all),
+                     (3, NOTE, lambda: S.image_events("azurpromilia"))],
     "endfield": [(3, "인게임 공지 API", S.endfield_ingame),
                  (3, "공식 홈페이지 공지 API", S.endfield_web),
-                 (4, "공식 홈페이지", S.endfield_html)],
+                 (4, "공식 홈페이지", S.endfield_html),
+                 (3, NOTE, lambda: S.image_events("endfield"))],
     "ananta": [(4, "공식 홈페이지", S.ananta_html)],
 }
 NEEDS = {"ananta": set(), "azurpromilia": {"event", "pickup"}}      # 그 외 게임은 버전·이벤트·픽업이 모두 있어야 완전
-LOCAL = {"공식 이미지 일정표(옮겨 적음)"}                              # 네트워크를 쓰지 않아 성공 여부 판단에서 제외
+LOCAL = {NOTE}                              # 네트워크를 쓰지 않아 성공 여부 판단에서 제외
 CAT = {"version": "버전 기간", "event": "이벤트", "pickup": "픽업"}
 ALWAYS_ALL = {"silverpalace", "wuwa"}                                        # 이미지로만 공개되는 일정이 늘 존재
 
@@ -62,7 +69,7 @@ def same(a: S.Event, b: S.Event) -> bool:
         return near(a.end, b.end) and near(a.start, b.start)      # 외부 API는 무기 이름이 공지와 다를 때가 있다
     if a.cat == b.cat == "pickup" and a.sub and a.sub == b.sub and a.end and b.end and abs(a.end - b.end) < timedelta(days=2):
         return True
-    if not (a.keys & b.keys):
+    if not (a.keys & b.keys) - {"official"}:          # official은 이름이 아니라 출처 표시
         # 표기만 조금 다른 이름("다과회에선…" / "다과회에선… 이벤트")
         na, nb = norm(a.title), norm(b.title)
         alike = min(len(na), len(nb)) >= 5 and (na in nb or nb in na)
@@ -95,8 +102,6 @@ def merge(base: list, new: list) -> None:
             hit.sub = hit.sub or hit.title.replace(" 픽업", "")
             hit.title = ev.title
         hit.start = hit.start or ev.start
-        if ev.img_rank > hit.img_rank:
-            hit.img, hit.img_rank = ev.img, ev.img_rank
         hit.sub = hit.sub or ("" if ev.sub in hit.title else ev.sub)
         if hit.end is None or (hit.end_est and ev.end and not ev.end_est):
             hit.end, hit.end_est, hit.day_only = ev.end, ev.end_est, ev.day_only
@@ -117,8 +122,8 @@ def run_game(g: dict, prev: dict) -> dict:
     gid, events, undated, issues, tried, extra = g["id"], [], [], [], [], {}
     for stage, label, fn in PIPELINE[gid]:
         missing = gaps(gid, events, undated)
-        if events and not missing and gid not in ALWAYS_ALL:
-            break
+        if events and not missing and gid not in ALWAYS_ALL and label not in LOCAL:
+            continue
         rec = {"stage": stage, "label": label, "why": ", ".join(missing) if tried else ""}
         S.MISSED.n = 0
         try:
@@ -140,6 +145,7 @@ def run_game(g: dict, prev: dict) -> dict:
             rec |= {"ok": False, "error": str(e)[:200]}
         tried.append(rec)
 
+    after_maintenance(events)
     ok = any(r["ok"] for r in tried if r["label"] not in LOCAL) and (bool(events) or gid == "ananta")
     stamp = S.now().isoformat(timespec="seconds")
     issues += [{"title": u.title, "url": u.url, "reason": "아직 기간이 공개되지 않음"} for u in undated]
@@ -158,6 +164,14 @@ def run_game(g: dict, prev: dict) -> dict:
         kept = [e for e in kept if e["source"] in down and not any(covers(r, e) for r in rows)]
         rows = [r for r in rows if not same_pickup(r, kept)] + kept
     return {"status": status, "events": [show_name(r) for r in add_rotations(gid, rows)]}
+
+
+def after_maintenance(events: list) -> None:
+    """외부 API는 "업데이트 후" 시작을 점검 중 시각으로 적으므로 점검 종료 시각으로 맞춘다."""
+    for v in [e for e in events if e.cat == "version" and e.start]:
+        for e in events:
+            if e.cat in ("event", "pickup", "pass") and e.start and timedelta(0) < v.start - e.start <= timedelta(hours=6):
+                e.start = v.start
 
 
 CYCLE = "초기화 주기로 계산"
@@ -197,7 +211,7 @@ def show_name(r: dict) -> dict:
     elif "한정 보드" in t and quote:
         name, kind = quote.group(1), "캐릭터"
     if name and name != "미공개":
-        r["name"], r["kind"] = name + (" (복각)" if "(복각)" in t else ""), kind
+        r["name"], r["kind"] = name, kind
     return r
 
 
@@ -234,10 +248,6 @@ def to_json(e: S.Event) -> dict:
          "url": e.url, "stage": e.src[0], "source": e.src[1]}
     if e.sub:
         r["sub"] = e.sub
-    if e.img:
-        r["img"] = e.img
-        if e.img_rank == 1:
-            r["imgIcon"] = True
     if e.end_est:
         r["endEst"] = True
     if e.day_only:
@@ -245,30 +255,21 @@ def to_json(e: S.Event) -> dict:
     return r
 
 
-def drop_common_images(rows: list[dict]) -> None:
-    """이름이 다른 일정 셋 이상에 똑같이 붙은 그림은 공지 공통 머리 그림이므로 뺀다."""
-    used = Counter(e["img"] for e in rows if e.get("img"))
-    for e in rows:
-        if used[e.get("img")] >= 3:
-            del e["img"]
-            e.pop("imgIcon", None)
-
-
 def main() -> int:
     prev = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {}
     with ThreadPoolExecutor(len(GAMES)) as ex:
         res = dict(zip([g["id"] for g in GAMES], ex.map(lambda g: run_game(g, prev), GAMES)))
-    for r in res.values():
-        drop_common_images(r["events"])
     try:
-        art = {**prev.get("art", {}), **S.app_art(GAMES)}
+        art = {k: {"icon": v["icon"]} for k, v in {**prev.get("art", {}), **S.app_art(GAMES)}.items() if v.get("icon")}
     except Exception as e:  # noqa: BLE001 - 그림이 없어도 일정은 갱신한다
         art = prev.get("art", {})
         print("앱 아이콘을 받지 못함:", str(e)[:120])
     events = sorted((e for r in res.values() for e in r["events"] if e["end"] or e["start"]),
                     key=lambda e: (e["end"] or "9999", e["game"], e["title"]))
+    debut = X.mark_reruns(events, prev)
     data = {"generatedAt": S.now().astimezone(KST).isoformat(timespec="seconds"), "stages": STAGE, "games": GAMES, "art": art,
-            "status": {k: r["status"] for k, r in res.items()}, "events": events}
+            "status": {k: r["status"] for k, r in res.items()}, "events": events,
+            "forecast": X.forecast(events, S.now()), "live": X.collect(GAMES, events, prev), "debut": debut}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
@@ -278,6 +279,8 @@ def main() -> int:
         path = " → ".join(f"{r['stage']}단계 {r['label']}({r['count'] if r['ok'] else '실패'})" for r in st["tried"])
         print(f"{'OK  ' if st['ok'] else 'FAIL'} {g['name']}: 일정 {len(res[g['id']]['events'])}건 | {path}"
               + (f" | 남은 빈틈: {', '.join(st['gaps'])}" if st["gaps"] else ""))
+        lv = data["live"][g["id"]]
+        print(f"       다음 방송: {lv.get('next') or lv.get('note')} | 코드 {len(lv.get('codes', []))}개")
         for r in st["tried"]:
             if not r["ok"]:
                 print("       ", r["error"])

@@ -1,0 +1,63 @@
+{
+ "genshin": {
+  "lead": 12,
+  "usual": "21:00",
+  "last": {
+   "title": "7.3 버전 특별 방송",
+   "at": "2026-12-04T21:00:00+09:00",
+   "url": "https://www.hoyolab.com/article/47629506"
+  }
+ },
+ "zzz": {
+  "lead": 12,
+  "usual": "19:30 또는 20:30",
+  "last": {
+   "title": "3.4 버전 특별 방송",
+   "at": "2026-11-20T19:30:00+09:00",
+   "url": "https://www.hoyolab.com/article/47459953"
+  }
+ },
+ "wuwa": {
+  "lead": 11,
+  "usual": "20:00",
+  "last": {
+   "title": "4.0 버전 프리뷰 특별 방송",
+   "at": "2026-12-11T20:00:00+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8543225"
+  }
+ },
+ "nte": {
+  "lead": 14,
+  "usual": "20:30",
+  "last": {
+   "title": "1.6 버전 프리뷰 특별 방송",
+   "at": "2026-12-09T20:30:00+09:00",
+   "url": "https://game.naver.com/lounge/NTE/board/detail/8539880"
+  }
+ },
+ "silverpalace": {
+  "note": "1.1 버전 업데이트(1월 25일) 전에 있을 것으로 보이지만 날짜는 미공개",
+  "last": {
+   "title": "정식 출시 프리뷰 특별 방송",
+   "at": "2026-12-05T20:00:00+09:00",
+   "url": "https://game.naver.com/lounge/Silver_Palace/board/detail/8519033",
+   "codes": [
+    "SILVERPALACE1214"
+   ]
+  }
+ },
+ "azurpromilia": {
+  "note": "출시 뒤 공식 방송 계획이 아직 공개되지 않음"
+ },
+ "endfield": {
+  "note": "2.0 버전(2027년 1월 예정) 전에 있을 것으로 보이지만 날짜는 미공개",
+  "last": {
+   "title": "신규 버전 & 2.0 공개 미리보기 특별 방송",
+   "at": "2026-11-21T20:30:00+09:00",
+   "url": "https://game.naver.com/lounge/Arknights_Endfield/board/detail/8470090"
+  }
+ },
+ "ananta": {
+  "note": "출시(2027년 1월 15일) 전 방송 일정이 아직 공개되지 않음"
+ }
+}
