@@ -1,0 +1,63 @@
+"""날짜 해석기 테스트: python -m unittest discover -s tests"""
+import sys
+import unittest
+from datetime import datetime, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collector"))
+from parse import KST, UTC8, Ctx, clean_text, find_maintenance, find_periods, parse_range  # noqa: E402
+
+
+def k(*a):
+    return datetime(*a, tzinfo=KST)
+
+
+class RangeTest(unittest.TestCase):
+    def setUp(self):
+        self.ctx = Ctx(pub=k(2026, 12, 20), vstart=k(2026, 12, 23, 11), vend=k(2027, 2, 3, 6),
+                       versions={"7.3": (k(2026, 12, 23, 11), k(2027, 2, 3, 6), False)})
+
+    def test_full_dates(self):
+        p = parse_range("2026년 12월 24일 10:00 ~ 2027년 1월 5일 03:59 (KST)", self.ctx)
+        self.assertEqual((p.start, p.end), (k(2026, 12, 24, 10), k(2027, 1, 5, 3, 59)))
+
+    def test_year_rollover(self):
+        p = parse_range("12월 28일 11:00 ~ 1월 11일 04:59", self.ctx)
+        self.assertEqual((p.start.year, p.end), (2026, k(2027, 1, 11, 4, 59)))
+
+    def test_server_time_is_utc8(self):
+        p = parse_range("12월 24일 06:00 ~ 12월 30일 05:59 (서버 시간)", self.ctx)
+        self.assertEqual(p.end, k(2026, 12, 30, 6, 59))
+        self.assertEqual(p.end.utcoffset(), UTC8.utcoffset(None))
+
+    def test_version_number_is_not_a_date(self):
+        p = parse_range("7.3 버전 업데이트 후 ~ 2027년 1월 12일 15:59", self.ctx)
+        self.assertEqual((p.start, p.end), (k(2026, 12, 23, 11), k(2027, 1, 12, 15, 59)))
+
+    def test_until_version_end(self):
+        self.assertEqual(parse_range("12월 24일 10:00 ~ 7.3 버전 종료", self.ctx).end, k(2027, 2, 3, 6))
+
+    def test_korean_clock_and_day_only(self):
+        p = parse_range("12월 24일 오전 11시 ~ 1월 7일", self.ctx)
+        self.assertEqual((p.start, p.end, p.end_day_only), (k(2026, 12, 24, 11), k(2027, 1, 7, 23, 59), True))
+
+    def test_not_limited(self):
+        for t in ("12월 24일 10:00 ~ 상시", "12월 24일 10:00 ~ 별도 안내 시까지", "12월 24일 업데이트 후 영구 개방"):
+            self.assertIsNone(parse_range(t, self.ctx), t)
+
+    def test_reversed_range_is_rejected(self):
+        self.assertIsNone(parse_range("2027년 1월 5일 10:00 ~ 2026년 12월 24일 10:00", self.ctx))
+
+    def test_notice_body(self):
+        text = clean_text("신규 이벤트\n이벤트 기간\n2026년 12 22일 12:00 ~ 2027년 1월 4일 04:59\n보상 안내")
+        f = find_periods(text, self.ctx, "제목")
+        self.assertEqual([(x.heading, x.period.start, x.period.end) for x in f],
+                         [("제목", k(2026, 12, 22, 12), k(2027, 1, 4, 4, 59))])
+
+    def test_maintenance(self):
+        s, e = find_maintenance("점검 시간: 12월 23일 06:00 ~ 11:00", self.ctx)
+        self.assertEqual((s, e - s), (k(2026, 12, 23, 6), timedelta(hours=5)))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,84 @@
+"""수집원이 끊겼을 때의 동작 테스트(네트워크를 쓰지 않음)."""
+import sys
+import unittest
+from datetime import timedelta
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collector"))
+import collect as C  # noqa: E402
+import sources as S  # noqa: E402
+
+G = {"id": "genshin", "name": "원신"}
+T = S.now().replace(microsecond=0, second=0)
+
+
+def ev(cat, name, days=5):
+    return S.Event("genshin", cat, name, start=T - timedelta(days=1), end=T + timedelta(days=days), keys={name})
+
+
+FULL = [ev("version", "7.3 버전", 20), ev("event", "「눈길」"), ev("pickup", "「별빛」 기원", 9)]
+
+
+def ok(*events, missed=0):
+    def f():
+        S.MISSED.n += missed
+        return S.Batch(events=[S.Event(**vars(e)) for e in events])
+    return f
+
+
+def down():
+    raise RuntimeError("연결 실패")
+
+
+def run(stages, prev=None):
+    with mock.patch.dict(C.PIPELINE, {"genshin": stages}):
+        return C.run_game(G, prev or {})
+
+
+def titles(r):
+    return sorted(e["title"] for e in r["events"])
+
+
+class FallbackTest(unittest.TestCase):
+    def test_stops_when_complete(self):
+        r = run([(1, "가", ok(*FULL)), (2, "나", down)])
+        self.assertEqual([t["stage"] for t in r["status"]["tried"]], [1])
+
+    def test_next_stage_fills_gap(self):
+        r = run([(1, "가", ok(FULL[1])), (3, "나", ok(*FULL))])
+        self.assertEqual(len(r["events"]), 3)
+        self.assertEqual({e["title"]: e["stage"] for e in r["events"]}["「눈길」"], 1)     # 앞 단계 값이 우선
+
+    def test_next_stage_after_failure(self):
+        r = run([(1, "가", down), (2, "나", down), (3, "다", ok(*FULL))])
+        self.assertTrue(r["status"]["ok"])
+        self.assertEqual(len(r["events"]), 3)
+
+    def test_total_failure_keeps_previous(self):
+        first = run([(1, "가", ok(*FULL))])
+        prev = {"events": first["events"], "status": {"genshin": first["status"]}}
+        r = run([(1, "가", down), (4, "라", down)], prev)
+        self.assertFalse(r["status"]["ok"])
+        self.assertEqual(r["events"], first["events"])
+        self.assertEqual(r["status"]["lastSuccess"], first["status"]["lastSuccess"])
+
+    def test_partial_failure_keeps_only_that_source(self):
+        first = run([(1, "가", ok(FULL[1])), (3, "나", ok(FULL[0], FULL[2]))])
+        r = run([(1, "가", ok(FULL[1])), (3, "나", down)], {"events": first["events"]})
+        self.assertEqual(titles(r), titles(first))
+
+    def test_missing_documents_keep_previous(self):
+        first = run([(1, "가", ok(*FULL))])
+        r = run([(1, "가", ok(*FULL[:2], missed=1))], {"events": first["events"]})
+        self.assertEqual(titles(r), titles(first))
+        self.assertEqual(r["status"]["tried"][0]["missed"], 1)
+
+    def test_withdrawn_event_disappears(self):
+        first = run([(1, "가", ok(*FULL, ev("event", "「취소됨」")))])
+        r = run([(1, "가", ok(*FULL))], {"events": first["events"]})
+        self.assertNotIn("「취소됨」", titles(r))
+
+
+if __name__ == "__main__":
+    unittest.main()

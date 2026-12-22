@@ -1,0 +1,1860 @@
+{
+ "generatedAt": "2026-12-22T19:55:27+09:00",
+ "stages": {
+  "1": "한국어 구조화 API",
+  "2": "외국어 구조화 API",
+  "3": "공식 공지 API 본문 해석",
+  "4": "공식 웹 HTML 해석"
+ },
+ "games": [
+  {
+   "id": "genshin",
+   "name": "원신",
+   "short": "원신",
+   "server": "아시아",
+   "resetHour": 5,
+   "weekly": [
+    [
+     "boss",
+     "주간 보스 토벌 (레진 할인 3회)"
+    ],
+    [
+     "rep",
+     "평판 임무 (현상 토벌·주민 요청)"
+    ],
+    [
+     "pass",
+     "기행 주간 임무"
+    ]
+   ],
+   "monthly": [
+    [
+     "shop",
+     "스타더스트 교환 (인연 구매)",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "wuwa",
+   "name": "명조",
+   "short": "명조",
+   "server": "아시아",
+   "resetHour": 5,
+   "weekly": [
+    [
+     "boss",
+     "군가의 중주 (주간 보스 3회)"
+    ],
+    [
+     "illusion",
+     "수많은 문의 환상 / 환상의 놀이공원"
+    ],
+    [
+     "pass",
+     "패스 주간 임무"
+    ]
+   ]
+  },
+  {
+   "id": "zzz",
+   "name": "젠레스 존 제로",
+   "short": "젠존제",
+   "server": "아시아",
+   "resetHour": 5,
+   "weekly": [
+    [
+     "bounty",
+     "현상금 의뢰 (제로 공동)"
+    ],
+    [
+     "hunt",
+     "악명 높은 사냥 (3회)"
+    ],
+    [
+     "pass",
+     "리두 펀드 주간 임무"
+    ]
+   ]
+  },
+  {
+   "id": "nte",
+   "name": "이환",
+   "short": "이환",
+   "server": "아시아",
+   "resetHour": 6,
+   "weekly": [
+    [
+     "boss",
+     "이상 순례 (주간 보스 3회)"
+    ],
+    [
+     "heist",
+     "핑크퍼스를 털어라"
+    ],
+    [
+     "pass",
+     "시즌 패스 주간 임무"
+    ]
+   ]
+  },
+  {
+   "id": "silverpalace",
+   "name": "실버 팰리스",
+   "short": "실팰",
+   "server": "아시아",
+   "resetHour": 5,
+   "weekly": [
+    [
+     "hotel",
+     "힐베르트 호텔 주간 공적"
+    ],
+    [
+     "case",
+     "사건 회고 (3회)"
+    ],
+    [
+     "pass",
+     "탐정의 지령 「이번 주 기록」"
+    ]
+   ]
+  },
+  {
+   "id": "azurpromilia",
+   "name": "아주르 프로밀리아",
+   "short": "아주프",
+   "server": "한국",
+   "resetHour": 5,
+   "weekly": [
+    [
+     "active",
+     "주간 활약도 100"
+    ],
+    [
+     "boss",
+     "재앙의 잔영 (3회)"
+    ],
+    [
+     "key",
+     "위기 토벌 키스톤 소모"
+    ],
+    [
+     "pass",
+     "프로밀리아 패스 주간 퀘스트"
+    ]
+   ],
+   "monthly": [
+    [
+     "shop",
+     "별자국 귀환 상점 교환",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "endfield",
+   "name": "명일방주: 엔드필드",
+   "short": "엔필",
+   "server": "아시아",
+   "resetHour": 5,
+   "weekly": [
+    [
+     "weekly",
+     "이벤트 센터 주간 업무"
+    ]
+   ]
+  },
+  {
+   "id": "ananta",
+   "name": "무한대 (ANANTA)",
+   "short": "무한대",
+   "server": "글로벌",
+   "resetHour": 5,
+   "upcoming": true,
+   "weekly": []
+  }
+ ],
+ "status": {
+  "genshin": {
+   "ok": true,
+   "tried": [
+    {
+     "stage": 1,
+     "label": "HoYo 일정 API(한국어)",
+     "why": "",
+     "ok": true,
+     "count": 7
+    },
+    {
+     "stage": 2,
+     "label": "HoYo 일정 API(영어)",
+     "why": "버전 기간 없음, 기간 미정 5건",
+     "ok": true,
+     "count": 7
+    },
+    {
+     "stage": 3,
+     "label": "인게임 공지 API",
+     "why": "버전 기간 없음, 기간 미정 5건",
+     "ok": true,
+     "count": 9
+    },
+    {
+     "stage": 4,
+     "label": "공식 홈페이지 뉴스",
+     "why": "기간 미정 4건",
+     "ok": true,
+     "count": 3
+    }
+   ],
+   "gaps": [],
+   "issues": [
+    {
+     "title": "모의전·전략 대결",
+     "url": "https://genshin.hoyoverse.com/ko/news",
+     "reason": "아직 기간이 공개되지 않음"
+    },
+    {
+     "title": "바람의 노래와 꽃의 이름",
+     "url": "https://genshin.hoyoverse.com/ko/news",
+     "reason": "아직 기간이 공개되지 않음"
+    },
+    {
+     "title": "축성의 격류",
+     "url": "https://genshin.hoyoverse.com/ko/news",
+     "reason": "아직 기간이 공개되지 않음"
+    },
+    {
+     "title": "격투 모드: 자동 대전",
+     "url": "https://genshin.hoyoverse.com/ko/news",
+     "reason": "아직 기간이 공개되지 않음"
+    }
+   ],
+   "lastSuccess": "2026-12-22T10:55:26+00:00"
+  },
+  "wuwa": {
+   "ok": true,
+   "tried": [
+    {
+     "stage": 3,
+     "label": "공식 홈페이지 공지 API",
+     "why": "",
+     "ok": true,
+     "count": 14
+    },
+    {
+     "stage": 3,
+     "label": "공식 네이버 라운지 API",
+     "why": "픽업 없음",
+     "ok": true,
+     "count": 35
+    }
+   ],
+   "gaps": [],
+   "issues": [],
+   "lastSuccess": "2026-12-22T10:55:26+00:00"
+  },
+  "zzz": {
+   "ok": true,
+   "tried": [
+    {
+     "stage": 1,
+     "label": "HoYo 일정 API(한국어)",
+     "why": "",
+     "ok": true,
+     "count": 13
+    },
+    {
+     "stage": 2,
+     "label": "HoYo 일정 API(영어)",
+     "why": "버전 기간 없음",
+     "ok": true,
+     "count": 13
+    },
+    {
+     "stage": 3,
+     "label": "인게임 공지 API",
+     "why": "버전 기간 없음",
+     "ok": true,
+     "count": 12
+    }
+   ],
+   "gaps": [],
+   "issues": [],
+   "lastSuccess": "2026-12-22T10:55:26+00:00"
+  },
+  "nte": {
+   "ok": true,
+   "tried": [
+    {
+     "stage": 4,
+     "label": "공식 홈페이지 공지",
+     "why": "",
+     "ok": true,
+     "count": 21
+    }
+   ],
+   "gaps": [],
+   "issues": [],
+   "lastSuccess": "2026-12-22T10:55:25+00:00"
+  },
+  "silverpalace": {
+   "ok": true,
+   "tried": [
+    {
+     "stage": 3,
+     "label": "공식 홈페이지 공지 API",
+     "why": "",
+     "ok": true,
+     "count": 5
+    },
+    {
+     "stage": 3,
+     "label": "공식 이미지 일정표(옮겨 적음)",
+     "why": "이벤트 없음",
+     "ok": true,
+     "count": 11
+    }
+   ],
+   "gaps": [],
+   "issues": [],
+   "lastSuccess": "2026-12-22T10:55:26+00:00"
+  },
+  "azurpromilia": {
+   "ok": true,
+   "tried": [
+    {
+     "stage": 3,
+     "label": "공식 공지 게시판 API",
+     "why": "",
+     "ok": true,
+     "count": 9
+    }
+   ],
+   "gaps": [],
+   "issues": [],
+   "lastSuccess": "2026-12-22T10:55:26+00:00"
+  },
+  "endfield": {
+   "ok": true,
+   "tried": [
+    {
+     "stage": 3,
+     "label": "인게임 공지 API",
+     "why": "",
+     "ok": true,
+     "count": 27
+    }
+   ],
+   "gaps": [],
+   "issues": [],
+   "lastSuccess": "2026-12-22T10:55:27+00:00"
+  },
+  "ananta": {
+   "ok": true,
+   "tried": [
+    {
+     "stage": 4,
+     "label": "공식 홈페이지",
+     "why": "",
+     "ok": true,
+     "count": 0
+    }
+   ],
+   "gaps": [],
+   "issues": [],
+   "lastSuccess": "2026-12-22T10:55:26+00:00",
+   "release": "2027-01-15T00:00:00+09:00"
+  }
+ },
+ "events": [
+  {
+   "id": "7ac8a06078cc",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「꿈의 들판, 기이함을 찾아서」 전투 이벤트",
+   "start": "2026-12-03T11:00+09:00",
+   "end": "2026-12-21T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/5784",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "4c1226761add",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「바람이 향하는 곳」 기간 한정 출석 이벤트",
+   "start": "2026-12-07T05:00+09:00",
+   "end": "2026-12-21T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/5784",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "4d844ec8412f",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「옛 꿈의 선물」 7일 출석 이벤트",
+   "start": "2026-11-12T12:00+09:00",
+   "end": "2026-12-21T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/5784",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "c99be4fb5e07",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「흩날리는 선율」 에코 재료 한정 2배 이벤트",
+   "start": "2026-12-14T05:00+09:00",
+   "end": "2026-12-21T04:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8577262",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API"
+  },
+  {
+   "id": "a0cddf9682bd",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「깃털에 실은 만물의 소리」 캐릭터 이벤트 튜닝",
+   "start": "2026-12-03T11:00+09:00",
+   "end": "2026-12-21T12:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8534198",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API",
+   "sub": "양양 · 현령"
+  },
+  {
+   "id": "7295e3572d5f",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「노을에 깃든 이슬」 무기 이벤트 튜닝",
+   "start": "2026-12-03T11:00+09:00",
+   "end": "2026-12-21T12:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8534198",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API"
+  },
+  {
+   "id": "bc1aa066d192",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「눈 속에 비친 무수한 미래」 캐릭터 이벤트 튜닝",
+   "start": "2026-12-03T11:00+09:00",
+   "end": "2026-12-21T12:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8534198",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API",
+   "sub": "히유키"
+  },
+  {
+   "id": "9393db1cd92a",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「단비에서 전하는 연꽃 바람의 축복」 캐릭터 이벤트 튜닝",
+   "start": "2026-12-03T11:00+09:00",
+   "end": "2026-12-21T12:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8534198",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API",
+   "sub": "수수"
+  },
+  {
+   "id": "b598f15c52d1",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「서린 불꽃」 무기 이벤트 튜닝",
+   "start": "2026-12-03T11:00+09:00",
+   "end": "2026-12-21T12:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8534198",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API"
+  },
+  {
+   "id": "82c0806fbfde",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「세컨드 솔라리스: 이름 없는 꿈」 미니 이벤트",
+   "start": "2026-11-12T12:00+09:00",
+   "end": "2026-12-21T12:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/5784",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "fe16f4a16902",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「아득히 푸른 하늘」 무기 이벤트 튜닝",
+   "start": "2026-12-03T11:00+09:00",
+   "end": "2026-12-21T12:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8534198",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API"
+  },
+  {
+   "id": "c803cba617ed",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「여정이 남긴 울림 Ⅱ」 여정이 남긴 캐릭터 튜닝",
+   "start": "2026-11-12T12:00+09:00",
+   "end": "2026-12-21T12:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8443312",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API",
+   "sub": "날카로운 봄, 희비극, 광휘의 찬송가"
+  },
+  {
+   "id": "81f2791acda2",
+   "game": "wuwa",
+   "cat": "endgame",
+   "title": "종말 매트릭스 제2주기 「위험한 경지의 강습」",
+   "start": null,
+   "end": "2026-12-22T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/5784",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "d60e586607c4",
+   "game": "wuwa",
+   "cat": "version",
+   "title": "3.8 버전 「아득한 꿈속, 잔잔히 스러진 백합」",
+   "start": "2026-11-12T12:00+09:00",
+   "end": "2026-12-22T05:00+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/5784",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "9a2c62eceba1",
+   "game": "nte",
+   "cat": "pass",
+   "title": "1.5 버전 「시즌 패스」",
+   "start": "2026-11-11T12:00+09:00",
+   "end": "2026-12-23T00:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "fa2dbc3a0144",
+   "game": "endfield",
+   "cat": "event",
+   "title": "「이정표의 계시 · 폭정」",
+   "start": "2026-12-02T13:00+09:00",
+   "end": "2026-12-23T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "4752d5612b2f",
+   "game": "nte",
+   "cat": "event",
+   "title": "「시련의 연회·공략」",
+   "start": "2026-11-11T12:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "eb625371a6ab",
+   "game": "nte",
+   "cat": "event",
+   "title": "「시즌 선물」 출석 이벤트",
+   "start": "2026-11-11T12:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "f1a3aecf3d00",
+   "game": "nte",
+   "cat": "event",
+   "title": "「시티 익스프레스」",
+   "start": "2026-11-11T12:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "17160eeb4d94",
+   "game": "nte",
+   "cat": "event",
+   "title": "「어획 대작전」",
+   "start": "2026-11-23T06:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "5ed60d774e7a",
+   "game": "nte",
+   "cat": "event",
+   "title": "「탄탄대로」",
+   "start": "2026-11-19T11:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "f957b4d91ad8",
+   "game": "nte",
+   "cat": "event",
+   "title": "「행운의 마켓」",
+   "start": "2026-11-11T12:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "286816d6fea9",
+   "game": "nte",
+   "cat": "pickup",
+   "title": "블라인드 박스 「가는 길마다 탄탄대로」",
+   "start": "2026-11-11T12:00+09:00",
+   "end": "2026-12-23T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "1c8a539d6b16",
+   "game": "nte",
+   "cat": "version",
+   "title": "1.5 버전 「지금 거신 번호는」",
+   "start": "2026-11-11T12:00+09:00",
+   "end": "2026-12-23T07:00+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "d55c832bbcec",
+   "game": "endfield",
+   "cat": "event",
+   "title": "「들판의 모험」 출석 체크 이벤트",
+   "start": "2026-11-25T13:00+09:00",
+   "end": "2026-12-23T12:59+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "d6c782b5299c",
+   "game": "endfield",
+   "cat": "pickup",
+   "title": "「모루, 배낭, 그리고 벌꿀」특별 허가 헤드헌팅",
+   "start": "2026-11-25T13:00+09:00",
+   "end": "2026-12-23T12:59+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "sub": "케르"
+  },
+  {
+   "id": "21b10e859885",
+   "game": "endfield",
+   "cat": "event",
+   "title": "「버섯! 균류! 진균!」 기념 이벤트",
+   "start": "2026-11-25T13:00+09:00",
+   "end": "2026-12-23T13:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "f7ba29c3fd73",
+   "game": "zzz",
+   "cat": "endgame",
+   "title": "시유 방어전",
+   "start": "2026-12-11T05:00+09:00",
+   "end": "2026-12-25T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "7f3a5ed4d363",
+   "game": "azurpromilia",
+   "cat": "event",
+   "title": "‘게임 육성 및 버전 경험’ 설문 조사",
+   "start": "2026-12-21T12:00+09:00",
+   "end": "2026-12-27T23:59+09:00",
+   "url": "https://azurpromilia.nexon.com/news/notice/3607316",
+   "stage": 3,
+   "source": "공식 공지 게시판 API"
+  },
+  {
+   "id": "a0312e09d53a",
+   "game": "genshin",
+   "cat": "event",
+   "title": "이미지 비교 식별 연구",
+   "start": "2026-12-18T11:00+09:00",
+   "end": "2026-12-28T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "7f760842caa9",
+   "game": "genshin",
+   "cat": "event",
+   "title": "「겨울이 끝나간다」 웹 이벤트",
+   "start": "2026-12-16T01:00+09:00",
+   "end": "2026-12-30T00:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "9a4f093e3c65",
+   "game": "genshin",
+   "cat": "endgame",
+   "title": "현실 속 환상극",
+   "start": "2026-12-01T05:00+09:00",
+   "end": "2027-01-01T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "ae6b6c9c936e",
+   "game": "zzz",
+   "cat": "endgame",
+   "title": "위험한 강습전",
+   "start": "2026-12-18T05:00+09:00",
+   "end": "2027-01-01T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "10d61b7535f0",
+   "game": "zzz",
+   "cat": "event",
+   "title": "「알 수 없는 마음!」",
+   "start": "2026-12-16T11:00+09:00",
+   "end": "2027-01-04T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "10e4dab21fb4",
+   "game": "zzz",
+   "cat": "event",
+   "title": "다과회에선 마음껏 털어놓자!",
+   "start": "2026-12-09T11:00+09:00",
+   "end": "2027-01-04T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "b574b3dfdc5b",
+   "game": "silverpalace",
+   "cat": "pickup",
+   "title": "「개미의 복수」 기간 한정 공연",
+   "start": "2026-12-14T12:00+09:00",
+   "end": "2027-01-04T12:59+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=258",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API",
+   "sub": "신데렐라"
+  },
+  {
+   "id": "b078a3418184",
+   "game": "silverpalace",
+   "cat": "pickup",
+   "title": "「그녀의 마음, 용광로」 기간 한정 독백",
+   "start": "2026-12-14T12:00+09:00",
+   "end": "2027-01-04T12:59+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=294",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API",
+   "sub": "돌 속의 흐르는 불 수수께끼"
+  },
+  {
+   "id": "ccc0485c03f1",
+   "game": "azurpromilia",
+   "cat": "event",
+   "title": "드롭스",
+   "start": "2026-12-17T13:00+09:00",
+   "end": "2027-01-04T23:59+09:00",
+   "url": "https://azurpromilia.nexon.com/news/event/3606292",
+   "stage": 3,
+   "source": "공식 공지 게시판 API"
+  },
+  {
+   "id": "650ecd9be6c1",
+   "game": "azurpromilia",
+   "cat": "pickup",
+   "title": "「발도의 여운」 인연 관측",
+   "start": "2026-12-17T12:00+09:00",
+   "end": "2027-01-05T04:59+09:00",
+   "url": "https://azurpromilia.nexon.com/news/event/3606215",
+   "stage": 3,
+   "source": "공식 공지 게시판 API"
+  },
+  {
+   "id": "bba4c4fa5d04",
+   "game": "azurpromilia",
+   "cat": "pickup",
+   "title": "「월하가인」 운명 관측",
+   "start": "2026-12-17T12:00+09:00",
+   "end": "2027-01-05T04:59+09:00",
+   "url": "https://azurpromilia.nexon.com/news/event/3606290",
+   "stage": 3,
+   "source": "공식 공지 게시판 API",
+   "sub": "미나모토 치요"
+  },
+  {
+   "id": "5eab9c244b66",
+   "game": "azurpromilia",
+   "cat": "event",
+   "title": "「이슬의 선물」 출석",
+   "start": "2026-12-14T05:00+09:00",
+   "end": "2027-01-05T04:59+09:00",
+   "url": "https://azurpromilia.nexon.com/news/event/3600460",
+   "stage": 3,
+   "source": "공식 공지 게시판 API"
+  },
+  {
+   "id": "e6fa5f937be9",
+   "game": "azurpromilia",
+   "cat": "event",
+   "title": "「칼날의 울림! 사냥의 성전!」",
+   "start": "2026-12-17T12:00+09:00",
+   "end": "2027-01-05T04:59+09:00",
+   "url": "https://azurpromilia.nexon.com/news/event/3606297",
+   "stage": 3,
+   "source": "공식 공지 게시판 API"
+  },
+  {
+   "id": "8d3134b8c5c3",
+   "game": "azurpromilia",
+   "cat": "event",
+   "title": "리리카의 위대한 계획",
+   "start": "2026-12-24T05:00+09:00",
+   "end": "2027-01-05T04:59+09:00",
+   "url": "https://azurpromilia.nexon.com/news/event/3610304",
+   "stage": 3,
+   "source": "공식 공지 게시판 API"
+  },
+  {
+   "id": "12b09b521096",
+   "game": "azurpromilia",
+   "cat": "endgame",
+   "title": "심연 업데이트 – 변화의 고리",
+   "start": "2026-12-22T05:00+09:00",
+   "end": "2027-01-05T04:59+09:00",
+   "url": "https://azurpromilia.nexon.com/news/event/3609655",
+   "stage": 3,
+   "source": "공식 공지 게시판 API"
+  },
+  {
+   "id": "a010267217ee",
+   "game": "azurpromilia",
+   "cat": "event",
+   "title": "영령의 포효",
+   "start": "2026-12-17T12:00+09:00",
+   "end": "2027-01-05T04:59+09:00",
+   "url": "https://azurpromilia.nexon.com/news/event/3602065",
+   "stage": 3,
+   "source": "공식 공지 게시판 API"
+  },
+  {
+   "id": "d000dd94fe9b",
+   "game": "genshin",
+   "cat": "pickup",
+   "title": "다니카 캐릭터 픽업",
+   "start": "2026-12-16T08:00+09:00",
+   "end": "2027-01-05T18:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "9a2f87aea40c",
+   "game": "genshin",
+   "cat": "pickup",
+   "title": "아나스타샤 캐릭터 픽업",
+   "start": "2026-12-16T08:00+09:00",
+   "end": "2027-01-05T18:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "7173d93e6700",
+   "game": "genshin",
+   "cat": "pickup",
+   "title": "은빛 백야, 봄의 파도 무기 픽업",
+   "start": "2026-12-16T08:00+09:00",
+   "end": "2027-01-05T18:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "7e8c6bd97f70",
+   "game": "endfield",
+   "cat": "event",
+   "title": "「'행운의 당근'의 별난 놀이」 흥미 이벤트",
+   "start": "2026-12-16T13:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "endEst": true
+  },
+  {
+   "id": "cf62651252f1",
+   "game": "endfield",
+   "cat": "endgame",
+   "title": "「경계의 회상」",
+   "start": "2026-12-16T13:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "endEst": true
+  },
+  {
+   "id": "2a3b2272c853",
+   "game": "endfield",
+   "cat": "event",
+   "title": "「내 소원은 벌꿀 와플」 스토리 이벤트",
+   "start": "2026-11-25T13:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "endEst": true
+  },
+  {
+   "id": "1695294b7dd1",
+   "game": "endfield",
+   "cat": "version",
+   "title": "「뜻밖의 만남, 버섯 동산 대모험」 버전",
+   "start": "2026-11-25T13:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "endEst": true
+  },
+  {
+   "id": "4336472b2733",
+   "game": "endfield",
+   "cat": "event",
+   "title": "「방흥! 경기 대회!」 도전 이벤트",
+   "start": "2026-12-16T13:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "endEst": true
+  },
+  {
+   "id": "6eaaacff3d16",
+   "game": "endfield",
+   "cat": "event",
+   "title": "「배열 건설: 오래된 상처의 봉합」 건설 이벤트",
+   "start": "2026-11-25T13:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "endEst": true
+  },
+  {
+   "id": "8569da2621e5",
+   "game": "endfield",
+   "cat": "pickup",
+   "title": "「붉은색의 진주」 재구축 헤드헌팅#1",
+   "start": "2026-12-16T13:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "sub": "로시",
+   "endEst": true
+  },
+  {
+   "id": "8cf3dbd3aaa1",
+   "game": "endfield",
+   "cat": "event",
+   "title": "「이성 보급」 기간 한정 이벤트",
+   "start": "2026-12-31T05:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "d324da2ea0bd",
+   "game": "endfield",
+   "cat": "pickup",
+   "title": "「적아 신청」 재구축 신청#1",
+   "start": "2026-12-16T13:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "sub": "늑대의 혈흔",
+   "endEst": true
+  },
+  {
+   "id": "3feb15d37f12",
+   "game": "endfield",
+   "cat": "event",
+   "title": "「정리자! 선물을 관리할 시간이야!」 흥미 이벤트",
+   "start": "2026-12-23T13:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "endEst": true
+  },
+  {
+   "id": "24b30d15c3bd",
+   "game": "endfield",
+   "cat": "pass",
+   "title": "프로토콜 통행증 버섯 동산",
+   "start": "2026-11-25T13:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "endEst": true
+  },
+  {
+   "id": "6935e433235e",
+   "game": "endfield",
+   "cat": "event",
+   "title": "행군 부대의 도착 보고",
+   "start": "2026-12-16T13:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "endEst": true
+  },
+  {
+   "id": "ce8f1560ed9f",
+   "game": "silverpalace",
+   "cat": "endgame",
+   "title": "「브레인스토밍·제1회」",
+   "start": "2026-12-14T12:00+09:00",
+   "end": "2027-01-11T04:59+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "dayOnly": true
+  },
+  {
+   "id": "c40b5e52dc90",
+   "game": "zzz",
+   "cat": "pass",
+   "title": "3.4 버전 「리두 펀드」",
+   "start": "2026-12-02T12:00+09:00",
+   "end": "2027-01-11T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "1ee28598b58c",
+   "game": "nte",
+   "cat": "event",
+   "title": "「활력제 충전」 기간 한정 이벤트",
+   "start": "2026-12-28T06:00+09:00",
+   "end": "2027-01-11T05:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "7d511cea57ea",
+   "game": "zzz",
+   "cat": "event",
+   "title": "「별빛 여정의 약속」",
+   "start": "2026-12-23T11:00+09:00",
+   "end": "2027-01-12T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "a3c3eb29417c",
+   "game": "zzz",
+   "cat": "event",
+   "title": "「신규 프로그램」",
+   "start": "2026-12-02T12:00+09:00",
+   "end": "2027-01-12T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "0aa5b99b6513",
+   "game": "zzz",
+   "cat": "event",
+   "title": "「하늘에서 떨어진 『웅나』」",
+   "start": "2026-12-23T11:00+09:00",
+   "end": "2027-01-12T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "e88a3abc9831",
+   "game": "zzz",
+   "cat": "event",
+   "title": "볼륨을 최대로 높여!",
+   "start": "2026-12-23T11:00+09:00",
+   "end": "2027-01-12T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "19b7f5a75a8c",
+   "game": "zzz",
+   "cat": "event",
+   "title": "연극 같은 꿈에 빠지다",
+   "start": "2026-12-01T11:00+09:00",
+   "end": "2027-01-12T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "27634e0f73e7",
+   "game": "zzz",
+   "cat": "event",
+   "title": "찰칵! 핫이슈를 찾아서!",
+   "start": "2027-01-01T11:00+09:00",
+   "end": "2027-01-12T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "ea8be7db933f",
+   "game": "zzz",
+   "cat": "pickup",
+   "title": "무수한 별을 줄게 W-엔진 픽업",
+   "start": "2027-01-01T13:00+09:00",
+   "end": "2027-01-12T15:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "8853a857569e",
+   "game": "zzz",
+   "cat": "pickup",
+   "title": "앨리스 에이전트 픽업",
+   "start": "2027-01-01T13:00+09:00",
+   "end": "2027-01-12T15:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "a53fdd7a96b0",
+   "game": "zzz",
+   "cat": "pickup",
+   "title": "타오르는 숨결, 칭송의 야상곡 W-엔진 픽업",
+   "start": "2026-12-02T10:00+09:00",
+   "end": "2027-01-12T15:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "b897911eb860",
+   "game": "zzz",
+   "cat": "pickup",
+   "title": "태양을 가져온 자, 로빈 에이전트 픽업",
+   "start": "2026-12-02T10:00+09:00",
+   "end": "2027-01-12T15:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "724c63331d62",
+   "game": "nte",
+   "cat": "pickup",
+   "title": "「e8=Q#」 아크 픽업",
+   "start": "2026-12-23T12:00+09:00",
+   "end": "2027-01-13T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "85489da8eb99",
+   "game": "nte",
+   "cat": "pickup",
+   "title": "「금기의 문」 아크 픽업 (복각)",
+   "start": "2026-12-23T12:00+09:00",
+   "end": "2027-01-13T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "68d0da4b6bf3",
+   "game": "nte",
+   "cat": "pickup",
+   "title": "「니샤」 한정 보드",
+   "start": "2026-12-23T12:00+09:00",
+   "end": "2027-01-13T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "2dde46168f8e",
+   "game": "nte",
+   "cat": "pickup",
+   "title": "「일로이」 한정 보드 (복각)",
+   "start": "2026-12-23T12:00+09:00",
+   "end": "2027-01-13T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "aaba2f8374cb",
+   "game": "zzz",
+   "cat": "event",
+   "title": "「시사회 답례」",
+   "start": "2026-12-02T12:00+09:00",
+   "end": "2027-01-13T06:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "ef86db93f9d0",
+   "game": "zzz",
+   "cat": "event",
+   "title": "「잠재력 예행·뇌성의 깃털」",
+   "start": "2026-12-02T12:00+09:00",
+   "end": "2027-01-13T06:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "10a9a65c00b1",
+   "game": "zzz",
+   "cat": "endgame",
+   "title": "모의 세계 섬멸전",
+   "start": "2026-10-21T07:00+09:00",
+   "end": "2027-01-13T06:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "5c5edeeae494",
+   "game": "zzz",
+   "cat": "version",
+   "title": "3.4 버전 「긴 나날의 끝자락」",
+   "start": "2026-12-02T12:00+09:00",
+   "end": "2027-01-13T07:00+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "3654ffaba06f",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「옛 그림자를 찾아서」 미니 이벤트",
+   "start": "2026-12-31T05:00+09:00",
+   "end": "2027-01-14T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/6066",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "72b2bc4083c4",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「별빛이 닿을 수 없는 곳에 있다 해도」 캐릭터 이벤트 튜닝",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-01-14T10:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608859",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API",
+   "sub": "모니에"
+  },
+  {
+   "id": "5df33544e20f",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「별하늘 연산 측정기」 무기 이벤트 튜닝",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-01-14T10:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608859",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API"
+  },
+  {
+   "id": "71c5c871967e",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「봄바람을 타고 온 별의 여정」 캐릭터 이벤트 튜닝",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-01-14T10:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608859",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API",
+   "sub": "에이메스"
+  },
+  {
+   "id": "0679ae9405a0",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「악몽의 욕망」 무기 이벤트 튜닝",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-01-14T10:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608835",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API"
+  },
+  {
+   "id": "05478a965502",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「영원한 샛별」 무기 이벤트 튜닝",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-01-14T10:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608859",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API"
+  },
+  {
+   "id": "067af8074532",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「핏빛에 빠져든 밤」 캐릭터 이벤트 튜닝",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-01-14T10:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608811",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API",
+   "sub": "안나"
+  },
+  {
+   "id": "7905f1e4e1d9",
+   "game": "genshin",
+   "cat": "endgame",
+   "title": "연월 나선",
+   "start": "2026-12-16T05:00+09:00",
+   "end": "2027-01-16T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "33cede5b61ff",
+   "game": "zzz",
+   "cat": "pickup",
+   "title": "미공개 에이전트 픽업",
+   "start": "2027-01-01T13:00+09:00",
+   "end": "2027-01-21T15:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "e7fea9e312fb",
+   "game": "zzz",
+   "cat": "pickup",
+   "title": "천 갈래의 사라수 W-엔진 픽업",
+   "start": "2027-01-01T13:00+09:00",
+   "end": "2027-01-21T15:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "945213812760",
+   "game": "genshin",
+   "cat": "event",
+   "title": "「수행의 길」",
+   "start": "2026-11-02T05:00+09:00",
+   "end": "2027-01-25T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "8f940dd9c919",
+   "game": "genshin",
+   "cat": "pass",
+   "title": "「유물 기행」",
+   "start": "2026-12-16T12:00+09:00",
+   "end": "2027-01-25T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "dd617833c69d",
+   "game": "silverpalace",
+   "cat": "event",
+   "title": "「개막 출석」",
+   "start": "2026-12-14T12:00+09:00",
+   "end": "2027-01-25T06:59+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "sub": "판별 탄환 ×10",
+   "dayOnly": true
+  },
+  {
+   "id": "8808db9533df",
+   "game": "silverpalace",
+   "cat": "pickup",
+   "title": "「별을 줍는 밤」",
+   "start": "2026-12-14T12:00+09:00",
+   "end": "2027-01-25T06:59+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=306",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "7a75fee643ac",
+   "game": "silverpalace",
+   "cat": "endgame",
+   "title": "「브레인스토밍·제2회」",
+   "start": "2027-01-11T05:00+09:00",
+   "end": "2027-01-25T06:59+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "dayOnly": true
+  },
+  {
+   "id": "7c26fcc3211f",
+   "game": "silverpalace",
+   "cat": "event",
+   "title": "「일상 조달」",
+   "start": "2027-01-17T00:00+09:00",
+   "end": "2027-01-25T06:59+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "dayOnly": true
+  },
+  {
+   "id": "1153e5c7f6ff",
+   "game": "silverpalace",
+   "cat": "pickup",
+   "title": "「장미 전쟁」 기간 한정 독백",
+   "start": "2027-01-04T13:00+09:00",
+   "end": "2027-01-25T06:59+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "dayOnly": true
+  },
+  {
+   "id": "4ce37bb6f8a2",
+   "game": "silverpalace",
+   "cat": "pickup",
+   "title": "「핏빛 성상에 피어난 장미」 기간 한정 공연",
+   "start": "2027-01-04T13:00+09:00",
+   "end": "2027-01-25T06:59+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "sub": "붉은 장미",
+   "dayOnly": true
+  },
+  {
+   "id": "bf0259caefb7",
+   "game": "silverpalace",
+   "cat": "version",
+   "title": "1.0 버전 「잿더미 신데렐라」",
+   "start": "2026-12-14T12:00+09:00",
+   "end": "2027-01-25T07:00+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API",
+   "endEst": true
+  },
+  {
+   "id": "e187db95637b",
+   "game": "genshin",
+   "cat": "endgame",
+   "title": "「지맥 제압전」",
+   "start": "2026-12-23T11:00+09:00",
+   "end": "2027-01-26T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "1c6cc6aedc19",
+   "game": "genshin",
+   "cat": "event",
+   "title": "「체스 시즌」 개방",
+   "start": "2026-12-17T11:00+09:00",
+   "end": "2027-01-26T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "5a65027a1359",
+   "game": "genshin",
+   "cat": "event",
+   "title": "「그녀가 사랑한 세상」",
+   "start": "2026-12-16T12:00+09:00",
+   "end": "2027-01-26T15:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "sub": "기간 내 마신 임무 완료 시 추가로 원석, 캐릭터 돌파 소재 등 보상 획득"
+  },
+  {
+   "id": "f7b7207af386",
+   "game": "genshin",
+   "cat": "event",
+   "title": "「수정이 우거진 땅」",
+   "start": null,
+   "end": "2027-01-26T15:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "sub": "기간 내 탐사 임무 완료 시 추가로 원석x400 획득"
+  },
+  {
+   "id": "4eaa559f0bf5",
+   "game": "genshin",
+   "cat": "version",
+   "title": "7.3 버전 「그녀가 사랑한 세상」",
+   "start": "2026-12-16T12:00+09:00",
+   "end": "2027-01-27T07:00+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "endEst": true
+  },
+  {
+   "id": "6608e1c60d5d",
+   "game": "genshin",
+   "cat": "event",
+   "title": "수련의 방·묘수풀이",
+   "start": "2026-12-16T08:00+09:00",
+   "end": "2027-01-27T08:00+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "0ab7ad535c87",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「광야의 선물」 7일 출석 체크 이벤트",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-02-01T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/6066",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "a24b5963190a",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「껍질 속에서 꾸는 꿈」 기간 한정 출석 체크 이벤트",
+   "start": "2027-01-14T11:00+09:00",
+   "end": "2027-02-01T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/6066",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "9720f511732b",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「동기화 시뮬레이션」 전투 이벤트",
+   "start": "2027-01-14T11:00+09:00",
+   "end": "2027-02-01T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/6066",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "ebaa7fddfa74",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「조수 탐험 · 버팔로 산맥」 기간 한정 탐색 의뢰 이벤트",
+   "start": "2027-01-21T05:00+09:00",
+   "end": "2027-02-01T04:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/6066",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "524ede564c31",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「달 위를 거니는 꿈」 캐릭터 콜라보 튜닝",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608858",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API",
+   "sub": "루시"
+  },
+  {
+   "id": "4155f196f181",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「스컬 스래셔」 무기 콜라보 튜닝",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608919",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API"
+  },
+  {
+   "id": "b37f7a7c997d",
+   "game": "wuwa",
+   "cat": "event",
+   "title": "「스퀘어 업 · 게임 오브 페이트」 미니 이벤트",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/6066",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "3b9e17322768",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「스펙트럴 트리거」 무기 콜라보 튜닝",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608883",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API"
+  },
+  {
+   "id": "9d32cecbf479",
+   "game": "wuwa",
+   "cat": "pickup",
+   "title": "「잿불 속 다시 깨어난 분노」 캐릭터 콜라보 튜닝",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-02-01T12:59+09:00",
+   "url": "https://game.naver.com/lounge/WutheringWaves/board/detail/8608884",
+   "stage": 3,
+   "source": "공식 네이버 라운지 API",
+   "sub": "레베카"
+  },
+  {
+   "id": "4cbdc5bd66ca",
+   "game": "wuwa",
+   "cat": "version",
+   "title": "4.0 버전 「저물어 가는 고향, 아물지 않은 상처」",
+   "start": "2026-12-22T12:00+09:00",
+   "end": "2027-02-02T05:00+09:00",
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/6066",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API",
+   "endEst": true
+  },
+  {
+   "id": "4432c87859a2",
+   "game": "nte",
+   "cat": "pass",
+   "title": "1.6 버전 「시즌 패스」",
+   "start": "2026-12-23T12:00+09:00",
+   "end": "2027-02-03T00:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "c54922d3eccf",
+   "game": "nte",
+   "cat": "event",
+   "title": "「과거의 잔상」 기간 한정 이벤트",
+   "start": "2026-12-23T12:00+09:00",
+   "end": "2027-02-03T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "cc7576a84a76",
+   "game": "nte",
+   "cat": "event",
+   "title": "「시즌 선물」 출석 이벤트",
+   "start": "2026-12-23T12:00+09:00",
+   "end": "2027-02-03T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "08e08be7cb03",
+   "game": "nte",
+   "cat": "event",
+   "title": "「이상 결투」 기간 한정 이벤트",
+   "start": "2026-12-23T12:00+09:00",
+   "end": "2027-02-03T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "2d24f49b6af1",
+   "game": "nte",
+   "cat": "event",
+   "title": "「제로 동행」 기간 한정 이벤트",
+   "start": "2026-12-31T06:00+09:00",
+   "end": "2027-02-03T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "8971e8312e81",
+   "game": "nte",
+   "cat": "pickup",
+   "title": "블라인드 박스 「캠핑 여행기」",
+   "start": "2026-12-23T12:00+09:00",
+   "end": "2027-02-03T06:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지"
+  },
+  {
+   "id": "ac41b46399c2",
+   "game": "nte",
+   "cat": "version",
+   "title": "1.6 버전 「인형의 아름다운 소원」",
+   "start": "2026-12-23T12:00+09:00",
+   "end": "2027-02-03T07:00+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261221/265738.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지",
+   "endEst": true
+  },
+  {
+   "id": "f2cb2f355216",
+   "game": "silverpalace",
+   "cat": "endgame",
+   "title": "「브레인스토밍·인지 청소」",
+   "start": "2027-01-25T00:00+09:00",
+   "end": "2027-02-08T04:59+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "dayOnly": true
+  },
+  {
+   "id": "22c7a723837d",
+   "game": "silverpalace",
+   "cat": "pass",
+   "title": "「탐정의 지령」",
+   "start": "2026-12-14T12:00+09:00",
+   "end": "2027-02-17T04:59+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=282",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
+  },
+  {
+   "id": "7c34c76c3c51",
+   "game": "zzz",
+   "cat": "event",
+   "title": "「특별한 손님」",
+   "start": "2026-12-02T12:00+09:00",
+   "end": "2027-02-24T06:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "b1143b7b6a8f",
+   "game": "silverpalace",
+   "cat": "event",
+   "title": "「가벼운 여행 가이드」",
+   "start": "2026-12-31T00:00+09:00",
+   "end": null,
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "dayOnly": true
+  },
+  {
+   "id": "46391f4e6c9d",
+   "game": "silverpalace",
+   "cat": "event",
+   "title": "「마음꽃 피는 밤」",
+   "start": "2027-01-25T00:00+09:00",
+   "end": null,
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "dayOnly": true
+  },
+  {
+   "id": "21d1daa38744",
+   "game": "silverpalace",
+   "cat": "event",
+   "title": "「종이 속 애니팝 모험」",
+   "start": "2027-01-30T00:00+09:00",
+   "end": null,
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "dayOnly": true
+  },
+  {
+   "id": "4ac82261743d",
+   "game": "silverpalace",
+   "cat": "pickup",
+   "title": "「황혼의 샛별」 기간 한정 공연",
+   "start": "2027-01-25T00:00+09:00",
+   "end": null,
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
+   "stage": 3,
+   "source": "공식 이미지 일정표(옮겨 적음)",
+   "sub": "분젠",
+   "dayOnly": true
+  },
+  {
+   "id": "9e4baf0c0512",
+   "game": "wuwa",
+   "cat": "endgame",
+   "title": "종말 매트릭스 제3주기",
+   "start": "2026-12-22T12:00+09:00",
+   "end": null,
+   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/6066",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API",
+   "sub": "4.4 버전까지"
+  }
+ ]
+}

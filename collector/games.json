@@ -1,0 +1,19 @@
+[
+  {"id": "genshin", "name": "원신", "short": "원신", "server": "아시아", "resetHour": 5,
+   "weekly": [["boss", "주간 보스 토벌 (레진 할인 3회)"], ["rep", "평판 임무 (현상 토벌·주민 요청)"], ["pass", "기행 주간 임무"]],
+   "monthly": [["shop", "스타더스트 교환 (인연 구매)", 1]]},
+  {"id": "wuwa", "name": "명조", "short": "명조", "server": "아시아", "resetHour": 5,
+   "weekly": [["boss", "군가의 중주 (주간 보스 3회)"], ["illusion", "수많은 문의 환상 / 환상의 놀이공원"], ["pass", "패스 주간 임무"]]},
+  {"id": "zzz", "name": "젠레스 존 제로", "short": "젠존제", "server": "아시아", "resetHour": 5,
+   "weekly": [["bounty", "현상금 의뢰 (제로 공동)"], ["hunt", "악명 높은 사냥 (3회)"], ["pass", "리두 펀드 주간 임무"]]},
+  {"id": "nte", "name": "이환", "short": "이환", "server": "아시아", "resetHour": 6,
+   "weekly": [["boss", "이상 순례 (주간 보스 3회)"], ["heist", "핑크퍼스를 털어라"], ["pass", "시즌 패스 주간 임무"]]},
+  {"id": "silverpalace", "name": "실버 팰리스", "short": "실팰", "server": "아시아", "resetHour": 5,
+   "weekly": [["hotel", "힐베르트 호텔 주간 공적"], ["case", "사건 회고 (3회)"], ["pass", "탐정의 지령 「이번 주 기록」"]]},
+  {"id": "azurpromilia", "name": "아주르 프로밀리아", "short": "아주프", "server": "한국", "resetHour": 5,
+   "weekly": [["active", "주간 활약도 100"], ["boss", "재앙의 잔영 (3회)"], ["key", "위기 토벌 키스톤 소모"], ["pass", "프로밀리아 패스 주간 퀘스트"]],
+   "monthly": [["shop", "별자국 귀환 상점 교환", 1]]},
+  {"id": "endfield", "name": "명일방주: 엔드필드", "short": "엔필", "server": "아시아", "resetHour": 5,
+   "weekly": [["weekly", "이벤트 센터 주간 업무"]]},
+  {"id": "ananta", "name": "무한대 (ANANTA)", "short": "무한대", "server": "글로벌", "resetHour": 5, "upcoming": true, "weekly": []}
+]

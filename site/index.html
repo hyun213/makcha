@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>막차 – 서브컬처 게임 이벤트 마감 시간표</title>
+<meta name="description" content="원신·명조·젠레스 존 제로·이환·실버 팰리스·아주르 프로밀리아·엔드필드의 이벤트, 엔드콘텐츠, 픽업 마감을 자동으로 모아 보여 줍니다.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%23e0393e' stroke-width='6'/></svg>">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=JSON.parse(localStorage.getItem('makcha')||'{}').theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<header class="top">
+  <h1 class="brand">막차</h1>
+  <p class="fresh" id="fresh" role="status">일정을 불러오는 중</p>
+  <button class="btn-text" id="theme" type="button">어둡게</button>
+</header>
+
+<main>
+  <section class="sign" id="sign" aria-label="가장 먼저 끝나는 일정" hidden></section>
+  <p class="banner" id="banner" role="alert" hidden></p>
+
+  <div class="layout">
+    <div class="primary">
+      <div class="filters">
+        <div class="chips" id="games" role="group" aria-label="게임 선택"></div>
+        <div class="filter-row">
+          <div class="chips" id="cats" role="group" aria-label="일정 종류 선택"></div>
+          <label class="hide-done"><input type="checkbox" id="hideDone"> 끝낸 일정 숨기기</label>
+        </div>
+      </div>
+      <div class="views" role="tablist" aria-label="보기 방식">
+        <button role="tab" id="tab-board" aria-controls="view" data-view="board" type="button">마감순</button>
+        <button role="tab" id="tab-line" aria-controls="view" data-view="line" type="button">타임라인</button>
+      </div>
+      <div id="view" role="tabpanel"></div>
+    </div>
+
+    <aside class="weekly" aria-labelledby="weeklyTitle">
+      <h2 id="weeklyTitle">주간 숙제</h2>
+      <div id="weekly"></div>
+    </aside>
+  </div>
+
+  <details class="status" id="statusBox">
+    <summary>수집 상태와 출처</summary>
+    <div id="status"></div>
+  </details>
+</main>
+<footer>
+  <p>공식 공지와 공개 API에서 자동으로 모은 팬 사이트이며 각 게임사와 관계가 없습니다. 시각은 모두 한국 시간입니다. 점검이 길어지거나 공지가 바뀔 수 있으니 중요한 일정은 원문에서 확인하세요.</p>
+</footer>
+<noscript>일정을 표시하려면 자바스크립트를 켜 주세요.</noscript>
+<script src="app.js" defer></script>
+</body>
+</html>

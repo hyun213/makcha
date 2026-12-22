@@ -1,0 +1,63 @@
+name: 일정 자동 수집과 배포
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"      # 30분마다(정각은 GitHub이 붐벼 피함)
+  workflow_dispatch:             # Actions 탭에서 직접 실행
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: makcha
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: 해석기 테스트
+        run: python3 -m unittest discover -s tests
+
+      - name: 지금 공개된 일정을 이전 데이터로 사용
+        env:
+          BASE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          cp site/data/schedule.json "$RUNNER_TEMP/repo.json" || echo '{}' > "$RUNNER_TEMP/repo.json"
+          if curl -fsSL --max-time 20 "$BASE/data/schedule.json" -o "$RUNNER_TEMP/live.json" \
+             && python3 -c 'import json,sys; assert json.load(open(sys.argv[1], encoding="utf-8"))["events"]' "$RUNNER_TEMP/live.json"; then
+            cp "$RUNNER_TEMP/live.json" site/data/schedule.json
+          fi
+
+      - name: 수집
+        run: python3 -X utf8 collector/collect.py
+
+      - name: 일정이 바뀌었을 때만 기록
+        run: |
+          if python3 -c 'import json,sys; a,b=(json.load(open(p, encoding="utf-8")).get("events") for p in sys.argv[1:]); sys.exit(a!=b)' "$RUNNER_TEMP/repo.json" site/data/schedule.json; then
+            echo "바뀐 일정 없음"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site/data/schedule.json
+            git commit -m "일정 갱신"
+            git push || echo "::warning::기록을 올리지 못했습니다. 사이트 배포는 계속합니다."
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
