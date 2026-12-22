@@ -2,11 +2,11 @@ name: 일정 자동 수집과 배포
 
 on:
   schedule:
-    # 하루 두 번: 점심 점검이 끝난 뒤와 저녁 방송이 끝난 뒤. 정각은 GitHub이 붐벼 피한다.
-    - cron: "23 13,22 * * *"
+    # 하루 두 번: 낮 12시와 밤 12시
+    - cron: "0 0,12 * * *"
       timezone: "Asia/Seoul"
-    # 예비: GitHub이 위 예약을 건너뛰었을 때만 수집한다(아래 check)
-    - cron: "47 14,23 * * *"
+    # 예비: 정각은 GitHub이 붐벼 건너뛸 수 있으므로, 그때만 수집한다(아래 check)
+    - cron: "37 0,12 * * *"
       timezone: "Asia/Seoul"
   workflow_dispatch:             # Actions 탭에서 직접 실행
   push:
