@@ -2,7 +2,12 @@ name: 일정 자동 수집과 배포
 
 on:
   schedule:
-    - cron: "11,41 * * * *"     # 30분마다(정각은 GitHub이 붐벼 피함)
+    # 하루 두 번: 점심 점검이 끝난 뒤와 저녁 방송이 끝난 뒤. 정각은 GitHub이 붐벼 피한다.
+    - cron: "23 13,22 * * *"
+      timezone: "Asia/Seoul"
+    # 예비: GitHub이 위 예약을 건너뛰었을 때만 수집한다(아래 check)
+    - cron: "47 14,23 * * *"
+      timezone: "Asia/Seoul"
   workflow_dispatch:             # Actions 탭에서 직접 실행
   push:
     branches: [main]
@@ -17,7 +22,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      go: ${{ steps.age.outputs.go }}
+    steps:
+      - name: 예약 실행이면 최근 3시간 안에 갱신했는지 확인
+        id: age
+        env:
+          EVENT: ${{ github.event_name }}
+          URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data/schedule.json
+        run: |
+          go=yes
+          if [ "$EVENT" = schedule ] && curl -fsSL --max-time 20 "$URL" -o live.json \
+             && python3 -c 'import json,sys; from datetime import datetime,timezone; t=datetime.fromisoformat(json.load(open(sys.argv[1], encoding="utf-8"))["generatedAt"]); sys.exit((datetime.now(timezone.utc)-t).total_seconds() > 3*3600)' live.json; then
+            go=no
+          fi
+          echo "go=$go" | tee -a "$GITHUB_OUTPUT"
+
   update:
+    needs: check
+    if: needs.check.outputs.go == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:

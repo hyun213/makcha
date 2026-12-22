@@ -359,7 +359,7 @@ function render() {
   if (key) [...document.querySelectorAll('[data-k]')].find((n) => n.dataset.k === key)?.focus({ preventScroll: true });
   const age = now - Date.parse(data.generatedAt);
   $('fresh').textContent = `${fmt(Date.parse(data.generatedAt))} 자동 수집`;
-  $('banner').hidden = age < 6 * HOUR;
+  $('banner').hidden = age < 30 * HOUR;
   $('banner').textContent = `자동 수집이 ${left(age)} 동안 멈춰 있습니다. 그사이 바뀐 일정이 빠졌을 수 있습니다.`;
 }
 
