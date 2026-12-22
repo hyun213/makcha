@@ -68,6 +68,17 @@ class FallbackTest(unittest.TestCase):
         r = run([(1, "가", ok(FULL[1])), (3, "나", down)], {"events": first["events"]})
         self.assertEqual(titles(r), titles(first))
 
+    def test_backup_pickup_does_not_duplicate_kept_one(self):
+        first = run([(1, "가", ok(*FULL[:2], ev("pickup", "아나스타샤 캐릭터 픽업", 9)))])
+        backup = ev("pickup", "7.3 버전 이벤트 기원 알림 제1회", 9)
+        backup.sub = "아나스타샤"
+        other = ev("pickup", "7.3 버전 이벤트 기원 알림 제2회", 9)
+        other.sub = "다니카"
+        r = run([(1, "가", down), (4, "라", ok(*FULL[:2], backup, other))], {"events": first["events"]})
+        self.assertIn("아나스타샤 캐릭터 픽업", titles(r))
+        self.assertNotIn(backup.title, titles(r))
+        self.assertIn(other.title, titles(r))
+
     def test_missing_documents_keep_previous(self):
         first = run([(1, "가", ok(*FULL))])
         r = run([(1, "가", ok(*FULL[:2], missed=1))], {"events": first["events"]})

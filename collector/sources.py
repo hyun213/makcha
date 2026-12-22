@@ -7,7 +7,7 @@ import re
 import threading
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import unquote
@@ -280,7 +280,7 @@ def _hoyo_version(game: str, posts: list[tuple[str, str, str]]) -> dict:
     return vs
 
 
-def _hoyo_posts(game: str, posts: list[tuple[str, str, str]]) -> Batch:
+def _hoyo_posts(game: str, posts: list[tuple[str, str, str]], wish_tz=None) -> Batch:
     cfg, b = HOYO[game], Batch()
     vs = _hoyo_version(game, posts)
     cur = max(vs.values(), key=lambda v: v[0]) if vs else (None, None, False)
@@ -290,7 +290,8 @@ def _hoyo_posts(game: str, posts: list[tuple[str, str, str]]) -> Batch:
     for title, text, img in posts:
         if re.search(r"업데이트 (안내|공지)", title):
             continue
-        for ev in main_event(events_from_text(game, title, text, ctx, cfg["url"], img=img)):
+        c = replace(ctx, tz=wish_tz) if wish_tz and "기원" in title else ctx
+        for ev in main_event(events_from_text(game, title, text, c, cfg["url"], img=img)):
             if ev.cat == "pickup":
                 ev.keys |= {"f" + norm(n) for n in ev.sub.split(", ") if n}
             m = re.match(r"(「[^」]+」)\s*(기간 내 .+)", ev.title)
@@ -324,7 +325,7 @@ def genshin_web(game: str = "genshin") -> Batch:
         except (KeyError, IndexError, TypeError, ValueError):
             return first_img(a.get("sContent"))
     return _hoyo_posts(game, [(clean_text(a["sTitle"]), html_to_text(a.get("sContent", "")), pic(a)) for a in d
-                              if not SKIP.search(a["sTitle"])])
+                              if not SKIP.search(a["sTitle"])], wish_tz=KST)     # 홈페이지의 기원 공지는 한국 시간으로 적힌다
 
 
 # -------------------------------------------------------------------- 명조

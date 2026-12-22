@@ -146,7 +146,8 @@ def run_game(g: dict, prev: dict) -> dict:
         rows = [to_json(e) for e in events]
         # 일부 수집원이 끊겼거나 공지 몇 건을 받지 못했으면 거기서만 나오던 일정은 이전 값을 유지한다
         down = {r["label"] for r in tried if not r["ok"] or r.get("missed")}
-        rows += [e for e in kept if e["source"] in down and not any(covers(r, e) for r in rows)]
+        kept = [e for e in kept if e["source"] in down and not any(covers(r, e) for r in rows)]
+        rows = [r for r in rows if not same_pickup(r, kept)] + kept
     return {"status": status, "events": rows}
 
 
@@ -159,6 +160,17 @@ def covers(new: dict, old: dict) -> bool:
     if new["cat"] == "version" or norm(new["title"]) == norm(old["title"]):
         return new["end"] == old["end"] or bool(new.get("endEst") or old.get("endEst"))
     return new["cat"] == "pickup" and (new["start"], new["end"]) == (old["start"], old["end"]) and new.get("sub") == old.get("sub")
+
+
+def same_pickup(new: dict, kept: list[dict]) -> bool:
+    """예비 수집원의 픽업이, 유지하기로 한 더 자세한 픽업(캐릭터별)과 같은 것인지."""
+    names = [n for n in new.get("sub", "").split(", ") if n]
+    if new["cat"] != "pickup" or not names or not new["end"]:
+        return False
+    end = datetime.fromisoformat(new["end"])
+    titles = [e["title"] for e in kept if e["cat"] == "pickup" and e["end"]
+              and abs(datetime.fromisoformat(e["end"]) - end) < timedelta(days=2)]
+    return all(any(n in t for t in titles) for n in names)
 
 
 def to_json(e: S.Event) -> dict:
