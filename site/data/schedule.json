@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T00:29:45+09:00",
+ "generatedAt": "2026-12-23T00:32:36+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -309,7 +309,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:29:44+00:00"
+   "lastSuccess": "2026-12-22T15:32:34+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -331,7 +331,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:29:45+00:00"
+   "lastSuccess": "2026-12-22T15:32:36+00:00"
   },
   "zzz": {
    "ok": true,
@@ -362,7 +362,7 @@
     "픽업 없음"
    ],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:29:42+00:00"
+   "lastSuccess": "2026-12-22T15:32:33+00:00"
   },
   "nte": {
    "ok": true,
@@ -377,7 +377,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:29:42+00:00"
+   "lastSuccess": "2026-12-22T15:32:33+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -399,7 +399,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:29:44+00:00"
+   "lastSuccess": "2026-12-22T15:32:35+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -414,7 +414,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:29:45+00:00"
+   "lastSuccess": "2026-12-22T15:32:36+00:00"
   },
   "endfield": {
    "ok": true,
@@ -429,7 +429,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:29:44+00:00"
+   "lastSuccess": "2026-12-22T15:32:34+00:00"
   },
   "ananta": {
    "ok": true,
@@ -444,7 +444,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-22T15:29:44+00:00",
+   "lastSuccess": "2026-12-22T15:32:34+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -1026,19 +1026,6 @@
    "source": "HoYo 일정 API(한국어)",
    "img": "https://act-webstatic.hoyoverse.com/hk4e/e20200928calculate/item_icon/6b21d489/16afe78e6c6c74126f27372003b575d5.png?x-oss-process=image/resize,w_480",
    "imgIcon": true
-  },
-  {
-   "id": "391e362c7a29",
-   "game": "genshin",
-   "cat": "pickup",
-   "title": "7.3 버전 이벤트 기원 알림 제1회",
-   "start": "2026-12-16T12:00+09:00",
-   "end": "2027-01-05T19:59+09:00",
-   "url": "https://genshin.hoyoverse.com/ko/news",
-   "stage": 4,
-   "source": "공식 홈페이지 뉴스",
-   "sub": "아나스타샤",
-   "img": "https://fastcdn.hoyoverse.com/content-v2/hk4e/168308/6f111243f9157a809cc27d3acf23fe93_4925755726929933902.jpg?x-oss-process=image/resize,w_480"
   },
   {
    "id": "7e8c6bd97f70",
