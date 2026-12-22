@@ -2,7 +2,7 @@ name: 일정 자동 수집과 배포
 
 on:
   schedule:
-    - cron: "7,37 * * * *"      # 30분마다(정각은 GitHub이 붐벼 피함)
+    - cron: "11,41 * * * *"     # 30분마다(정각은 GitHub이 붐벼 피함)
   workflow_dispatch:             # Actions 탭에서 직접 실행
   push:
     branches: [main]

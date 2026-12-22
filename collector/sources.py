@@ -129,7 +129,7 @@ def ts(v) -> datetime | None:
 
 ENDGAME = re.compile(r"연월 나선|나선 비경|환상극|지맥 제압전|시유 방어전|강습전|섬멸전|임계 시뮬|"
                      r"역경의 탑|폐허|종말 매트릭스|전쟁의 메아리|경계의 회상|유영의 회상|의 회상|심연|차원의 유적|브레인스토밍|"
-                     r"뫼비우스 회랑")
+                     r"뫼비우스 회랑|궤도 너머(?!의)")
 PASS = re.compile(r"기행」|유물 기행|시즌 패스|탐정의 지령|통행증|리두 펀드|프로밀리아 패스")
 PICKUP = re.compile(r"기원|튜닝|헤드헌팅|변조|관측|한정 공연|한정 독백|한정 보드|S급 캐릭터|S급 아크|"
                     r"축원|별세계 보물|재구축 신청|무기고 신청|블라인드 박스|별을 줍는 밤")
@@ -526,6 +526,27 @@ NTE = "https://nte.perfectworld.com/kr/article/news/"
 NTE_HEAD = re.compile(r"^(?:●|\d{1,2}\.\s)")
 
 
+# 「궤도 너머」 특별 노선은 업데이트 공지에 실리지 않고 14일마다 바뀐다.
+# 기준: 공식 공지 262473 "제1기 「궤도 너머」는 2026년 6월 4일 05:59(KST)에 종료". 시즌 16·17의 공개된 기간과 일치함을 확인했다.
+NTE_RAIL_END1 = datetime(2026, 6, 4, 5, 59, tzinfo=KST)
+NTE_RAIL_NAMES = {17: "침묵의 고리"}
+NTE_RAIL_KNOWN = 17            # 기간이 실제로 공개된 마지막 시즌. 그 뒤는 주기로 계산한 예상값으로 표시한다
+
+
+def nte_rails(t: datetime) -> list[Event]:
+    """지금 시즌과 다음 시즌."""
+    cycle = timedelta(days=14)
+    n = max(1, -((NTE_RAIL_END1 - t) // cycle) + 1)
+    out = []
+    for k in (n, n + 1):
+        end = NTE_RAIL_END1 + cycle * (k - 1)
+        name = NTE_RAIL_NAMES.get(k)
+        out.append(Event("nte", "endgame", f"「궤도 너머」 특별 노선 시즌 {k}", f"「{name}」" if name else "",
+                         end - cycle + timedelta(minutes=1), end, k > NTE_RAIL_KNOWN, url=NTE + "gamenews/index.html",
+                         keys={f"궤도너머{k}"}))
+    return out
+
+
 def nte_html() -> Batch:
     pages = fetch_many({(t, i): f"{NTE}{t}/index{i or ''}.html" for t in ("gamenews", "gameevent", "gamebroad") for i in (0, 1)}
                        | {("gamenews", 2): f"{NTE}gamenews/index2.html"})
@@ -564,6 +585,7 @@ def nte_html() -> Batch:
         ev.title = re.sub(r"^(\d\.\d 버전 「시즌 패스」) 설명$", r"\1", ev.title)
     if not posts:
         raise RuntimeError("공지 목록을 읽지 못함")
+    b.events += nte_rails(now())
     return b
 
 

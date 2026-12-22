@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collector"))
 from parse import KST, UTC8, Ctx, clean_text, find_maintenance, find_periods, parse_range  # noqa: E402
+from sources import nte_rails  # noqa: E402
 
 
 def k(*a):
@@ -57,6 +58,16 @@ class RangeTest(unittest.TestCase):
     def test_maintenance(self):
         s, e = find_maintenance("점검 시간: 12월 23일 06:00 ~ 11:00", self.ctx)
         self.assertEqual((s, e - s), (k(2026, 12, 23, 6), timedelta(hours=5)))
+
+    def test_nte_rails_follow_published_dates(self):
+        get = lambda *a: [(e.title[-2:], e.sub, e.start, e.end, e.end_est) for e in nte_rails(k(*a))]  # noqa: E731
+        s16 = ("16", "", k(2026, 12, 17, 6), k(2026, 12, 31, 5, 59), False)
+        s17 = ("17", "「침묵의 고리」", k(2026, 12, 31, 6), k(2027, 1, 14, 5, 59), False)
+        self.assertEqual(get(2026, 12, 23), [s16, s17])
+        self.assertEqual(get(2026, 12, 17, 6)[0], s16)
+        self.assertEqual(get(2026, 12, 31, 5, 58)[0], s16)
+        self.assertEqual(get(2026, 12, 31, 6)[0], s17)
+        self.assertTrue(get(2026, 12, 31, 6)[1][4])
 
 
 if __name__ == "__main__":

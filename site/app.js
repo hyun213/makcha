@@ -207,7 +207,7 @@ function row(x, now, upcoming) {
   const t = upcoming ? x.s - now : x.e ? x.e - now : null;
   const heat = upcoming || t == null ? '' : t < DAY ? ' hot' : t < 3 * DAY ? ' warm' : '';
   const when = upcoming ? `${fmt(x.s, x.dayOnly && kst(x.s).getUTCHours() === 0)} 시작` : x.e ? `${fmt(x.e, x.dayOnly)}까지` : '종료일 미공개';
-  const meta = [CATS[x.cat], x.sub, x.endEst && '종료 시각은 버전 주기로 계산한 예상값'].filter(Boolean).join(' · ');
+  const meta = [CATS[x.cat], x.sub, x.endEst && '종료 시각은 주기로 계산한 예상값'].filter(Boolean).join(' · ');
   const url = safeUrl(x.url);
   return el('li', { class: `row${heat}${isDone(x) ? ' done' : ''}`, style: gv(x.game) },
     el('div', { class: 'g' }, el('span', { class: 'badge' }, G[x.game].short)),
