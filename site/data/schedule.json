@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T13:21:48+09:00",
+ "generatedAt": "2026-12-24T05:19:22+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -187,13 +187,13 @@
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/61/14/5a/61145a81-aa5b-4976-ad4a-1e2c686f4925/AppIcon-0-0-1x_U007epad-0-1-85-220.png/128x128bb.jpg"
   },
   "wuwa": {
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bb/8f/89/bb8f89da-217e-20e5-045e-a541f1dda2cf/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.jpg"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0a/2e/7c/0a2e7c43-24ce-d8b3-ad4c-cb238014a9e4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.jpg"
   },
   "zzz": {
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ee/ae/db/eeaedbac-7857-3798-b6ff-de536ff16c77/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.jpg"
   },
   "nte": {
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cf/a1/4d/cfa14d27-bb1d-7036-4d53-a578181d44f3/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.jpg"
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/db/72/8a/db728a5e-5a09-58e4-2bd7-d8b6dab0cb01/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.jpg"
   },
   "silverpalace": {
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ab/53/2d/ab532d4c-7950-9ce0-b6f6-2814953d8805/AppIcon-0-0-1x_U007emarketing-0-4-85-220.png/128x128bb.jpg"
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-23T04:21:46+00:00"
+   "lastSuccess": "2026-12-23T20:19:21+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -273,19 +273,19 @@
      "label": "공식 홈페이지 공지 API",
      "why": "버전 기간 없음",
      "ok": true,
-     "count": 10
+     "count": 8
     },
     {
      "stage": 3,
      "label": "공식 네이버 라운지 API",
      "why": "",
      "ok": true,
-     "count": 20
+     "count": 18
     }
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-23T04:21:48+00:00"
+   "lastSuccess": "2026-12-23T20:19:22+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-23T04:21:45+00:00"
+   "lastSuccess": "2026-12-23T20:19:20+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-23T04:21:44+00:00"
+   "lastSuccess": "2026-12-23T20:19:19+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-23T04:21:45+00:00"
+   "lastSuccess": "2026-12-23T20:19:21+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-23T04:21:47+00:00"
+   "lastSuccess": "2026-12-23T20:19:22+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-23T04:21:45+00:00"
+   "lastSuccess": "2026-12-23T20:19:20+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,33 +424,11 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-23T04:21:44+00:00",
+   "lastSuccess": "2026-12-23T20:19:21+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
  "events": [
-  {
-   "id": "81f2791acda2",
-   "game": "wuwa",
-   "cat": "endgame",
-   "title": "종말 매트릭스 제2주기 「위험한 경지의 강습」",
-   "start": null,
-   "end": "2026-12-22T04:59+09:00",
-   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/5784",
-   "stage": 3,
-   "source": "공식 홈페이지 공지 API"
-  },
-  {
-   "id": "d60e586607c4",
-   "game": "wuwa",
-   "cat": "version",
-   "title": "3.8 버전 「아득한 꿈속, 잔잔히 스러진 백합」",
-   "start": "2026-11-12T12:00+09:00",
-   "end": "2026-12-22T05:00+09:00",
-   "url": "https://wutheringwaves.kurogames.com/kr/main/news/detail/5784",
-   "stage": 3,
-   "source": "공식 홈페이지 공지 API"
-  },
   {
    "id": "9a2c62eceba1",
    "game": "nte",
