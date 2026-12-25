@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T12:13:18+09:00",
+ "generatedAt": "2026-12-25T18:41:41+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-25T03:13:17+00:00"
+   "lastSuccess": "2026-12-25T09:41:39+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T03:13:18+00:00"
+   "lastSuccess": "2026-12-25T09:41:40+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T03:13:16+00:00"
+   "lastSuccess": "2026-12-25T09:41:39+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T03:13:14+00:00"
+   "lastSuccess": "2026-12-25T09:41:37+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T03:13:16+00:00"
+   "lastSuccess": "2026-12-25T09:41:39+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T03:13:17+00:00"
+   "lastSuccess": "2026-12-25T09:41:40+00:00"
   },
   "endfield": {
    "ok": true,
@@ -397,7 +397,7 @@
      "label": "인게임 공지 API",
      "why": "",
      "ok": true,
-     "count": 23
+     "count": 20
     },
     {
      "stage": 3,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T03:13:16+00:00"
+   "lastSuccess": "2026-12-25T09:41:39+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,50 +424,11 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T03:13:15+00:00",
+   "lastSuccess": "2026-12-25T09:41:38+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
  "events": [
-  {
-   "id": "d55c832bbcec",
-   "game": "endfield",
-   "cat": "event",
-   "title": "「들판의 모험」 출석 체크 이벤트",
-   "start": "2026-11-25T13:00+09:00",
-   "end": "2026-12-23T12:59+09:00",
-   "url": "https://endfield.gryphline.com/ko-kr/news",
-   "stage": 3,
-   "source": "인게임 공지 API"
-  },
-  {
-   "id": "d6c782b5299c",
-   "game": "endfield",
-   "cat": "pickup",
-   "title": "「모루, 배낭, 그리고 벌꿀」특별 허가 헤드헌팅",
-   "start": "2026-11-25T13:00+09:00",
-   "end": "2026-12-23T12:59+09:00",
-   "url": "https://endfield.gryphline.com/ko-kr/news",
-   "stage": 3,
-   "source": "인게임 공지 API",
-   "sub": "케르",
-   "name": "케르",
-   "kind": "캐릭터",
-   "tags": {
-    "케르": "신규"
-   }
-  },
-  {
-   "id": "21b10e859885",
-   "game": "endfield",
-   "cat": "event",
-   "title": "「버섯! 균류! 진균!」 기념 이벤트",
-   "start": "2026-11-25T13:00+09:00",
-   "end": "2026-12-23T13:00+09:00",
-   "url": "https://endfield.gryphline.com/ko-kr/news",
-   "stage": 3,
-   "source": "인게임 공지 API"
-  },
   {
    "id": "7f3a5ed4d363",
    "game": "azurpromilia",
@@ -1491,22 +1452,6 @@
    "sub": "방송 시청 보상"
   },
   {
-   "id": "33cede5b61ff",
-   "game": "zzz",
-   "cat": "pickup",
-   "title": "미공개 에이전트 픽업",
-   "start": "2027-01-01T13:00+09:00",
-   "end": "2027-01-21T15:59+09:00",
-   "url": "https://zenless.hoyoverse.com/ko-kr/news",
-   "stage": 1,
-   "source": "HoYo 일정 API(한국어)",
-   "name": "카프카",
-   "kind": "캐릭터",
-   "tags": {
-    "카프카": "신규"
-   }
-  },
-  {
    "id": "e7fea9e312fb",
    "game": "zzz",
    "cat": "pickup",
@@ -1518,6 +1463,22 @@
    "source": "HoYo 일정 API(한국어)",
    "name": "천 갈래의 사라수",
    "kind": "W-엔진"
+  },
+  {
+   "id": "d53e35dc3f4e",
+   "game": "zzz",
+   "cat": "pickup",
+   "title": "카프카 에이전트 픽업",
+   "start": "2027-01-01T13:00+09:00",
+   "end": "2027-01-21T15:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)",
+   "name": "카프카",
+   "kind": "캐릭터",
+   "tags": {
+    "카프카": "신규"
+   }
   },
   {
    "id": "ad1f789dcffc",
@@ -2660,6 +2621,10 @@
    },
    "codes": [
     {
+     "code": "IVYY41SS212I",
+     "url": "https://genshin.hoyoverse.com/ko/gift?code=IVYY41SS212I"
+    },
+    {
      "code": "ULBBS93Q1I7R",
      "reward": "모라 10,000, 모험가의 경험 10 외 3종",
      "url": "https://genshin.hoyoverse.com/ko/gift?code=ULBBS93Q1I7R"
@@ -2768,9 +2733,9 @@
     ]
    },
    "next": {
-    "day": "2027-01-01",
-    "usual": "19:30 또는 20:30",
-    "est": true
+    "title": "3.5 버전 특별 방송",
+    "at": "2026-12-30T20:30+09:00",
+    "url": "https://www.hoyolab.com/article/47938925"
    },
    "codes": [
     {
