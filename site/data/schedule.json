@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T00:00:33+09:00",
+ "generatedAt": "2026-12-26T05:20:21+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-25T15:00:33+00:00"
+   "lastSuccess": "2026-12-25T20:20:20+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T15:00:33+00:00"
+   "lastSuccess": "2026-12-25T20:20:20+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T15:00:31+00:00"
+   "lastSuccess": "2026-12-25T20:20:19+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T15:00:30+00:00"
+   "lastSuccess": "2026-12-25T20:20:17+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T15:00:31+00:00"
+   "lastSuccess": "2026-12-25T20:20:18+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T15:00:33+00:00"
+   "lastSuccess": "2026-12-25T20:20:21+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T15:00:31+00:00"
+   "lastSuccess": "2026-12-25T20:20:19+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,7 +424,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T15:00:31+00:00",
+   "lastSuccess": "2026-12-25T20:20:18+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -2834,6 +2834,10 @@
    },
    "note": "1.1 버전 업데이트(1월 25일) 전에 있을 것으로 보이지만 날짜는 미공개",
    "codes": [
+    {
+     "code": "SHIBUYA",
+     "url": "https://silverpalace.elementagames.com/special/gift/"
+    },
     {
      "code": "JPOOH",
      "reward": "온스 20,000 외 2종",
