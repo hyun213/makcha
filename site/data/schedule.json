@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T05:23:26+09:00",
+ "generatedAt": "2026-12-25T12:13:18+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-24T20:23:25+00:00"
+   "lastSuccess": "2026-12-25T03:13:17+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-24T20:23:26+00:00"
+   "lastSuccess": "2026-12-25T03:13:18+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-24T20:23:24+00:00"
+   "lastSuccess": "2026-12-25T03:13:16+00:00"
   },
   "nte": {
    "ok": true,
@@ -331,7 +331,7 @@
      "label": "공식 홈페이지 공지",
      "why": "",
      "ok": true,
-     "count": 34
+     "count": 14
     },
     {
      "stage": 3,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-24T20:23:22+00:00"
+   "lastSuccess": "2026-12-25T03:13:14+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-24T20:23:26+00:00"
+   "lastSuccess": "2026-12-25T03:13:16+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-24T20:23:26+00:00"
+   "lastSuccess": "2026-12-25T03:13:17+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-24T20:23:24+00:00"
+   "lastSuccess": "2026-12-25T03:13:16+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,182 +424,11 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-24T20:23:24+00:00",
+   "lastSuccess": "2026-12-25T03:13:15+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
  "events": [
-  {
-   "id": "564292261d8c",
-   "game": "nte",
-   "cat": "pickup",
-   "title": "「Exe」 한정 보드",
-   "start": "2026-12-02T12:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261201/265318.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지",
-   "name": "Exe",
-   "kind": "캐릭터",
-   "tags": {
-    "Exe": "신규"
-   }
-  },
-  {
-   "id": "f9fd9b67e78b",
-   "game": "nte",
-   "cat": "event",
-   "title": "「기상천외 카드 뒤집기」",
-   "start": "2026-12-10T06:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261201/265318.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지"
-  },
-  {
-   "id": "0922e8b71f49",
-   "game": "nte",
-   "cat": "pickup",
-   "title": "「만인의 갈망」 아크 픽업 (복각)",
-   "start": "2026-12-02T12:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261201/265318.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지",
-   "name": "만인의 갈망",
-   "kind": "아크",
-   "tags": {
-    "만인의 갈망": "복각"
-   }
-  },
-  {
-   "id": "4752d5612b2f",
-   "game": "nte",
-   "cat": "event",
-   "title": "「시련의 연회·공략」",
-   "start": "2026-11-11T12:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지"
-  },
-  {
-   "id": "eb625371a6ab",
-   "game": "nte",
-   "cat": "event",
-   "title": "「시즌 선물」 출석 이벤트",
-   "start": "2026-11-11T12:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지"
-  },
-  {
-   "id": "9503dde1dda7",
-   "game": "nte",
-   "cat": "event",
-   "title": "「시티 오너」",
-   "start": "2026-12-02T12:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261201/265318.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지"
-  },
-  {
-   "id": "f1a3aecf3d00",
-   "game": "nte",
-   "cat": "event",
-   "title": "「시티 익스프레스」",
-   "start": "2026-11-11T12:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지"
-  },
-  {
-   "id": "17160eeb4d94",
-   "game": "nte",
-   "cat": "event",
-   "title": "「어획 대작전」",
-   "start": "2026-11-23T06:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지"
-  },
-  {
-   "id": "5138e2b99f3e",
-   "game": "nte",
-   "cat": "pickup",
-   "title": "「점선 너머」 아크 픽업",
-   "start": "2026-12-02T12:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261201/265318.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지",
-   "name": "점선 너머",
-   "kind": "아크"
-  },
-  {
-   "id": "efe088cf9147",
-   "game": "nte",
-   "cat": "pickup",
-   "title": "「카오스」 한정 보드 (복각)",
-   "start": "2026-12-02T12:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261201/265318.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지",
-   "name": "카오스",
-   "kind": "캐릭터",
-   "tags": {
-    "카오스": "복각"
-   }
-  },
-  {
-   "id": "5ed60d774e7a",
-   "game": "nte",
-   "cat": "event",
-   "title": "「탄탄대로」",
-   "start": "2026-11-19T11:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지"
-  },
-  {
-   "id": "f957b4d91ad8",
-   "game": "nte",
-   "cat": "event",
-   "title": "「행운의 마켓」",
-   "start": "2026-11-11T12:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지"
-  },
-  {
-   "id": "286816d6fea9",
-   "game": "nte",
-   "cat": "pickup",
-   "title": "블라인드 박스 「가는 길마다 탄탄대로」",
-   "start": "2026-11-11T12:00+09:00",
-   "end": "2026-12-23T06:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지"
-  },
-  {
-   "id": "1c8a539d6b16",
-   "game": "nte",
-   "cat": "version",
-   "title": "1.5 버전 「지금 거신 번호는」",
-   "start": "2026-11-11T12:00+09:00",
-   "end": "2026-12-23T07:00+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/20261109/264952.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지"
-  },
   {
    "id": "d55c832bbcec",
    "game": "endfield",
