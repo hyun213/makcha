@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T18:41:41+09:00",
+ "generatedAt": "2026-12-26T00:00:33+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-25T09:41:39+00:00"
+   "lastSuccess": "2026-12-25T15:00:33+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T09:41:40+00:00"
+   "lastSuccess": "2026-12-25T15:00:33+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T09:41:39+00:00"
+   "lastSuccess": "2026-12-25T15:00:31+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T09:41:37+00:00"
+   "lastSuccess": "2026-12-25T15:00:30+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T09:41:39+00:00"
+   "lastSuccess": "2026-12-25T15:00:31+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T09:41:40+00:00"
+   "lastSuccess": "2026-12-25T15:00:33+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T09:41:39+00:00"
+   "lastSuccess": "2026-12-25T15:00:31+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,7 +424,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-25T09:41:38+00:00",
+   "lastSuccess": "2026-12-25T15:00:31+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -2809,7 +2809,13 @@
     "usual": "20:30",
     "est": true
    },
-   "codes": [],
+   "codes": [
+    {
+     "code": "WINTERGIFTNTE",
+     "reward": "환석 30 외 2종",
+     "end": "2027-02-01T00:59+09:00"
+    }
+   ],
    "codeSrc": "https://gachafeed.moe/ko/nte/codes/"
   },
   "silverpalace": {
