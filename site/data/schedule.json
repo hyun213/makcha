@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T00:00:36+09:00",
+ "generatedAt": "2026-12-28T12:00:37+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -217,28 +217,28 @@
      "label": "HoYo 일정 API(한국어)",
      "why": "",
      "ok": true,
-     "count": 8
+     "count": 7
     },
     {
      "stage": 2,
      "label": "HoYo 일정 API(영어)",
      "why": "버전 기간 없음, 기간 미정 4건",
      "ok": true,
-     "count": 8
+     "count": 7
     },
     {
      "stage": 3,
      "label": "인게임 공지 API",
      "why": "버전 기간 없음, 기간 미정 4건",
      "ok": true,
-     "count": 10
+     "count": 9
     },
     {
      "stage": 4,
      "label": "공식 홈페이지 뉴스",
      "why": "기간 미정 4건",
      "ok": true,
-     "count": 3
+     "count": 4
     },
     {
      "stage": 3,
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-27T15:00:34+00:00"
+   "lastSuccess": "2026-12-28T03:00:36+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-27T15:00:35+00:00"
+   "lastSuccess": "2026-12-28T03:00:36+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-27T15:00:33+00:00"
+   "lastSuccess": "2026-12-28T03:00:35+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-27T15:00:33+00:00"
+   "lastSuccess": "2026-12-28T03:00:34+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-27T15:00:34+00:00"
+   "lastSuccess": "2026-12-28T03:00:36+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-27T15:00:35+00:00"
+   "lastSuccess": "2026-12-28T03:00:36+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-27T15:00:34+00:00"
+   "lastSuccess": "2026-12-28T03:00:35+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,7 +424,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-27T15:00:34+00:00",
+   "lastSuccess": "2026-12-28T03:00:35+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -439,17 +439,6 @@
    "url": "https://azurpromilia.nexon.com/news/notice/3607316",
    "stage": 3,
    "source": "공식 공지 게시판 API"
-  },
-  {
-   "id": "a0312e09d53a",
-   "game": "genshin",
-   "cat": "event",
-   "title": "이미지 비교 식별 연구",
-   "start": "2026-12-18T11:00+09:00",
-   "end": "2026-12-28T04:59+09:00",
-   "url": "https://genshin.hoyoverse.com/ko/news",
-   "stage": 1,
-   "source": "HoYo 일정 API(한국어)"
   },
   {
    "id": "e953bb07276d",
@@ -606,16 +595,15 @@
    "source": "공식 공지 게시판 API"
   },
   {
-   "id": "9ee232c8026d",
+   "id": "e1d4a0aaa772",
    "game": "genshin",
    "cat": "event",
-   "title": "「설국에서 온 새해 덕담」 커뮤니티 이벤트",
-   "start": "2026-12-28T00:00+09:00",
-   "end": "2027-01-04T23:59+09:00",
-   "url": "https://www.hoyolab.com/article/47665080",
-   "stage": 3,
-   "source": "공식 이미지 일정표·우편 공지(옮겨 적음)",
-   "dayOnly": true
+   "title": "설국에서 온 새해 덕담",
+   "start": "2026-12-28T12:00+09:00",
+   "end": "2027-01-05T00:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 4,
+   "source": "공식 홈페이지 뉴스"
   },
   {
    "id": "49cf19d32130",
@@ -2740,6 +2728,7 @@
    "codes": [
     {
      "code": "SEASUNBRINGER",
+     "reward": "W-엔진 에너지 모듈 1, 데니 20,000",
      "url": "https://zenless.hoyoverse.com/redemption?code=SEASUNBRINGER"
     },
     {
@@ -2845,7 +2834,6 @@
     {
      "code": "JPOOH",
      "reward": "온스 20,000 외 2종",
-     "doubt": true,
      "url": "https://silverpalace.elementagames.com/special/gift/"
     },
     {
