@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T12:00:37+09:00",
+ "generatedAt": "2026-12-28T19:37:50+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -231,7 +231,7 @@
      "label": "인게임 공지 API",
      "why": "버전 기간 없음, 기간 미정 4건",
      "ok": true,
-     "count": 9
+     "count": 10
     },
     {
      "stage": 4,
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-28T03:00:36+00:00"
+   "lastSuccess": "2026-12-28T10:37:49+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-28T03:00:36+00:00"
+   "lastSuccess": "2026-12-28T10:37:50+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-28T03:00:35+00:00"
+   "lastSuccess": "2026-12-28T10:37:49+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-28T03:00:34+00:00"
+   "lastSuccess": "2026-12-28T10:37:47+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-28T03:00:36+00:00"
+   "lastSuccess": "2026-12-28T10:37:49+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-28T03:00:36+00:00"
+   "lastSuccess": "2026-12-28T10:37:49+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-28T03:00:35+00:00"
+   "lastSuccess": "2026-12-28T10:37:48+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,7 +424,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-28T03:00:35+00:00",
+   "lastSuccess": "2026-12-28T10:37:48+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -1367,6 +1367,17 @@
    "tags": {
     "안나": "신규"
    }
+  },
+  {
+   "id": "6e121152acc9",
+   "game": "genshin",
+   "cat": "event",
+   "title": "「따뜻한 겨울의 놀이공원」",
+   "start": "2026-12-28T13:00+09:00",
+   "end": "2027-01-15T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
   },
   {
    "id": "e2b4e1895e33",
@@ -2608,6 +2619,11 @@
     "est": true
    },
    "codes": [
+    {
+     "code": "HAPPYNEWYEAR",
+     "reward": "모라 20,000, 영웅의 경험 3 외 5종",
+     "url": "https://genshin.hoyoverse.com/ko/gift?code=HAPPYNEWYEAR"
+    },
     {
      "code": "IVYY41SS212I",
      "url": "https://genshin.hoyoverse.com/ko/gift?code=IVYY41SS212I"
