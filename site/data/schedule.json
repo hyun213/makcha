@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T00:01:06+09:00",
+ "generatedAt": "2026-12-30T06:39:47+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -231,7 +231,7 @@
      "label": "인게임 공지 API",
      "why": "버전 기간 없음, 기간 미정 4건",
      "ok": true,
-     "count": 10
+     "count": 9
     },
     {
      "stage": 4,
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-29T15:01:04+00:00"
+   "lastSuccess": "2026-12-29T21:39:47+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T15:01:06+00:00"
+   "lastSuccess": "2026-12-29T21:39:46+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T15:01:03+00:00"
+   "lastSuccess": "2026-12-29T21:39:45+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T15:01:02+00:00"
+   "lastSuccess": "2026-12-29T21:39:43+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T15:01:03+00:00"
+   "lastSuccess": "2026-12-29T21:39:45+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T15:01:05+00:00"
+   "lastSuccess": "2026-12-29T21:39:46+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T15:01:03+00:00"
+   "lastSuccess": "2026-12-29T21:39:45+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,7 +424,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T15:01:03+00:00",
+   "lastSuccess": "2026-12-29T21:39:45+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -445,12 +445,12 @@
    "id": "7f760842caa9",
    "game": "genshin",
    "cat": "event",
-   "title": "「겨울이 끝나간다」 웹 이벤트",
+   "title": "웹이벤트 「겨울이 끝나간다」가 기간 한정으로 오픈됩니다",
    "start": "2026-12-16T01:00+09:00",
    "end": "2026-12-30T00:59+09:00",
    "url": "https://genshin.hoyoverse.com/ko/news",
-   "stage": 3,
-   "source": "인게임 공지 API"
+   "stage": 4,
+   "source": "공식 홈페이지 뉴스"
   },
   {
    "id": "a4df1c82a564",
@@ -2676,12 +2676,6 @@
      "code": "QYJWFB784MFL",
      "reward": "원석 60, 모험가의 경험 5",
      "url": "https://genshin.hoyoverse.com/ko/gift?code=QYJWFB784MFL"
-    },
-    {
-     "code": "PJ2KEBRAYSRM",
-     "reward": "원석 60, 모험가의 경험 5",
-     "end": "2026-12-30T01:00+09:00",
-     "url": "https://genshin.hoyoverse.com/ko/gift?code=PJ2KEBRAYSRM"
     }
    ],
    "codeSrc": "https://gachafeed.moe/ko/genshin/codes/"
