@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T19:15:11+09:00",
+ "generatedAt": "2026-12-30T00:01:06+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-29T10:15:10+00:00"
+   "lastSuccess": "2026-12-29T15:01:04+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T10:15:11+00:00"
+   "lastSuccess": "2026-12-29T15:01:06+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T10:15:09+00:00"
+   "lastSuccess": "2026-12-29T15:01:03+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T10:15:08+00:00"
+   "lastSuccess": "2026-12-29T15:01:02+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T10:15:10+00:00"
+   "lastSuccess": "2026-12-29T15:01:03+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -375,7 +375,7 @@
      "label": "공식 공지 게시판 API",
      "why": "",
      "ok": true,
-     "count": 9
+     "count": 8
     },
     {
      "stage": 3,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T10:15:10+00:00"
+   "lastSuccess": "2026-12-29T15:01:05+00:00"
   },
   "endfield": {
    "ok": true,
@@ -397,7 +397,7 @@
      "label": "인게임 공지 API",
      "why": "",
      "ok": true,
-     "count": 20
+     "count": 21
     },
     {
      "stage": 3,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T10:15:09+00:00"
+   "lastSuccess": "2026-12-29T15:01:03+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,22 +424,11 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T10:15:09+00:00",
+   "lastSuccess": "2026-12-29T15:01:03+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
  "events": [
-  {
-   "id": "e68d54a7420d",
-   "game": "azurpromilia",
-   "cat": "event",
-   "title": "(추가)(지급 완료)‘게임 육성 및 버전 경험’ 설문 조사",
-   "start": "2026-12-21T12:00+09:00",
-   "end": "2026-12-27T23:59+09:00",
-   "url": "https://azurpromilia.nexon.com/news/notice/3607316",
-   "stage": 3,
-   "source": "공식 공지 게시판 API"
-  },
   {
    "id": "e953bb07276d",
    "game": "nte",
@@ -1878,6 +1867,17 @@
    "source": "초기화 주기로 계산"
   },
   {
+   "id": "206020deb626",
+   "game": "endfield",
+   "cat": "event",
+   "title": "기념의 축제 월정액",
+   "start": "2026-12-29T01:00+09:00",
+   "end": "2027-02-01T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
    "id": "de5aa9356568",
    "game": "wuwa",
    "cat": "event",
@@ -2893,7 +2893,11 @@
     "codes": []
    },
    "note": "2.0 버전(2027년 1월 예정) 전에 있을 것으로 보이지만 날짜는 미공개",
-   "codes": [],
+   "codes": [
+    {
+     "code": "ENDFIELDV2"
+    }
+   ],
    "codeSrc": "https://gachafeed.moe/ko/endfield/codes/"
   },
   "ananta": {
