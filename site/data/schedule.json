@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T09:00:22+09:00",
+ "generatedAt": "2026-12-29T19:15:11+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-29T00:00:20+00:00"
+   "lastSuccess": "2026-12-29T10:15:10+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T00:00:21+00:00"
+   "lastSuccess": "2026-12-29T10:15:11+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T00:00:19+00:00"
+   "lastSuccess": "2026-12-29T10:15:09+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T00:00:17+00:00"
+   "lastSuccess": "2026-12-29T10:15:08+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T00:00:19+00:00"
+   "lastSuccess": "2026-12-29T10:15:10+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T00:00:20+00:00"
+   "lastSuccess": "2026-12-29T10:15:10+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T00:00:18+00:00"
+   "lastSuccess": "2026-12-29T10:15:09+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,16 +424,16 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T00:00:21+00:00",
+   "lastSuccess": "2026-12-29T10:15:09+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
  "events": [
   {
-   "id": "7f3a5ed4d363",
+   "id": "e68d54a7420d",
    "game": "azurpromilia",
    "cat": "event",
-   "title": "‘게임 육성 및 버전 경험’ 설문 조사",
+   "title": "(추가)(지급 완료)‘게임 육성 및 버전 경험’ 설문 조사",
    "start": "2026-12-21T12:00+09:00",
    "end": "2026-12-27T23:59+09:00",
    "url": "https://azurpromilia.nexon.com/news/notice/3607316",
@@ -2619,6 +2619,11 @@
     "est": true
    },
    "codes": [
+    {
+     "code": "TSARITSA",
+     "reward": "원석 30, 모라 20,000, 영웅의 경험 2",
+     "url": "https://genshin.hoyoverse.com/ko/gift?code=TSARITSA"
+    },
     {
      "code": "HAPPYNEWYEAR",
      "reward": "모라 20,000, 영웅의 경험 3 외 5종",
