@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T00:00:42+09:00",
+ "generatedAt": "2026-12-31T05:58:37+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-30T15:00:41+00:00"
+   "lastSuccess": "2026-12-30T20:58:36+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T15:00:41+00:00"
+   "lastSuccess": "2026-12-30T20:58:36+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T15:00:39+00:00"
+   "lastSuccess": "2026-12-30T20:58:35+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T15:00:39+00:00"
+   "lastSuccess": "2026-12-30T20:58:33+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -353,19 +353,19 @@
      "label": "공식 홈페이지 공지 API",
      "why": "",
      "ok": true,
-     "count": 5
+     "count": 6
     },
     {
      "stage": 3,
      "label": "공식 이미지 일정표·우편 공지(옮겨 적음)",
-     "why": "이벤트 없음",
+     "why": "",
      "ok": true,
      "count": 15
     }
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T15:00:40+00:00"
+   "lastSuccess": "2026-12-30T20:58:35+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -375,7 +375,7 @@
      "label": "공식 공지 게시판 API",
      "why": "",
      "ok": true,
-     "count": 8
+     "count": 9
     },
     {
      "stage": 3,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T15:00:42+00:00"
+   "lastSuccess": "2026-12-30T20:58:36+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T15:00:41+00:00"
+   "lastSuccess": "2026-12-30T20:58:35+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,7 +424,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T15:00:41+00:00",
+   "lastSuccess": "2026-12-30T20:58:35+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -1232,6 +1232,17 @@
    "url": "https://zenless.hoyoverse.com/ko-kr/news",
    "stage": 3,
    "source": "인게임 공지 API"
+  },
+  {
+   "id": "7e7a36e14d71",
+   "game": "silverpalace",
+   "cat": "event",
+   "title": "「가벼운 여행 가이드」",
+   "start": "2026-12-31T05:00+09:00",
+   "end": "2027-01-14T04:59+09:00",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=414",
+   "stage": 3,
+   "source": "공식 홈페이지 공지 API"
   },
   {
    "id": "3654ffaba06f",
@@ -2272,6 +2283,17 @@
    "source": "초기화 주기로 계산"
   },
   {
+   "id": "efb61ac6f9df",
+   "game": "azurpromilia",
+   "cat": "event",
+   "title": "도란도란 새해맞이 출석",
+   "start": "2027-01-01T05:00+09:00",
+   "end": "2027-02-16T04:59+09:00",
+   "url": "https://azurpromilia.nexon.com/news/event/3615420",
+   "stage": 3,
+   "source": "공식 공지 게시판 API"
+  },
+  {
    "id": "6e4af87de780",
    "game": "genshin",
    "cat": "endgame",
@@ -2303,18 +2325,6 @@
    "url": "https://zenless.hoyoverse.com/ko-kr/news",
    "stage": 3,
    "source": "인게임 공지 API"
-  },
-  {
-   "id": "b1143b7b6a8f",
-   "game": "silverpalace",
-   "cat": "event",
-   "title": "「가벼운 여행 가이드」",
-   "start": "2026-12-31T00:00+09:00",
-   "end": null,
-   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210",
-   "stage": 3,
-   "source": "공식 이미지 일정표·우편 공지(옮겨 적음)",
-   "dayOnly": true
   },
   {
    "id": "46391f4e6c9d",
