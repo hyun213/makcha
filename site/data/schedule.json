@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T06:39:47+09:00",
+ "generatedAt": "2026-12-30T13:37:52+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-29T21:39:47+00:00"
+   "lastSuccess": "2026-12-30T04:37:51+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T21:39:46+00:00"
+   "lastSuccess": "2026-12-30T04:37:51+00:00"
   },
   "zzz": {
    "ok": true,
@@ -309,7 +309,7 @@
      "label": "인게임 공지 API",
      "why": "버전 기간 없음",
      "ok": true,
-     "count": 14
+     "count": 16
     },
     {
      "stage": 3,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T21:39:45+00:00"
+   "lastSuccess": "2026-12-30T04:37:48+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T21:39:43+00:00"
+   "lastSuccess": "2026-12-30T04:37:48+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T21:39:45+00:00"
+   "lastSuccess": "2026-12-30T04:37:49+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T21:39:46+00:00"
+   "lastSuccess": "2026-12-30T04:37:50+00:00"
   },
   "endfield": {
    "ok": true,
@@ -397,7 +397,7 @@
      "label": "인게임 공지 API",
      "why": "",
      "ok": true,
-     "count": 21
+     "count": 23
     },
     {
      "stage": 3,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T21:39:45+00:00"
+   "lastSuccess": "2026-12-30T04:37:49+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,7 +424,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-29T21:39:45+00:00",
+   "lastSuccess": "2026-12-30T04:37:48+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -889,6 +889,18 @@
    "endEst": true
   },
   {
+   "id": "a7e11d3c4cc7",
+   "game": "endfield",
+   "cat": "event",
+   "title": "창백의 이상 현상",
+   "start": "2026-12-31T13:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "endEst": true
+  },
+  {
    "id": "24b30d15c3bd",
    "game": "endfield",
    "cat": "pass",
@@ -983,12 +995,12 @@
    "id": "fc8d97194609",
    "game": "zzz",
    "cat": "event",
-   "title": "「서프라이즈 배송 중」 출석",
+   "title": "「서프라이즈 배송 중」",
    "start": "2027-01-01T11:00+09:00",
    "end": "2027-01-12T04:59+09:00",
-   "url": "https://www.hoyolab.com/article/47507255",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
    "stage": 3,
-   "source": "공식 이미지 일정표·우편 공지(옮겨 적음)",
+   "source": "인게임 공지 API",
    "sub": "폴리크롬 1,600"
   },
   {
@@ -2622,6 +2634,7 @@
     {
      "code": "TSARITSA",
      "reward": "원석 30, 모라 20,000, 영웅의 경험 2",
+     "end": "2027-01-31T01:00+09:00",
      "url": "https://genshin.hoyoverse.com/ko/gift?code=TSARITSA"
     },
     {
@@ -2671,11 +2684,6 @@
      "code": "BDDXLL2RKD9S",
      "reward": "원석 60, 모험가의 경험 5",
      "url": "https://genshin.hoyoverse.com/ko/gift?code=BDDXLL2RKD9S"
-    },
-    {
-     "code": "QYJWFB784MFL",
-     "reward": "원석 60, 모험가의 경험 5",
-     "url": "https://genshin.hoyoverse.com/ko/gift?code=QYJWFB784MFL"
     }
    ],
    "codeSrc": "https://gachafeed.moe/ko/genshin/codes/"
