@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T13:37:52+09:00",
+ "generatedAt": "2026-12-31T00:00:42+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-30T04:37:51+00:00"
+   "lastSuccess": "2026-12-30T15:00:41+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -280,12 +280,12 @@
      "label": "공식 네이버 라운지 API",
      "why": "",
      "ok": true,
-     "count": 18
+     "count": 19
     }
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T04:37:51+00:00"
+   "lastSuccess": "2026-12-30T15:00:41+00:00"
   },
   "zzz": {
    "ok": true,
@@ -295,14 +295,14 @@
      "label": "HoYo 일정 API(한국어)",
      "why": "",
      "ok": true,
-     "count": 13
+     "count": 15
     },
     {
      "stage": 2,
      "label": "HoYo 일정 API(영어)",
      "why": "버전 기간 없음",
      "ok": true,
-     "count": 13
+     "count": 15
     },
     {
      "stage": 3,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T04:37:48+00:00"
+   "lastSuccess": "2026-12-30T15:00:39+00:00"
   },
   "nte": {
    "ok": true,
@@ -338,12 +338,12 @@
      "label": "공식 이미지 일정표·우편 공지(옮겨 적음)",
      "why": "",
      "ok": true,
-     "count": 6
+     "count": 5
     }
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T04:37:48+00:00"
+   "lastSuccess": "2026-12-30T15:00:39+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T04:37:49+00:00"
+   "lastSuccess": "2026-12-30T15:00:40+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T04:37:50+00:00"
+   "lastSuccess": "2026-12-30T15:00:42+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T04:37:49+00:00"
+   "lastSuccess": "2026-12-30T15:00:41+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,23 +424,11 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T04:37:48+00:00",
+   "lastSuccess": "2026-12-30T15:00:41+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
  "events": [
-  {
-   "id": "e953bb07276d",
-   "game": "nte",
-   "cat": "event",
-   "title": "「따끈따끈 겨울 선물」 커뮤니티 이벤트",
-   "start": "2026-12-24T00:00+09:00",
-   "end": "2026-12-28T23:59+09:00",
-   "url": "https://game.naver.com/lounge/NTE/board/detail/8613432",
-   "stage": 3,
-   "source": "공식 이미지 일정표·우편 공지(옮겨 적음)",
-   "dayOnly": true
-  },
   {
    "id": "7f760842caa9",
    "game": "genshin",
@@ -2231,6 +2219,36 @@
    "endEst": true
   },
   {
+   "id": "5333b814cbf1",
+   "game": "zzz",
+   "cat": "pickup",
+   "title": "세실리아, 비비안 에이전트 픽업",
+   "start": "2027-01-13T10:00+09:00",
+   "end": "2027-02-03T12:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)",
+   "name": "세실리아, 비비안",
+   "kind": "캐릭터",
+   "tags": {
+    "세실리아": "신규",
+    "비비안": "복각"
+   }
+  },
+  {
+   "id": "b674cc1a7304",
+   "game": "zzz",
+   "cat": "pickup",
+   "title": "은빛 가시와 날개 W-엔진 픽업",
+   "start": "2027-01-13T10:00+09:00",
+   "end": "2027-02-03T12:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)",
+   "name": "은빛 가시와 날개",
+   "kind": "W-엔진"
+  },
+  {
    "id": "f2cb2f355216",
    "game": "silverpalace",
    "cat": "endgame",
@@ -2452,22 +2470,6 @@
   },
   {
    "game": "zzz",
-   "name": "세실리아",
-   "kind": "캐릭터",
-   "when": "3.5 버전",
-   "start": "2027-01-13",
-   "end": "2027-02-23",
-   "trust": "높음",
-   "basis": "11월 28일 공식 에이전트 파일 공개. 전반·후반 순서는 자료마다 다름",
-   "src": [
-    {
-     "name": "공식 에이전트 파일",
-     "url": "https://www.hoyolab.com/article/47585996"
-    }
-   ]
-  },
-  {
-   "game": "zzz",
    "name": "휴기",
    "kind": "캐릭터",
    "when": "3.5 버전",
@@ -2485,23 +2487,6 @@
   {
    "game": "zzz",
    "name": "레미엘",
-   "kind": "캐릭터",
-   "rerun": true,
-   "when": "3.5 버전",
-   "start": "2027-01-13",
-   "end": "2027-02-23",
-   "trust": "보통",
-   "basis": "12월 19일 베타 유출 한 건을 여러 매체가 인용",
-   "src": [
-    {
-     "name": "GamsGo 정리",
-     "url": "https://www.gamsgo.com/blog/zzz-3-5-banners"
-    }
-   ]
-  },
-  {
-   "game": "zzz",
-   "name": "비비안",
    "kind": "캐릭터",
    "rerun": true,
    "when": "3.5 버전",
@@ -2730,25 +2715,27 @@
   },
   "zzz": {
    "last": {
-    "title": "3.4 버전 특별 방송",
-    "at": "2026-11-20T19:30:00+09:00",
-    "url": "https://www.hoyolab.com/article/47459953",
+    "title": "3.5 버전 특별 방송",
+    "at": "2026-12-30T20:30+09:00",
+    "url": "https://www.hoyolab.com/article/47938925",
     "codes": [
      {
-      "code": "SUNCHASER",
+      "code": "WITHCECILIA",
       "reward": "폴리크롬 300, 선임 조사원 기록 2, W-엔진 에너지 모듈 3, 데니 30,000",
-      "end": "2026-11-23T00:59+09:00",
-      "url": "https://zenless.hoyoverse.com/redemption?code=SUNCHASER",
-      "expired": true
+      "end": "2027-01-02T00:59+09:00",
+      "url": "https://zenless.hoyoverse.com/redemption?code=WITHCECILIA"
      }
     ]
    },
-   "next": {
-    "title": "3.5 버전 특별 방송",
-    "at": "2026-12-30T20:30+09:00",
-    "url": "https://www.hoyolab.com/article/47938925"
-   },
+   "note": "다음 방송 날짜는 미공개",
    "codes": [
+    {
+     "code": "WITHCECILIA",
+     "reward": "폴리크롬 300, 선임 조사원 기록 2, W-엔진 에너지 모듈 3, 데니 30,000",
+     "end": "2027-01-02T00:59+09:00",
+     "url": "https://zenless.hoyoverse.com/redemption?code=WITHCECILIA",
+     "live": true
+    },
     {
      "code": "SEASUNBRINGER",
      "reward": "W-엔진 에너지 모듈 1, 데니 20,000",
@@ -2922,6 +2909,7 @@
   "silverpalace|붉은 장미": "2027-01-04",
   "nte|앨리": "2027-01-13",
   "wuwa|루시엘": "2027-01-14",
-  "silverpalace|분젠": "2027-01-25"
+  "silverpalace|분젠": "2027-01-25",
+  "zzz|세실리아": "2027-01-13"
  }
 }
