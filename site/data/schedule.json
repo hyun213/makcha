@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T17:50:02+09:00",
+ "generatedAt": "2027-01-01T00:34:43+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-31T08:50:02+00:00"
+   "lastSuccess": "2026-12-31T15:34:42+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T08:50:02+00:00"
+   "lastSuccess": "2026-12-31T15:34:42+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T08:50:01+00:00"
+   "lastSuccess": "2026-12-31T15:34:41+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T08:49:59+00:00"
+   "lastSuccess": "2026-12-31T15:34:40+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T08:50:01+00:00"
+   "lastSuccess": "2026-12-31T15:34:42+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T08:50:02+00:00"
+   "lastSuccess": "2026-12-31T15:34:42+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T08:50:01+00:00"
+   "lastSuccess": "2026-12-31T15:34:41+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,7 +424,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T08:50:02+00:00",
+   "lastSuccess": "2026-12-31T15:34:40+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -2696,6 +2696,7 @@
      "code": "GS73XOQOTQ",
      "reward": "모라 30,000, 영웅의 경험 3, 정제용 마법 광물 5",
      "note": "GS73XIABBB 코드와 둘 중 하나만 받을 수 있음",
+     "doubt": true,
      "url": "https://genshin.hoyoverse.com/ko/gift?code=GS73XOQOTQ"
     },
     {
