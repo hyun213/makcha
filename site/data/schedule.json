@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T05:58:37+09:00",
+ "generatedAt": "2026-12-31T17:50:02+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -217,33 +217,33 @@
      "label": "HoYo 일정 API(한국어)",
      "why": "",
      "ok": true,
-     "count": 7
+     "count": 8
     },
     {
      "stage": 2,
      "label": "HoYo 일정 API(영어)",
-     "why": "버전 기간 없음, 기간 미정 4건",
+     "why": "버전 기간 없음, 기간 미정 3건",
      "ok": true,
-     "count": 7
+     "count": 8
     },
     {
      "stage": 3,
      "label": "인게임 공지 API",
-     "why": "버전 기간 없음, 기간 미정 4건",
+     "why": "버전 기간 없음, 기간 미정 3건",
      "ok": true,
-     "count": 9
+     "count": 10
     },
     {
      "stage": 4,
      "label": "공식 홈페이지 뉴스",
-     "why": "기간 미정 4건",
+     "why": "기간 미정 3건",
      "ok": true,
-     "count": 4
+     "count": 5
     },
     {
      "stage": 3,
      "label": "공식 이미지 일정표·우편 공지(옮겨 적음)",
-     "why": "기간 미정 4건",
+     "why": "기간 미정 3건",
      "ok": true,
      "count": 6
     }
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-30T20:58:36+00:00"
+   "lastSuccess": "2026-12-31T08:50:02+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T20:58:36+00:00"
+   "lastSuccess": "2026-12-31T08:50:02+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T20:58:35+00:00"
+   "lastSuccess": "2026-12-31T08:50:01+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T20:58:33+00:00"
+   "lastSuccess": "2026-12-31T08:49:59+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T20:58:35+00:00"
+   "lastSuccess": "2026-12-31T08:50:01+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T20:58:36+00:00"
+   "lastSuccess": "2026-12-31T08:50:02+00:00"
   },
   "endfield": {
    "ok": true,
@@ -397,7 +397,7 @@
      "label": "인게임 공지 API",
      "why": "",
      "ok": true,
-     "count": 23
+     "count": 24
     },
     {
      "stage": 3,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T20:58:35+00:00"
+   "lastSuccess": "2026-12-31T08:50:01+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,7 +424,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-30T20:58:35+00:00",
+   "lastSuccess": "2026-12-31T08:50:02+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -439,17 +439,6 @@
    "url": "https://genshin.hoyoverse.com/ko/news",
    "stage": 4,
    "source": "공식 홈페이지 뉴스"
-  },
-  {
-   "id": "a4df1c82a564",
-   "game": "nte",
-   "cat": "endgame",
-   "title": "「궤도 너머」 특별 노선 시즌 16",
-   "start": "2026-12-17T06:00+09:00",
-   "end": "2026-12-31T05:59+09:00",
-   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/index.html",
-   "stage": 4,
-   "source": "공식 홈페이지 공지"
   },
   {
    "id": "718e65e896c3",
@@ -877,6 +866,18 @@
    "endEst": true
   },
   {
+   "id": "454b77433fcf",
+   "game": "endfield",
+   "cat": "event",
+   "title": "가속 임무",
+   "start": "2026-12-31T05:00+09:00",
+   "end": "2027-01-07T05:00+09:00",
+   "url": "https://endfield.gryphline.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API",
+   "endEst": true
+  },
+  {
    "id": "a7e11d3c4cc7",
    "game": "endfield",
    "cat": "event",
@@ -922,6 +923,17 @@
    "url": "https://zenless.hoyoverse.com/ko-kr/news",
    "stage": 1,
    "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "42ebc1e62963",
+   "game": "genshin",
+   "cat": "event",
+   "title": "원신 1월 달력 월페이퍼",
+   "start": "2026-12-31T01:00+09:00",
+   "end": "2027-01-09T00:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 4,
+   "source": "공식 홈페이지 뉴스"
   },
   {
    "id": "ce8f1560ed9f",
@@ -1415,17 +1427,27 @@
    "endEst": true
   },
   {
-   "id": "3aa13473d735",
+   "id": "bc827f970848",
    "game": "genshin",
    "cat": "event",
-   "title": "「바람의 노래와 꽃의 이름」",
+   "title": "「일곱 성인의 소환」 격투 모드",
+   "start": "2027-01-02T11:00+09:00",
+   "end": "2027-01-18T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
+  },
+  {
+   "id": "9ec99cf5660d",
+   "game": "genshin",
+   "cat": "event",
+   "title": "바람의 노래와 꽃의 이름",
    "start": "2026-12-31T11:00+09:00",
    "end": "2027-01-18T04:59+09:00",
-   "url": "https://www.hoyolab.com/article/47665080",
-   "stage": 3,
-   "source": "공식 이미지 일정표·우편 공지(옮겨 적음)",
-   "sub": "원석 920",
-   "endEst": true
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)",
+   "sub": "원석 920"
   },
   {
    "id": "6f69365e8874",
@@ -1661,6 +1683,23 @@
    "source": "HoYo 일정 API(한국어)"
   },
   {
+   "id": "f0f90790e2fe",
+   "game": "genshin",
+   "cat": "pickup",
+   "title": "7.3 버전 이벤트 기원 알림 제2회",
+   "start": "2027-01-05T19:00+09:00",
+   "end": "2027-01-26T15:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 4,
+   "source": "공식 홈페이지 뉴스",
+   "sub": "니콜",
+   "name": "니콜",
+   "kind": "캐릭터",
+   "tags": {
+    "니콜": "복각"
+   }
+  },
+  {
    "id": "5a65027a1359",
    "game": "genshin",
    "cat": "event",
@@ -1683,23 +1722,6 @@
    "stage": 3,
    "source": "인게임 공지 API",
    "sub": "기간 내 탐사 임무 완료 시 추가로 원석x400 획득"
-  },
-  {
-   "id": "d8513dd138ba",
-   "game": "genshin",
-   "cat": "pickup",
-   "title": "니콜 캐릭터 픽업",
-   "start": "2027-01-05T19:00+09:00",
-   "end": "2027-01-26T15:59+09:00",
-   "url": "https://www.hoyolab.com/article/47665080",
-   "stage": 3,
-   "source": "공식 이미지 일정표·우편 공지(옮겨 적음)",
-   "endEst": true,
-   "name": "니콜",
-   "kind": "캐릭터",
-   "tags": {
-    "니콜": "복각"
-   }
   },
   {
    "id": "2f0e122d2707",
@@ -1751,6 +1773,18 @@
    "url": "https://genshin.hoyoverse.com/ko/news",
    "stage": 1,
    "source": "HoYo 일정 API(한국어)"
+  },
+  {
+   "id": "022bce1cdaff",
+   "game": "nte",
+   "cat": "endgame",
+   "title": "「궤도 너머」 특별 노선 시즌 18",
+   "start": "2027-01-14T06:00+09:00",
+   "end": "2027-01-28T05:59+09:00",
+   "url": "https://nte.perfectworld.com/kr/article/news/gamenews/index.html",
+   "stage": 4,
+   "source": "공식 홈페이지 공지",
+   "sub": "「봄의 고리」"
   },
   {
    "id": "d958b0e8b90f",
@@ -2657,12 +2691,6 @@
      "reward": "원석 40, 모라 20,000, 영웅의 경험 3",
      "end": "2027-01-16T00:59+09:00",
      "url": "https://genshin.hoyoverse.com/ko/gift?code=TSARITSASCALLTOARMS"
-    },
-    {
-     "code": "GS73XIABBB",
-     "reward": "모라 30,000, 영웅의 경험 3, 정제용 마법 광물 5",
-     "note": "GS73XOQOTQ 코드와 둘 중 하나만 받을 수 있음",
-     "url": "https://genshin.hoyoverse.com/ko/gift?code=GS73XIABBB"
     },
     {
      "code": "GS73XOQOTQ",
