@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T00:34:43+09:00",
+ "generatedAt": "2027-01-01T06:08:23+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -238,7 +238,7 @@
      "label": "공식 홈페이지 뉴스",
      "why": "기간 미정 3건",
      "ok": true,
-     "count": 5
+     "count": 4
     },
     {
      "stage": 3,
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-31T15:34:42+00:00"
+   "lastSuccess": "2026-12-31T21:08:23+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T15:34:42+00:00"
+   "lastSuccess": "2026-12-31T21:08:21+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T15:34:41+00:00"
+   "lastSuccess": "2026-12-31T21:08:20+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T15:34:40+00:00"
+   "lastSuccess": "2026-12-31T21:08:18+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T15:34:42+00:00"
+   "lastSuccess": "2026-12-31T21:08:20+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T15:34:42+00:00"
+   "lastSuccess": "2026-12-31T21:08:21+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T15:34:41+00:00"
+   "lastSuccess": "2026-12-31T21:08:20+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,22 +424,11 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T15:34:40+00:00",
+   "lastSuccess": "2026-12-31T21:08:18+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
  "events": [
-  {
-   "id": "7f760842caa9",
-   "game": "genshin",
-   "cat": "event",
-   "title": "웹이벤트 「겨울이 끝나간다」가 기간 한정으로 오픈됩니다",
-   "start": "2026-12-16T01:00+09:00",
-   "end": "2026-12-30T00:59+09:00",
-   "url": "https://genshin.hoyoverse.com/ko/news",
-   "stage": 4,
-   "source": "공식 홈페이지 뉴스"
-  },
   {
    "id": "718e65e896c3",
    "game": "azurpromilia",
@@ -462,28 +451,6 @@
    "stage": 3,
    "source": "공식 이미지 일정표·우편 공지(옮겨 적음)",
    "sub": "별의 소리 800"
-  },
-  {
-   "id": "9a4f093e3c65",
-   "game": "genshin",
-   "cat": "endgame",
-   "title": "현실 속 환상극",
-   "start": "2026-12-01T05:00+09:00",
-   "end": "2027-01-01T04:59+09:00",
-   "url": "https://genshin.hoyoverse.com/ko/news",
-   "stage": 1,
-   "source": "HoYo 일정 API(한국어)"
-  },
-  {
-   "id": "ae6b6c9c936e",
-   "game": "zzz",
-   "cat": "endgame",
-   "title": "위험한 강습전",
-   "start": "2026-12-18T05:00+09:00",
-   "end": "2027-01-01T04:59+09:00",
-   "url": "https://zenless.hoyoverse.com/ko-kr/news",
-   "stage": 1,
-   "source": "HoYo 일정 API(한국어)"
   },
   {
    "id": "6c0043243b24",
@@ -1399,8 +1366,8 @@
    "start": "2027-01-01T05:00+09:00",
    "end": "2027-01-15T04:59+09:00",
    "url": "https://zenless.hoyoverse.com/ko-kr/news",
-   "stage": 4,
-   "source": "초기화 주기로 계산"
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
   },
   {
    "id": "7905f1e4e1d9",
@@ -1787,6 +1754,17 @@
    "sub": "「봄의 고리」"
   },
   {
+   "id": "a93ac94e8084",
+   "game": "zzz",
+   "cat": "endgame",
+   "title": "위험한 강습전",
+   "start": "2027-01-15T05:00+09:00",
+   "end": "2027-01-29T04:59+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 4,
+   "source": "초기화 주기로 계산"
+  },
+  {
    "id": "d958b0e8b90f",
    "game": "nte",
    "cat": "event",
@@ -1806,8 +1784,8 @@
    "start": "2027-01-01T05:00+09:00",
    "end": "2027-02-01T04:59+09:00",
    "url": "https://genshin.hoyoverse.com/ko/news",
-   "stage": 4,
-   "source": "초기화 주기로 계산"
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
   },
   {
    "id": "0ab7ad535c87",
@@ -2361,6 +2339,17 @@
    "source": "인게임 공지 API"
   },
   {
+   "id": "daa687339c19",
+   "game": "genshin",
+   "cat": "endgame",
+   "title": "현실 속 환상극",
+   "start": "2027-02-01T05:00+09:00",
+   "end": "2027-03-01T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 4,
+   "source": "초기화 주기로 계산"
+  },
+  {
    "id": "46391f4e6c9d",
    "game": "silverpalace",
    "cat": "event",
@@ -2660,6 +2649,11 @@
     "est": true
    },
    "codes": [
+    {
+     "code": "GENSHIN2026RADIO",
+     "reward": "원석 30, 모라 20,000, 영웅의 경험 2",
+     "url": "https://genshin.hoyoverse.com/ko/gift?code=GENSHIN2026RADIO"
+    },
     {
      "code": "TSARITSA",
      "reward": "원석 30, 모라 20,000, 영웅의 경험 2",
