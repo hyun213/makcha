@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T14:28:01+09:00",
+ "generatedAt": "2027-01-02T06:31:16+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2027-01-01T05:27:59+00:00"
+   "lastSuccess": "2027-01-01T21:31:15+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T05:28:00+00:00"
+   "lastSuccess": "2027-01-01T21:31:15+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T05:27:58+00:00"
+   "lastSuccess": "2027-01-01T21:31:14+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T05:27:56+00:00"
+   "lastSuccess": "2027-01-01T21:31:12+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T05:27:59+00:00"
+   "lastSuccess": "2027-01-01T21:31:14+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T05:27:59+00:00"
+   "lastSuccess": "2027-01-01T21:31:15+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T05:27:58+00:00"
+   "lastSuccess": "2027-01-01T21:31:14+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,7 +424,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T05:27:57+00:00",
+   "lastSuccess": "2027-01-01T21:31:13+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -2763,19 +2763,13 @@
       "code": "WITHCECILIA",
       "reward": "폴리크롬 300, 선임 조사원 기록 2, W-엔진 에너지 모듈 3, 데니 30,000",
       "end": "2027-01-02T00:59+09:00",
-      "url": "https://zenless.hoyoverse.com/redemption?code=WITHCECILIA"
+      "url": "https://zenless.hoyoverse.com/redemption?code=WITHCECILIA",
+      "expired": true
      }
     ]
    },
    "note": "다음 방송 날짜는 미공개",
    "codes": [
-    {
-     "code": "WITHCECILIA",
-     "reward": "폴리크롬 300, 선임 조사원 기록 2, W-엔진 에너지 모듈 3, 데니 30,000",
-     "end": "2027-01-02T00:59+09:00",
-     "url": "https://zenless.hoyoverse.com/redemption?code=WITHCECILIA",
-     "live": true
-    },
     {
      "code": "SEASUNBRINGER",
      "reward": "W-엔진 에너지 모듈 1, 데니 20,000",
