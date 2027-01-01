@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T06:08:23+09:00",
+ "generatedAt": "2027-01-01T14:28:01+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -238,7 +238,7 @@
      "label": "공식 홈페이지 뉴스",
      "why": "기간 미정 3건",
      "ok": true,
-     "count": 4
+     "count": 3
     },
     {
      "stage": 3,
@@ -256,7 +256,7 @@
      "reason": "아직 기간이 공개되지 않음"
     }
    ],
-   "lastSuccess": "2026-12-31T21:08:23+00:00"
+   "lastSuccess": "2027-01-01T05:27:59+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +285,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T21:08:21+00:00"
+   "lastSuccess": "2027-01-01T05:28:00+00:00"
   },
   "zzz": {
    "ok": true,
@@ -309,7 +309,7 @@
      "label": "인게임 공지 API",
      "why": "버전 기간 없음",
      "ok": true,
-     "count": 16
+     "count": 17
     },
     {
      "stage": 3,
@@ -321,7 +321,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T21:08:20+00:00"
+   "lastSuccess": "2027-01-01T05:27:58+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +343,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T21:08:18+00:00"
+   "lastSuccess": "2027-01-01T05:27:56+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +365,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T21:08:20+00:00"
+   "lastSuccess": "2027-01-01T05:27:59+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -387,7 +387,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T21:08:21+00:00"
+   "lastSuccess": "2027-01-01T05:27:59+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +409,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T21:08:20+00:00"
+   "lastSuccess": "2027-01-01T05:27:58+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,7 +424,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2026-12-31T21:08:18+00:00",
+   "lastSuccess": "2027-01-01T05:27:57+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -526,6 +526,17 @@
    "url": "https://azurpromilia.nexon.com/news/event/3606292",
    "stage": 3,
    "source": "공식 공지 게시판 API"
+  },
+  {
+   "id": "4475dd24b1ee",
+   "game": "zzz",
+   "cat": "event",
+   "title": "설문조사 작성 보상",
+   "start": "2027-01-01T10:00+09:00",
+   "end": "2027-01-05T00:00+09:00",
+   "url": "https://zenless.hoyoverse.com/ko-kr/news",
+   "stage": 3,
+   "source": "인게임 공지 API"
   },
   {
    "id": "e1d4a0aaa772",
@@ -2652,6 +2663,7 @@
     {
      "code": "GENSHIN2026RADIO",
      "reward": "원석 30, 모라 20,000, 영웅의 경험 2",
+     "doubt": true,
      "url": "https://genshin.hoyoverse.com/ko/gift?code=GENSHIN2026RADIO"
     },
     {
@@ -2674,11 +2686,6 @@
      "code": "ULBBS93Q1I7R",
      "reward": "모라 10,000, 모험가의 경험 10 외 3종",
      "url": "https://genshin.hoyoverse.com/ko/gift?code=ULBBS93Q1I7R"
-    },
-    {
-     "code": "AMONGSNEZHNAYA",
-     "reward": "모라 20,000, 영웅의 경험 3 외 2종",
-     "url": "https://genshin.hoyoverse.com/ko/gift?code=AMONGSNEZHNAYA"
     },
     {
      "code": "TSARITSASCALLTOARMS",
@@ -2846,6 +2853,11 @@
     "est": true
    },
    "codes": [
+    {
+     "code": "MIRTH",
+     "reward": "환석 50 외 2종",
+     "end": "2027-01-31T01:00+09:00"
+    },
     {
      "code": "WINTERGIFTNTE",
      "reward": "환석 30 외 2종",
