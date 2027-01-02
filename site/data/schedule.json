@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T14:00:16+09:00",
+ "generatedAt": "2027-01-03T00:00:23+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -250,7 +250,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-02T05:00:14+00:00"
+   "lastSuccess": "2027-01-02T15:00:22+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -279,7 +279,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-02T05:00:15+00:00"
+   "lastSuccess": "2027-01-02T15:00:22+00:00"
   },
   "zzz": {
    "ok": true,
@@ -315,7 +315,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-02T05:00:12+00:00"
+   "lastSuccess": "2027-01-02T15:00:22+00:00"
   },
   "nte": {
    "ok": true,
@@ -337,7 +337,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-02T05:00:12+00:00"
+   "lastSuccess": "2027-01-02T15:00:19+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -359,7 +359,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-02T05:00:15+00:00"
+   "lastSuccess": "2027-01-02T15:00:22+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -381,7 +381,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-02T05:00:14+00:00"
+   "lastSuccess": "2027-01-02T15:00:22+00:00"
   },
   "endfield": {
    "ok": true,
@@ -403,7 +403,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-02T05:00:13+00:00"
+   "lastSuccess": "2027-01-02T15:00:21+00:00"
   },
   "ananta": {
    "ok": true,
@@ -418,7 +418,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-02T05:00:13+00:00",
+   "lastSuccess": "2027-01-02T15:00:21+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
@@ -2702,6 +2702,7 @@
     {
      "code": "BDDXLL2RKD9S",
      "reward": "원석 60, 모험가의 경험 5",
+     "end": "2027-02-12T01:00+09:00",
      "url": "https://genshin.hoyoverse.com/ko/gift?code=BDDXLL2RKD9S"
     }
    ],
@@ -2741,8 +2742,7 @@
    "codes": [
     {
      "code": "WUTHERINGGIFT",
-     "reward": "별의 소리 50, 클램 10,000 외 3종",
-     "doubt": true
+     "reward": "별의 소리 50, 클램 10,000 외 3종"
     }
    ],
    "codeSrc": "https://gachafeed.moe/ko/wuwa/codes/"
@@ -2872,6 +2872,7 @@
    "codes": [
     {
      "code": "SHIBUYA",
+     "doubt": true,
      "url": "https://silverpalace.elementagames.com/special/gift/"
     },
     {
