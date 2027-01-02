@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T06:31:16+09:00",
+ "generatedAt": "2027-01-02T14:00:16+09:00",
  "stages": {
   "1": "한국어 구조화 API",
   "2": "외국어 구조화 API",
@@ -217,46 +217,40 @@
      "label": "HoYo 일정 API(한국어)",
      "why": "",
      "ok": true,
-     "count": 8
+     "count": 9
     },
     {
      "stage": 2,
      "label": "HoYo 일정 API(영어)",
-     "why": "버전 기간 없음, 기간 미정 3건",
+     "why": "버전 기간 없음, 기간 미정 2건",
      "ok": true,
-     "count": 8
+     "count": 9
     },
     {
      "stage": 3,
      "label": "인게임 공지 API",
-     "why": "버전 기간 없음, 기간 미정 3건",
+     "why": "버전 기간 없음, 기간 미정 2건",
      "ok": true,
      "count": 10
     },
     {
      "stage": 4,
      "label": "공식 홈페이지 뉴스",
-     "why": "기간 미정 3건",
+     "why": "기간 미정 2건",
      "ok": true,
      "count": 3
     },
     {
      "stage": 3,
      "label": "공식 이미지 일정표·우편 공지(옮겨 적음)",
-     "why": "기간 미정 3건",
+     "why": "기간 미정 2건",
      "ok": true,
      "count": 6
     }
    ],
    "gaps": [],
-   "issues": [
-    {
-     "title": "격투 모드: 자동 대전",
-     "url": "https://genshin.hoyoverse.com/ko/news",
-     "reason": "아직 기간이 공개되지 않음"
-    }
-   ],
-   "lastSuccess": "2027-01-01T21:31:15+00:00"
+   "issues": [],
+   "lastSuccess": "2027-01-02T05:00:14+00:00"
   },
   "wuwa": {
    "ok": true,
@@ -285,7 +279,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T21:31:15+00:00"
+   "lastSuccess": "2027-01-02T05:00:15+00:00"
   },
   "zzz": {
    "ok": true,
@@ -321,7 +315,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T21:31:14+00:00"
+   "lastSuccess": "2027-01-02T05:00:12+00:00"
   },
   "nte": {
    "ok": true,
@@ -343,7 +337,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T21:31:12+00:00"
+   "lastSuccess": "2027-01-02T05:00:12+00:00"
   },
   "silverpalace": {
    "ok": true,
@@ -365,7 +359,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T21:31:14+00:00"
+   "lastSuccess": "2027-01-02T05:00:15+00:00"
   },
   "azurpromilia": {
    "ok": true,
@@ -382,12 +376,12 @@
      "label": "공식 이미지 일정표·우편 공지(옮겨 적음)",
      "why": "",
      "ok": true,
-     "count": 3
+     "count": 2
     }
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T21:31:15+00:00"
+   "lastSuccess": "2027-01-02T05:00:14+00:00"
   },
   "endfield": {
    "ok": true,
@@ -409,7 +403,7 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T21:31:14+00:00"
+   "lastSuccess": "2027-01-02T05:00:13+00:00"
   },
   "ananta": {
    "ok": true,
@@ -424,22 +418,11 @@
    ],
    "gaps": [],
    "issues": [],
-   "lastSuccess": "2027-01-01T21:31:13+00:00",
+   "lastSuccess": "2027-01-02T05:00:13+00:00",
    "release": "2027-01-15T00:00:00+09:00"
   }
  },
  "events": [
-  {
-   "id": "718e65e896c3",
-   "game": "azurpromilia",
-   "cat": "event",
-   "title": "「출발! 키보 둥지 탐험」 웹 이벤트",
-   "start": "2026-11-20T21:00+09:00",
-   "end": "2026-12-31T12:59+09:00",
-   "url": "https://forum.nexon.com/azurpromilia/board_view?board=6811&thread=3584488",
-   "stage": 3,
-   "source": "공식 이미지 일정표·우편 공지(옮겨 적음)"
-  },
   {
    "id": "f6e65bcbe809",
    "game": "wuwa",
@@ -1414,6 +1397,17 @@
    "url": "https://genshin.hoyoverse.com/ko/news",
    "stage": 3,
    "source": "인게임 공지 API"
+  },
+  {
+   "id": "acf01ae01b90",
+   "game": "genshin",
+   "cat": "event",
+   "title": "격투 모드: 자동 대전",
+   "start": "2027-01-02T11:00+09:00",
+   "end": "2027-01-18T04:59+09:00",
+   "url": "https://genshin.hoyoverse.com/ko/news",
+   "stage": 1,
+   "source": "HoYo 일정 API(한국어)"
   },
   {
    "id": "9ec99cf5660d",
